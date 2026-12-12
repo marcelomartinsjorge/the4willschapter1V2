@@ -1421,6 +1421,7 @@ function guardaEstado() {
       diario: st.escolhas.diario === 'levar',
       pedra: joia && joia !== 'deixar' ? { motivo: joia, nome: (L.pedra.razoes.find((r) => r.id === joia) || {}).nome } : null,
       cacadores: st.escolhas.cacadores || null, afogados: st.afogados || [],
+      pensamentos: Object.fromEntries(Object.entries(st.feitos || {}).filter(([k]) => k.startsWith('pe:')).map(([k, v]) => [k.slice(3), v])), // v41: lido pelo Cap. V
       venceu: st.jogo ? !!st.jogo.won : null, escolhas: st.escolhas, quando: new Date().toISOString(),
     };
     localStorage.setItem('aqv_estado', JSON.stringify(todos));
