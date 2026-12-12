@@ -23,9 +23,9 @@ const UI = {
   pt: { cantar: '▶ Deixar Aheryn cantar', parte: 'Parte', prox: 'Próxima', fim: 'Encerrar o capítulo', voltar: '← Voltar', ouvir: 'Ouvir Aheryn', cena: '▶ Ver a cena', oque: 'O que Aheryn faz?', decida: 'Decida', decidir: 'Decidir', escolheu: 'Você escolheu:', resp: 'Responder a', silencio: 'ficar em silêncio', momento: 'Momento de jogo',
     tutLuz: 'Esta é a Luz de Aheryn.', tutLuz2: 'Quando ele sente, as veias acendem. Quando se cala, apagam.', tutOk: 'Entendi',
     gelo: 'O gelo obedece', geloSub: 'Toque as runas que acendem. Não toque as armadilhas.', geloRuna: 'Runa: toque', geloTrap: 'Armadilha: não toque', geloLuz: (r) => ['A luz quase não acendeu hoje.', 'A luz está nas pontas dos dedos.', 'A luz está nos pulsos.', 'A luz chegou ao pescoço.', 'A luz chegou ao peito.', 'A luz chegou ao rosto.'][r] + ' Quanto mais acesa, mais rápido os Tacets chegam.',
-    suasTodas: 'Suas escolhas', travaQuieta: 'A cabeça está quieta demais para isso.', travaAcesa: 'A luz não deixa calar.',
+    suasTodas: 'Suas escolhas', travaQuieta: 'Minha cabeça está quieta demais para isso.', travaAcesa: 'A luz não me deixa calar.',
     persona: { quieto: 'O Aheryn que você fez: quieto.', medido: 'O Aheryn que você fez: medido. Pensou só o que podia pagar.', aceso: 'O Aheryn que você fez: aceso. Pensou tudo o que um Lúmae pensa e brilhou por isso.' }, regioes: ['nada', 'dedos', 'pulsos', 'pescoço', 'peito', 'rosto'], apagarA: 'Apagar',
-    goL1: 'Não desviei.', goL2: 'A pedra de Gromm não errou. Aheryn morreu no Glaciar Oco.', goBtn: 'Voltar a Gromm', rsQ: { armadilha: 'A cova', gelunah: 'Gelunah', passo: 'Atrás de Nuuk', atencao: 'O que Aheryn percebeu', bronze: 'O bronze no chão', pedra: 'A pedra de Gromm', mente: 'Sozinho com o trenó', cacadores: 'Os caçadores', culpa: 'O grito de Gromm', sujeira: 'A sujeira', ritual: 'A noite na cabana', hino: 'O hino', proibido: 'O proibido', dicaGromm: 'Antes de sair do aposento', adeusNuuk: 'Nuuk' }, mesmoQue: 'escolheram igual',
+    goL1: 'Não desviei.', goL2: 'A pedra de Gromm não errou. Aheryn morreu no Glaciar Oco.', goBtn: 'Voltar a Gromm', rsQ: { armadilha: 'A cova', gelunah: 'Gelunah', passo: 'Atrás de Nuuk', atencao: 'O que Aheryn percebeu', bronze: 'O bronze no chão', pedra: 'A pedra de Gromm', mente: 'Sozinho com o trenó', cacadores: 'Os caçadores', culpa: 'O grito de Gromm', sujeira: 'A sujeira', ritual: 'A noite na cabana', hino: 'O hino', proibido: 'O proibido', dicaGromm: 'Antes de sair do aposento', adeusNuuk: 'Nuuk', titulo: 'O Título', promessa: 'A promessa a Nuuk' }, mesmoQue: 'escolheram igual',
     segure: 'segure', mg: { escuta: 'Ouvir pelo frio', goles: 'Um pensamento a menos', 'hino-do-gelo': 'O gelo obedece', cabana: 'Conferir a casa', despedida: 'O que levar', olhar: 'Olhar sem ser visto', frascos: 'Encher os frascos' },
     ex: { abrir: 'Abrir', fechar: 'Fechar', voltar: '← Voltar', levar: 'Levar', deixar: 'Deixar', recolocar: 'Recolocar a tábua', falta: 'Escolha o que fazer com o diário antes de partir.', diarioCab: 'Lembranças do Velho Mundo', deslize: 'Deslize para ver a cabana inteira', deslizeOlhar: 'Deslize para ver o aposento' },
     dica: { escuta: 'Segure para deixar a luz descer até os pés e ouvir o chão. Solte para abrir os olhos.', frascos: 'Segure para derramar o destilado e solte na marca. Passou da marca, derrama no chão.', olhar: 'Segure um ponto para olhar. Cabem dois olhares no tempo de uma respiração de Gromm. Cada olhar acende um pouco a luz.', cabana: 'Toque em cada coisa da cabana antes de sair.', despedida: 'Escolha o que vai na mochila.', goles: 'Cada gole apaga um pensamento. Você escolhe quais afogar e quando parar de beber. O que ficar aceso vira Luz.', jogo: (r) => `${['A luz quase não acendeu hoje.', 'A luz está nas pontas dos dedos.', 'A luz está nos pulsos.', 'A luz chegou ao pescoço.', 'A luz chegou ao peito.', 'A luz chegou ao rosto.'][r]} O que acendeu começa aceso no gelo, mas faz os Tacets chegarem mais rápido.` }, dicaSegure: 'segure para seguir', dicaApaga: 'toque para apagar',
@@ -42,9 +42,9 @@ const UI = {
   en: { cantar: '▶ Let Aheryn sing', parte: 'Part', prox: 'Next', fim: 'Close the chapter', voltar: '← Back', ouvir: 'Listen to Aheryn', cena: '▶ Watch the scene', oque: 'What does Aheryn do?', decida: 'Decide', decidir: 'Decide', escolheu: 'You chose:', resp: 'Answer', silencio: 'stay silent', momento: 'Moment of play',
     tutLuz: 'This is Aheryn’s Light.', tutLuz2: 'When he feels, his veins light up. When he goes quiet, they go dark.', tutOk: 'Got it',
     gelo: 'The ice obeys', geloSub: 'Tap the runes that light up. Don’t touch the traps.', geloRuna: 'Rune: tap it', geloTrap: 'Trap: don’t touch', geloLuz: (r) => ['The light barely rose today.', 'The light is at the fingertips.', 'The light is at the wrists.', 'The light has reached the neck.', 'The light has reached the chest.', 'The light has reached the face.'][r] + ' The brighter it is, the faster the Tacets come.',
-    suasTodas: 'Your choices', travaQuieta: 'His head is too quiet for that.', travaAcesa: 'The light won’t let him stay silent.',
+    suasTodas: 'Your choices', travaQuieta: 'My head is too quiet for that.', travaAcesa: 'The light won’t let me stay silent.',
     persona: { quieto: 'The Aheryn you made: quiet.', medido: 'The Aheryn you made: measured. He thought only what he could pay for.', aceso: 'The Aheryn you made: lit. He thought everything a Lúmae thinks, and shone for it.' }, regioes: ['nothing', 'fingertips', 'wrists', 'neck', 'chest', 'face'], apagarA: 'Put it out',
-    goL1: 'I didn\'t move.', goL2: 'Gromm\'s rock didn\'t miss. Aheryn died in the Hollow Glacier.', goBtn: 'Back to Gromm', rsQ: { armadilha: 'The pit', gelunah: 'Gelunah', passo: 'Behind Nuuk', atencao: 'What Aheryn noticed', bronze: 'The bronze on the floor', pedra: 'Gromm’s rock', mente: 'Alone with the sled', cacadores: 'The hunters', culpa: 'Gromm’s shout', sujeira: 'The trash', ritual: 'The night in the cabin', hino: 'The hymn', proibido: 'The forbidden', dicaGromm: 'Before leaving the chamber', adeusNuuk: 'Nuuk' }, mesmoQue: 'chose the same',
+    goL1: 'I didn\'t move.', goL2: 'Gromm\'s rock didn\'t miss. Aheryn died in the Hollow Glacier.', goBtn: 'Back to Gromm', rsQ: { armadilha: 'The pit', gelunah: 'Gelunah', passo: 'Behind Nuuk', atencao: 'What Aheryn noticed', bronze: 'The bronze on the floor', pedra: 'Gromm’s rock', mente: 'Alone with the sled', cacadores: 'The hunters', culpa: 'Gromm’s shout', sujeira: 'The trash', ritual: 'The night in the cabin', hino: 'The hymn', proibido: 'The forbidden', dicaGromm: 'Before leaving the chamber', adeusNuuk: 'Nuuk', titulo: 'The Title', promessa: 'The promise to Nuuk' }, mesmoQue: 'chose the same',
     segure: 'hold', mg: { escuta: 'Listen through the cold', goles: 'One thought less', 'hino-do-gelo': 'The ice obeys', cabana: 'Check the house', despedida: 'What to take', olhar: 'Look without being seen', frascos: 'Fill the flasks' },
     ex: { abrir: 'Open', fechar: 'Close', voltar: '← Back', levar: 'Take it', deixar: 'Leave it', recolocar: 'Put the board back', falta: 'Decide what to do with the diary before leaving.', diarioCab: 'Memories of the Old World', deslize: 'Swipe to see the whole cabin', deslizeOlhar: 'Swipe to see the whole chamber' },
     dica: { escuta: 'Hold to let the light sink to your feet and hear the ground. Let go to open your eyes.', frascos: 'Hold to pour the spirit and let go at the line. Past the line, it spills on the floor.', olhar: 'Hold a spot to look. There is time for two looks in one of Gromm’s breaths. Each look lights you a little.', cabana: 'Touch each thing in the cabin before leaving.', despedida: 'Choose what goes in the pack.', goles: 'Each swallow drowns one thought. You choose which to drown and when to stop drinking. Whatever stays lit becomes Light.', jogo: (r) => `${['The light barely rose today.', 'The light is at the fingertips.', 'The light is at the wrists.', 'The light has reached the neck.', 'The light has reached the chest.', 'The light has reached the face.'][r]} What is lit starts lit in the ice, but it brings the Tacets faster.` }, dicaSegure: 'hold to follow', dicaApaga: 'tap to put it out',
@@ -730,6 +730,7 @@ function render(dir = 1) {
     if (p.cantarSob === 'next' && !p._cantado) { /* espera o clique de Próxima; ver irProxima() */ }
     else { livre = false; setNext(false); hino(p); }
   }
+  p._gate = null;
   if (p.escolha) livre = renderEscolha(p);
   if (p.dialogo) livre = renderDialogo(p);
   if (p.minijogo) livre = renderMinijogo(p);
@@ -769,26 +770,18 @@ function renderEscolha(p) {
   if (feita) { const o = e.opcoes.find((x) => x.id === feita); if (o) box.innerHTML = `<p class="feita">${U('escolheu')} ${esc(rotulo(o))}</p>`; appendParas(o && o.resultado); return true; }
   // algumas escolhas ficam escondidas atrás de um botão "Decidir": só a partir do clique
   // é que o relógio (e a tensão sonora) começam — assim ninguém perde tempo de leitura pra isso
-  if (e.revelar && !p._revelado) {
-    box.innerHTML = `<button class="opt decidir" id="revBtn">${U('decidir')}</button>`;
-    box.classList.remove('urgente');
-    $('#revBtn').onclick = () => { p._revelado = true; abreEscolha(p); };
-    return false;
-  }
-  abreEscolha(p);
-  return false;
+  // v40 (F1): a tela abre só com o texto; as opções surgem no primeiro Próxima
+  box.innerHTML = ''; box.classList.remove('urgente');
+  p._gate = () => abreEscolha(p);
+  return true;
 }
 function abreEscolha(p) {
   const e = p.escolha;
-  box.innerHTML = `<p class="eyebrow">${e.urgente ? U('decida') : (e.pergunta ? esc(tr(e.pergunta)) : U('oque'))}</p>` + e.opcoes.filter((o) => !o.soSe || o.soSe(st)).map(optHTML).join('') + (e.janela ? '<div class="tenso"></div>' : '');
+  box.innerHTML = `<p class="eyebrow">${e.urgente ? U('decida') : (e.pergunta ? esc(tr(e.pergunta)) : U('oque'))}</p>` + e.opcoes.filter((o) => !o.soSe || o.soSe(st)).map(optHTML).join('');
   box.classList.toggle('urgente', !!e.urgente);
   box.querySelectorAll('.opt').forEach((b) => b.onclick = () => escolher(p, b.dataset.id));
   e.opcoes.filter((o) => o.segurar).forEach((o) => { const b = box.querySelector(`.opt[data-id="${o.id}"]`); if (b && !b.disabled) seguraOpcao(p, o, b); });
-  if (e.janela) {
-    if (e.som) A.sfx(e.som, .85);
-    box.classList.add('sobPressao');
-    timers.push(setTimeout(() => { if (!st.escolhas[e.id]) escolher(p, e.padrao); }, e.janela * 1000));
-  }
+  if (e.som) A.sfx(e.som, .85); // v40 (F2): sem relógio; a tensão fica no texto, no silêncio e no gesto
 }
 // v38: uma opção que só se escolhe segurando: a luz sobe enquanto o dedo fica (a magia proibida)
 function seguraOpcao(p, o, b) {
@@ -829,6 +822,10 @@ function renderPensamento(p) {
   const q = p.pensamento, feito = st.escolhas[q.id];
   if (feito) { const o = q.opcoes.find((x) => x.id === feito); appendParas(o && o.resultado); return true; }
   const [ficar, afogar] = q.opcoes;
+  p._gate = () => abrePensamento(p); box.innerHTML = ''; return true;
+}
+function abrePensamento(p) {
+  const q = p.pensamento, [ficar, afogar] = q.opcoes;
   box.innerHTML = `<p class="eyebrow">${esc(tr(q.pergunta))}</p><div class="pens-wrap"><button class="pens-orb" aria-label="${esc(tr(ficar.txt))}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg><span>${esc(tr(q.t))}</span></button>
     <p class="pens-dica">${esc(tr(ficar.txt))}</p><button class="opt pens-afogar">${esc(tr(afogar.txt))}</button></div>`;
   const orb = box.querySelector('.pens-orb'), ring = orb.querySelector('circle'); let t0 = 0, raf = 0;
@@ -845,7 +842,6 @@ function renderPensamento(p) {
   ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => orb.addEventListener(ev, solta));
   orb.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fim(ficar); } });
   box.querySelector('.pens-afogar').onclick = () => fim(afogar);
-  return false;
 }
 
 // ----- diálogo (rodadas, sem relógio)
@@ -869,8 +865,10 @@ function renderDialogo(p) {
       timers.push(setTimeout(next, 2000));
     });
   };
+  if (acabou()) { next(); return true; }
+  if (!feito.length) { box.innerHTML = ''; p._gate = next; return true; }
   next();
-  return acabou();
+  return false;
 }
 
 // ----- o hino: a voz do Aheryn verso a verso (se os arquivos existirem); senão, a trilha
@@ -1384,6 +1382,7 @@ function atualizaTexto(g) {
 // ---------------------------------------------------------------- navegação
 function irProxima() {
   const p = P[st.i];
+  if (p && p._gate) { const g = p._gate; p._gate = null; setNext(false); g(); return; } // v40 (F1)
   const cantaAqui = p && p.letra && (!p.letraSe || p.letraSe(st));
   if (cantaAqui && p.cantarSob === 'next' && !p._cantado) { p._cantado = true; setNext(false); hino(p); return; }
   if (p && p.quieto && !st.escolhas[p.quieto.id]) { st.escolhas[p.quieto.id] = 'cala'; aplicar({ eixo: 'longe' }); registrar(p.quieto.id, 'cala'); salvar(); }
@@ -1441,12 +1440,11 @@ async function resumo() {
   // só o que mais pesa: a pedra (e o nome que ganhou) e o diário
   const joia = st.escolhas.joia, razao = L.pedra.razoes.find((x) => x.id === joia);
   // todas as escolhas do capítulo, na ordem da história, cada uma com a porcentagem de quem escolheu igual
-  const linhas = [], COMPARA = ['armadilha', 'mente', 'cacadores', 'dicaGromm', 'proibido', 'adeusNuuk'];
+  const linhas = [], COMPARA = ['armadilha', 'cacadores', 'culpa', 'dicaGromm', 'promessa', 'titulo', 'proibido', 'adeusNuuk'];
   P.forEach((pg) => { const e = pg.escolha || pg.pensamento || pg.resumoEsc; if (!e || !COMPARA.includes(e.id) || !st.escolhas[e.id]) return;
     const o = e.opcoes.find((x) => x.id === st.escolhas[e.id]); if (!o) return;
     linhas.push({ id: e.id, op: o.id, q: (U('rsQ') || {})[e.id] || U('oque'), a: tr(o.rs || o.txt) }); });
   linhas.push({ id: 'joia', op: joia, q: U('pedraQ'), a: joia === 'deixar' ? U('deixouPedra') : razao ? U('levouPedra') + ': ' + tr(razao.nome) : U('nuncaPedra') });
-  linhas.push({ id: 'diario', op: st.escolhas.diario, q: U('diarioQ'), a: st.escolhas.diario === 'levar' ? U('levouDiario') : U('deixouDiario') });
   const desenha = (stats) => {
     $('#rsEsc').innerHTML = linhas.map((l) => {
       const tot = stats.filter((x) => x.escolha === l.id).reduce((a, b) => a + Number(b.total), 0);

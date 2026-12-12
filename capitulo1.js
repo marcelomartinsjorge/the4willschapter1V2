@@ -627,8 +627,16 @@ window.LIVRO = {
       texto: [
         'Na saída, Nuuk veio comigo até a boca do Glaciar, mais longe do que costumava vir.',
         '— PEQUENINO VOLTAR.',
-        'Do alto da encosta olhei para trás. Ele ainda estava lá, parado na boca do Glaciar, do tamanho de uma pedra.',
-      ] },
+      ],
+      // v39 (N2): a primeira promessa do jogo
+      escolha: { id: 'promessa', pergunta: 'O que Aheryn responde?', opcoes: [
+        { eixo: 'perto', id: 'volto', txt: '— Volto, Nuuk. Algum dia… eu espero.', rs: 'Prometeu a Nuuk que voltaria.', flag: 'promessaNuuk', aviso: 'Nuuk vai me esperar.',
+          resultado: ['Nuuk baixou a cabeça uma vez, devagar. Para um Aug, isso é assinar.', 'Do alto da encosta olhei para trás. Ele ainda estava lá, parado na boca do Glaciar, do tamanho de uma pedra.'] },
+        { eixo: 'perto', id: 'sinal', soSe: (st) => st.f.sinal, txt: 'Fazer o sinal de troca.', rs: 'Fez o sinal de troca com Nuuk.',
+          resultado: ['Abri a mão sobre o peito e a virei para baixo. Nuuk fez o mesmo. Eu não sabia o que estava sendo trocado. Acho que ele também não.', 'Do alto da encosta olhei para trás. Ele ainda estava lá, parado na boca do Glaciar, do tamanho de uma pedra.'] },
+        { eixo: 'longe', id: 'calar', txt: '…', silencio: true, rs: 'Não respondeu a Nuuk.',
+          resultado: ['Não respondi. A expressão no rosto dele continuou a mesma. Talvez esperasse uma resposta que não veio.', 'Do alto da encosta olhei para trás. Ele ainda estava lá, parado na boca do Glaciar, do tamanho de uma pedra.'] },
+      ] } },
 
     // ===================================================== IV · A CABANA
     { id: 'parte-IV', parte: 'IV', zona: 'cabana-dentro', fundo: { img: 'assets/images/cabana-noite.jpg', kb: 'in', dim: .62, clima: 'brasas' },
@@ -647,7 +655,6 @@ window.LIVRO = {
         { se: (st) => st.luz <= 30, t: 'Quando os Lúmae ainda se reuniam para… Não. Não pensar nisso.' }, // NOVO
         { se: (st) => st.luz > 30 && st.luz < 60, t: 'Quando os Lúmae ainda se reuniam para me ouvir, eu contava o que tinha visto, e não pensei no resto.' }, // NOVO
         { se: (st) => st.luz >= 60, t: 'Quando os Lúmae ainda se reuniam para me ouvir, eu contava o que tinha visto do outro lado do que se vê, e eles vinham ver também, todos.' }, // NOVO
-        { se: (st) => st.escolhas.gelunah !== 'esvaziar', t: 'Contei a Gelunah o dia, como faço há anos: os pinguins, os caçadores, o Glaciar. Ela nunca respondeu. Respondo eu, por ela, e ela costuma concordar comigo.' }, // v37 (E4)
         { se: (st) => st.escolhas.gelunah === 'esvaziar', t: 'Pensei em contar a Gelunah o dia. Não contei. Ela também não perguntou.' }, // v37 (E4)
       ],
       escolha: { id: 'ritual', pergunta: 'Antes de beber, o que Aheryn faz?', opcoes: [
@@ -657,6 +664,22 @@ window.LIVRO = {
           resultado: ['Pus duas achas no fogo. Madeira de Frígia, que chegou até aqui em troca de pinguins.', 'Fogo, para quem não sente frio, é só companhia.'] }, // NOVO
         { eixo: 'longe', id: 'frasco', txt: 'Abrir o frasco antes de tirar as luvas.', luz: -3, flag: 'frasco',
           resultado: ['Abri o frasco antes de tirar as luvas, e o primeiro gole veio com gosto de couro.'] }, // NOVO
+      ] } },
+
+    // v39 (N3): o que contar a Gelunah (o Cap. V cobra)
+    { id: 'c-conta-gelunah', se: (st) => st.escolhas.gelunah !== 'esvaziar', estado: 'seco', zona: 'cabana-dentro', fundo: { img: 'assets/images/cabana-noite.jpg', kb: 'in', dim: .38, foco: '50% 35%', desloca: .16, clima: 'brasas' },
+      texto: ['Contei a Gelunah o dia, como faço há anos: os pinguins, os caçadores, o Glaciar. Ela nunca respondeu. Respondo eu, por ela, e ela costuma concordar comigo.'], // v37 (E4)
+      escolha: { id: 'contouGelunah', pergunta: 'Naquela noite, o que Aheryn contou primeiro?', opcoes: [
+        { eixo: 'perto', id: 'cova', txt: 'O pinguim que me olhava do fundo da cova.',
+          resultado: [{ se: (st) => st.escolhas.armadilha === 'salvar', t: 'Ela achou que eu tinha feito bem. Concordei, por educação.' }, { se: (st) => st.escolhas.armadilha !== 'salvar', t: 'Ela achou que eu devia ter feito uma cova mais funda. Concordei.' }] },
+        { eixo: 'perto', id: 'gromm', soSe: (st) => !st.f.pulou_gromm, txt: 'O sangue de Gromm.',
+          resultado: ['Dessa vez não respondi por ela. Fiquei esperando que respondesse sozinha.'] },
+        { eixo: 'perto', id: 'garoto', soSe: (st) => st.f.deuComida, txt: 'O garoto de Frígia, com os pinguins contra o peito.',
+          resultado: ['Ela achou que cinco pinguins eram o suficiente. Concordei.'] },
+        { eixo: 'longe', id: 'homem', soSe: (st) => st.f.matouCacadores, txt: 'O homem da besta.',
+          resultado: ['Não soube o que ela diria, e ela não disse nada, porque eu não respondi por ela.'] },
+        { eixo: 'longe', id: 'tempo', txt: 'Mudar de assunto. Falar do tempo, que é o assunto dela.',
+          resultado: ['Ela achou que ia nevar. Concordei. Quase sempre neva.'] },
       ] } },
 
     { id: 'mg-goles', estado: 'bebendo', zona: 'cabana-dentro', fundo: { clip: 'assets/clip/bebendo.mp4', img: 'assets/images/cabana-noite.jpg', dim: .42, foco: '50% 35%', desloca: .16, clima: 'brasas' },
@@ -716,6 +739,21 @@ window.LIVRO = {
         { se: (st) => frascosSobra(st) === 9, t: 'Depois contei os frascos que sobravam. Nove.' }, // v37 (E6)
         { se: (st) => frascosSobra(st) === 10, t: 'Depois contei os frascos que sobravam. Dez.' }, // v37 (E6)
         { se: (st) => frascosSobra(st) === 11, t: 'Depois contei os frascos que sobravam. Onze.' }, // v37 (E6)
+      ],
+      // v39 (N1): o que o Título foi, para a canção
+      escolha: { id: 'titulo', pergunta: 'O que Aheryn foi, para a canção?', opcoes: [
+        { eixo: 'longe', id: 'orgulho', txt: 'Fui o que viu mais longe. Faz parte da minha história… e da minha maldição.', rs: 'Disse que foi o que viu mais longe.', luz: 2,
+          resultado: ['Disse isso em voz alta, para a cabana vazia. Minha voz saiu mais alta do que esperava.'] },
+        { eixo: 'perto', id: 'ensinou', txt: 'Fui o que ensinou os outros a olhar além da realidade, que talvez não seja a verdadeira realidade…', rs: 'Disse que ensinou os outros a olhar.',
+          resultado: ['Não terminei o pensamento.',
+            { se: (st) => frascosSobra(st) > 0, t: 'O resto da frase estava afogado, no fundo de um frasco que eu ainda não tinha aberto.' },
+            { se: (st) => frascosSobra(st) === 0, t: 'O resto da frase estava afogado, no fundo de um frasco que eu já tinha esvaziado.' }] },
+        { eixo: 'longe', id: 'nome', txt: 'Fui um nome numa canção. Canção que só eu ainda canto…', rs: 'Disse que foi só um nome numa canção.', luz: -2,
+          resultado: ['Achei graça, uma graça agridoce. Depois fui lavar o rosto.'] },
+      ] } },
+
+    { id: 'p25b', zona: 'cabana', fundo: (st) => (st.escolhas.hino === 'frestas' ? { clip: 'assets/clip/frestas.mp4', img: 'assets/images/frestas.jpg', dim: .35, foco: '40% 50%', lado: 'dir', clima: 'neve' } : { img: 'assets/images/noite-frasco.jpg', kb: 'in', dim: .45, foco: '35% 45%', lado: 'dir' }),
+      texto: [
         'Do lado de fora da cabana, o céu começava a clarear sem entusiasmo, como faz no inverno.',
         { se: (st) => st.f.fogo, t: 'O fogo tinha virado brasa e ainda esquentava o chão perto da mesa.' }, // NOVO
         { se: (st) => st.f.frasco, t: 'O frasco estava vazio sobre a mesa. Não lembrava de tê-lo terminado.' }, // NOVO
@@ -771,7 +809,7 @@ window.LIVRO = {
         'O primeiro me viu.',
         'A cabeça lisa se virou, sem olhos, e os pontos de luz na face se acenderam um tom acima, e o compasso quebrou, quebrou pela primeira vez, de três para quatro, mais rápido, porque a coisa tinha um alvo agora e o alvo era eu. Os outros dois se viraram juntos. E aqui é onde um homem corajoso teria agido, feito o que eu sei fazer, o que me valeu uma canção: tocar o que é proibido e desfazer aqueles três num gesto, como quem apaga três contas de um ábaco.',
       ],
-      escolha: { id: 'proibido', urgente: true, revelar: true, janela: 5.3, som: 'decisao', padrao: 'recusar', opcoes: [
+      escolha: { id: 'proibido', urgente: true, som: 'decisao', opcoes: [
         { id: 'tocar', segurar: { ms: 1500 }, txt: 'Tocar o que é proibido.', rs: 'Quase tocou o proibido. A visão segurou a mão.', luz: 15, flag: 'hesitou', travaSe: (st) => st.f.afogouMagia, travaTxt: 'Afoguei isso ontem à noite.' },
         { id: 'recusar', txt: 'Recusar.', rs: 'Recusou o proibido.', luz: 2 },
       ] } },
@@ -885,6 +923,8 @@ window.LIVRO = {
             'Era meio dia de desvio. Quase nada. Nuuk estava na boca do Glaciar, parado igual uma pedra, talvez pensando igual uma.',
             '— Vou para o sul, Nuuk. Não volto tão cedo. Talvez nunca mais volte.',
             '— SUL QUENTE. PEQUENINO DERRETER.',
+            { se: (st) => st.f.promessaNuuk, t: 'Nuuk olhou para o céu, depois para mim.' }, // v39 (N2)
+            { se: (st) => st.f.promessaNuuk, t: '— UM DIA… COM PINGUIM.' }, // v39 (N2)
             { se: (st) => st.f.sinal, t: 'Antes de eu virar as costas, Nuuk abriu a mão sobre o peito e a virou para baixo. Não havia nada para trocar.' }, // v38 (O7)
             { se: (st) => st.escolhas.dicaGromm === 'precisa' || st.escolhas.dicaGromm === 'vaga', t: 'Pedi que lembrasse Gromm do que eu tinha dito. Ele abaixou a cabeça bem lentamente, e entendi que era sim.' },
             'Do alto da encosta não olhei para trás, talvez com medo de mudar de ideia e ficar.',
@@ -900,6 +940,9 @@ window.LIVRO = {
       texto: [
         'Depois virei as costas ao frio e desci para o sul, onde o mundo era mais morno e mais cheio de gente, e portanto mais perigoso. Eu sabia fugir. Nunca tinha aprendido para quê.', // v37 (E8)
         'Comecei a andar. À frente, a estrada; atrás, mais um lugar onde estive e que não foi meu. Pelo caminho, sem pressa, fui apagando a luz, uma linha de cada vez, e ensaiando o rosto seguinte, o de um homem velho e sem história, sobre quem ninguém mais cantaria.',
+        { se: (st) => st.escolhas.titulo === 'orgulho', t: 'Quem viu mais longe ia agora pela estrada, com a cabeça baixa.' }, // v39 (N1)
+        { se: (st) => st.escolhas.titulo === 'ensinou', t: 'Quem viu além ia agora pela estrada, com a cabeça baixa, observando os próprios pés.' }, // v39 (N1)
+        { se: (st) => st.escolhas.titulo === 'nome', t: 'Quem já teve o nome louvado ia agora pela estrada, com a cabeça baixa, louvando o anonimato.' }, // v39 (N1)
         { se: (st) => st.f.marcado, t: 'No antebraço, onde o bronze fechou, a pele ficou lisa e fria, sem veia nenhuma. A luz passava por ali e não acendia.' }, // NOVO
         { se: (st) => st.luz >= 70, t: 'Levou mais tempo do que das outras vezes. A última linha só apagou quando a Borda já não aparecia atrás de mim.' }, // NOVO
         { se: (st) => st.luz <= 30, t: 'Não levou tempo nenhum. Quase nada tinha acendido.' }, // NOVO
@@ -919,6 +962,7 @@ window.LIVRO = {
         { se: (st) => st.escolhas.adeusNuuk === 'glaciar', t: 'Nuuk sabia que eu tinha ido. Era mais do que eu costumava deixar para trás.' }, // v35
         { se: (st) => st.escolhas.adeusNuuk === 'treno', t: 'Sem o trenó, levei tudo nas costas. Pesava menos do que eu esperava.' }, // v35
         { se: (st) => st.escolhas.adeusNuuk === 'nada', t: 'Não me despedi de Nuuk.' }, // v35
+        { se: (st) => st.f.promessaNuuk, t: 'Tinha prometido a Nuuk que voltaria algum dia. Eu descia pela estrada sem saber se faria o caminho oposto.' }, // v39 (N2)
         { se: (st) => st.escolhas.diario === 'levar', t: 'O diário pesava no fundo da mochila mais do que o couro e o papel justificavam.' }, // NOVO
         { se: (st) => st.escolhas.diario === 'deixar', t: 'Da estrada dava para ver a chaminé até certa curva. Depois dela, ficaram para trás a cabana, o diário e a Borda do Mundo.' }, // NOVO
       ],
