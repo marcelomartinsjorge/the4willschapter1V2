@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=41">
+<link rel="stylesheet" href="style.css?v=43">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
 </head>
 <body>
@@ -69,6 +69,9 @@
 
 <div id="cine"><video id="cineVideo" playsinline webkit-playsinline preload="auto"></video><button id="skip" class="ghost" data-t="skip">Pular</button></div>
 
-<script type="module" src="game.js?v=41"></script>
+<script type="module" src="game.js?v=43"></script>
+<script>/* v43: medidor para testar no celular (abra com ?debug=1) */
+if(/[?&]debug=1/.test(location.search)){addEventListener('load',()=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:6px;bottom:6px;z-index:99999;font:12px monospace;color:#0f0;background:rgba(0,0,0,.6);padding:3px 6px;pointer-events:none';document.body.appendChild(d);let n=0,t=performance.now(),pior=0,ult=t;const f=(now)=>{n++;pior=Math.max(pior,now-ult);ult=now;if(now-t>1000){const m=performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576)+'MB':'';d.textContent=Math.round(n*1000/(now-t))+' fps · pior '+Math.round(pior)+'ms '+m;n=0;t=now;pior=0}requestAnimationFrame(f)};requestAnimationFrame(f)})}
+</script>
 </body>
 </html>

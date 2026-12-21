@@ -121,10 +121,10 @@ window.LIVRO = {
       narracao: 'assets/audio/narration/line1.mp3', narracaoLang: 'en', som: 'assets/audio/corvos.mp3', capitular: true,
       texto: [
         'A neve daquele ano chegou cedo, e chegou seca, do jeito que ela manda quando anda de bom humor. Depois de tantas décadas vivendo na Borda do Mundo, é natural para mim reconhecer o estado de espírito da Mãe do Inverno.',
-        { se: (st) => st.feitos['dias:abertura'] && st.luz <= 15, t: 'As mãos estavam frias. Nove dias de trabalho.' }, // v35 (P1)
+        { se: (st) => st.feitos['dias:abertura'] && st.luz <= 15, t: 'As mãos estavam frias. Nove dias segurando a luz sem bebida.' }, // v35 (P1)
         { se: (st) => st.feitos['dias:abertura'] && st.luz > 15 && st.luz < 30, t: 'As pontas dos dedos ainda guardavam alguma coisa dos nove dias.' }, // v35 (P1)
         { se: (st) => st.feitos['dias:abertura'] && st.luz >= 30, t: 'Os pulsos ainda estavam quentes dos nove dias. Puxei as mangas até os dedos.' }, // v35 (P1)
-        'Saí da soleira rumo à armadilha de cova que uso para capturar os pinguins. Os Aug adoram o sabor de pinguins, mas por terem quase quatro metros, é muito difícil capturarem um. E eles não sabem fazer armadilhas. O escambo é simples: eu junto centenas de pinguins e troco com eles por outros materiais. Pele de urso das neves, madeiras das árvores de Frígia e, claro, bebida alcoólica. Muita.',
+        'Saí da soleira rumo à armadilha de cova que uso para capturar os pinguins. Os Aug adoram o sabor de pinguins, mas, com mais que o dobro da altura de um homem, é muito difícil capturarem um. E eles não sabem fazer armadilhas. O escambo é simples: eu junto centenas de pinguins e troco com eles por outros materiais. Pele de urso das neves, madeiras das árvores de Frígia e, claro, bebida alcoólica. Muita.',
       ] },
 
     { id: 'c-armadilha', silencio: 3200, falas: [{ n: 'cova-1', ms: 2400 }], zona: 'borda', fundo: { img: 'assets/images/cova.jpg', kb: 'in', dim: .4, foco: '65% 40%', clima: 'neve' },
@@ -147,13 +147,13 @@ window.LIVRO = {
       narracao: 'assets/audio/voz/ponte.mp3', narracaoLang: 'en',
       texto: [
         'Contei os pinguins, era o suficiente. Cem, contando os da cova.', // NOVO
+        { se: (st) => st.escolhas.armadilha === 'salvar', t: 'Noventa e nove, na verdade. Para os Aug, cem.' }, // NOVO (sem voz, depois da gravação) // v43: junto da conta
         'Amarrei os pinguins no trenó e voltei à cabana para buscar os frascos, que eu levava vazios e trazia cheios. Às vezes, parece que minha vida sempre foi sobre isso.', // NOVO
-        { se: (st) => st.escolhas.armadilha === 'salvar', t: 'Noventa e nove, na verdade. Para os Aug, cem.' }, // NOVO (sem voz, depois da gravação)
       ] },
 
     { id: 'p02', zona: 'borda', fundo: { img: 'assets/images/codex-gelunah.webp', kb: 'out', dim: .55, foco: '40% 40%', lado: 'dir', retrato: true, clima: 'neve' },
       texto: [
-        'No início eu me importava com a severidade do inverno. Claro que por aqui sempre fez frio, mas quando Gelunah se incomodava com algo, geralmente fome, ela tornava o ambiente inabitável. Exceto para mim… e para os Aug, os gigantes que são os únicos seres minimamente conscientes com quem mantenho contato desde que cheguei.',
+        'No início eu me importava com a severidade do inverno. Claro que por aqui sempre fez frio, mas quando Gelunah, a Mãe do Inverno, se incomodava com algo, geralmente fome, ela tornava o ambiente inabitável. Exceto para mim… e para os Aug, os gigantes que são os únicos seres minimamente conscientes com quem mantenho contato desde que cheguei.',
         'Gelunah também é consciente, claro, de um jeito que não sei medir. Mas a comunicação com ela é diferente: não diria telepatia, e sim algo “espiritual”. Algo que eu, como Lúmae, devo evitar sentir. Foi exatamente esse tipo de investigação mais profunda do imaterial que levou à extinção completa dos meus semelhantes, e é o motivo de eu viver na Borda do Mundo.',
       ] },
 
@@ -206,10 +206,10 @@ window.LIVRO = {
         ],
       } },
 
-    { id: 'c-gelunah', geada: { ms: 900 }, falas: [{ n: 'gelunah-evitar', ms: 5200 }], trai: { atraso: 1400 }, zona: 'borda', fundo: { video: 'assets/video/gelunah-flight.mp4', kb: 'none', clima: 'neve-leve' },
+    { id: 'c-gelunah', geada: { ms: 900 }, falas: [{ n: 'gelunah-evitar', ms: 5200 }], trai: { atraso: 1400 }, zona: 'borda', fundo: { video: 'assets/video/gelunah-flight.mp4', kb: 'none', clima: 'neve-leve', focoRetrato: '70% 40%' },
       texto: [
         'Na soleira, com a mão ainda na porta, o frio mudou, e alguma coisa se apertou no peito.', // ALTERADO
-        'Ela passou a oeste, longe, sobre a montanha mais distante. Linda. As escamas níveas devolviam o sol fraco, e ela voava quase sem bater as asas. Os olhos azul-violeta brilhavam feito pedra preciosa, e eram tristes… foi a tristeza que me apertou o peito. Parecia um aviso.',
+        'Gelunah passou a oeste, longe, sobre a montanha mais distante. Linda. As escamas níveas devolviam o sol fraco, e ela voava quase sem bater as asas. Os olhos azul-violeta brilhavam feito pedra preciosa, e eram tristes… foi a tristeza que me apertou o peito. Parecia um aviso.',
         { se: (st) => st.f.viu_pedra, t: 'O olho dela deslizou um instante na direção da cabana. Azul, depois violeta, a cor que eu tinha girado contra a luz de manhã. Eu não me mexi. Ela seguiu.' }, // NOVO
       ],
       olhoSe: (st) => st.f.viu_pedra,
@@ -222,7 +222,7 @@ window.LIVRO = {
 
     { id: 'p07', zona: 'borda', fundo: { img: 'assets/images/codex-gelunah.webp', kb: 'in', dim: .5, foco: '40% 40%', lado: 'dir', retrato: true, clima: 'neve' },
       texto: [
-        'Foi só um instante, fiquei a vê-la sumir rumo ao norte branco. Quando me recompus, atrelei o trenó e comecei a andar.', // ALTERADO
+        'Foi só um instante, fiquei vendo-a sumir rumo ao norte branco. Quando me recompus, atrelei o trenó e comecei a andar.', // ALTERADO
         { se: (st) => quieto(st), t: 'O trenó pesava o mesmo de sempre.' }, // NOVO v21 (quieto)
         { se: (st) => medido(st), t: 'Andei com o frio dela ainda no peito, e não fiz nada para tirá-lo de lá.' }, // NOVO v21 (medido)
         { se: (st) => aceso(st), t: 'Os Lúmae diziam que os dragões não envelhecem. Vendo Gelunah sumir no branco, quase acreditei: de longe, já não dava para saber onde ela acabava e o norte começava.' }, // NOVO v21 (aceso)
@@ -278,7 +278,7 @@ window.LIVRO = {
     { id: 'cacadores', se: (st) => !st.f.naoVisto, estado: 'alerta', zona: 'borda', fundo: { img: 'assets/images/cacadores-2.jpg', kb: 'in', dim: .42, foco: '50% 50%', clima: 'neve' },
       texto: [
         'Quando levantei a cabeça, havia silhuetas na crista. Pensei em pinguins. Pinguins não ficam parados olhando para baixo. Para mim. Para as minhas mãos.', // v25
-        'Desceram até uns cinquenta passos do trenó. Peles de foca, capuzes de lobo, o cheiro de óleo de baleia. Caçadores de Frígia. O mais alto trazia uma besta armada, apontada para o chão, por enquanto.', // v25
+        'Desceram até uns cinquenta passos do trenó. Peles de foca, capuzes de lobo, o cheiro de óleo de baleia. Caçadores de Frígia, três: um alto, um de perna ruim e um garoto. O mais alto trazia uma besta armada, apontada para o chão, por enquanto.', // v25
         '— Você estava brilhando, velho.',
         'Ergueu a besta até a altura do meu peito.',
         '— Um Conjurador vale muito ouro em Redom. Muito ouro. Ou com os piratas da Orla.',
@@ -292,7 +292,7 @@ window.LIVRO = {
           resultado: ['O mais novo não devia ter vinte invernos. Olhava os pinguins e engolia em seco, de um jeito que eu já tinha visto em outros rostos. Fome de dias.'] },
       ] } },
 
-    { id: 'c-cacadores', se: (st) => !st.f.naoVisto, estado: 'alerta', zona: 'borda', fundo: { img: 'assets/images/cacadores-besta-2.jpg', kb: 'out', dim: .45, foco: '50% 45%', clima: 'neve' },
+    { id: 'c-cacadores', se: (st) => !st.f.naoVisto, estado: 'alerta', zona: 'borda', fundo: { img: 'assets/images/cacadores-besta-2.jpg', kb: 'out', dim: .45, foco: '50% 45%', focoRetrato: '45% 35%', clima: 'neve' },
       texto: [
         { se: (st) => quieto(st), t: 'Mantive as mãos dentro das mangas. O que tinham visto de longe já não estava lá.' },
         { se: (st) => medido(st), t: 'Senti os pulsos quentes dentro das mangas e torci para que a luz do dia bastasse para esconder.' },
@@ -340,6 +340,7 @@ window.LIVRO = {
             '— Vocês estão com fome, não com raiva. Tem diferença, e eu conheço as duas.',
             '— E se eu for mesmo um Conjurador, acham que uma besta basta?', // v35 voz
             'Peguei cinco pinguins e pus nas mãos do mais novo, não nas do líder. O garoto ficou parado, segurando os bichos contra o peito.',
+            'O garoto perguntou, ainda com os pinguins no colo:', // v43 clareza
             '— De onde você é, velho?',
             'Não respondi. Foram embora pelo mesmo caminho por onde vieram, e o mais novo olhou para trás duas vezes.',
           ] },
@@ -361,7 +362,7 @@ window.LIVRO = {
         'A boca do Glaciar Oco me engoliu como sempre: devagar, azul, e com aquele cheiro.',
       ] }, // NOVO v25
 
-    { id: 'p09', estado: 'companhia', antes: { som: 'passosAug', ms: 1900 }, zona: 'tunel', fundo: { img: 'assets/images/nuuk.jpg', kb: 'in', dim: .38, foco: '62% 8%', clima: 'cristais' },
+    { id: 'p09', estado: 'companhia', antes: { som: 'passosAug', ms: 1900 }, zona: 'tunel', fundo: { img: 'assets/images/nuuk.jpg', kb: 'in', dim: .38, foco: '62% 8%', focoRetrato: '56% 12%', clima: 'cristais' },
       texto: [
         'Geralmente faço o combinado com o líder deles, Gromm, o Quebra-Marfim, título dado a ele pelos próprios Aug por derrubar um Mamute Colossal com as próprias mãos. Mas naquela noite, quem me recepcionou foi um gigante menor, chamado Nuuk. Disse que Gromm estava com problemas de intestino.',
         { se: (st) => st.f.feridoBesta, t: 'Nuuk farejou o ar antes de falar.' }, // NOVO v25
@@ -459,7 +460,7 @@ window.LIVRO = {
       ] }, // v38 (O9): a escolha do bronze foi para o minijogo de olhar
 
     // v35: olhar de longe, antes de Gromm notar. Dois olhares no tempo de uma respiração.
-    { id: 'olhar-gromm', se: (st) => !st.f.pulou_gromm, zona: 'glaciar', fundo: { img: 'assets/images/olhar-aposento.jpg', kb: 'in', dim: .4, foco: '70% 50%', clima: 'cristais' },
+    { id: 'olhar-gromm', se: (st) => !st.f.pulou_gromm, zona: 'glaciar', fundo: { img: 'assets/images/olhar-aposento.jpg', kb: 'in', dim: .4, foco: '70% 50%', focoRetrato: '82% 55%', clima: 'cristais' },
       texto: ['Nuuk parou na soleira do aposento. Gromm ainda não tinha nos visto.'],
       minijogo: 'olhar',
       olhar: {
@@ -535,7 +536,7 @@ window.LIVRO = {
     // v35: antes de sair, o que Aheryn viu de longe pode virar conselho. Fica gravado para a volta ao Glaciar.
     { id: 'dica-gromm', se: (st) => !st.f.pulou_gromm && olhouGromm(st), zona: 'glaciar', fundo: { img: 'assets/images/gromm-ferido.jpg', kb: 'out', dim: .45, tint: 'sangue', foco: '72% 35%' },
       silencio: 1600, soletra: ['— AHERYN.'], // v37 (S4) + v38: o nome, letra a letra
-      texto: ['— AHERYN.', 'Do fundo dos ossos, só o nome. Gromm era o único ser vivo que o sabia. Eu tinha dito numa troca, muitos invernos antes, e ele guardou.', '— IR EMBORA OU GROMM MATAR.', 'Foi mais um aviso do que uma ameaça de Nuuk. Percebi na voz dele o medo que sentia de Gromm.'], // v37 (E5)
+      texto: ['— AHERYN.', 'Do fundo dos ossos, só o nome. Gromm era o único ser vivo que o sabia. Eu tinha dito numa troca, muitos invernos antes, e ele guardou.', 'Nuuk falou da soleira, sem tirar os olhos de Gromm:', '— IR EMBORA OU GROMM MATAR.', 'Era um aviso, não uma ameaça. Percebi na voz de Nuuk o medo que ele sentia de Gromm.'], // v37 (E5)
       escolha: { id: 'dicaGromm', pergunta: 'O que Aheryn diz antes de sair?', opcoes: [
         { eixo: 'perto', id: 'precisa', soSe: (st) => st.f.olhouFerida, txt: 'Dizer a Gromm o que viu na ferida.', rs: 'Disse a Gromm o que viu na ferida.', aviso: 'Gromm ouviu.', voz: 'dica-precisa', vozAtraso: 700,
           resultado: ['— Ficou alguma coisa dentro dessa ferida, Gromm. Tire antes que ela feche, e lave com água de degelo, não com neve.', 'Gromm não respondeu. Virou a cara para a parede de ossos, e o peito dele subiu e parou no meio, como antes.'] },
@@ -549,8 +550,9 @@ window.LIVRO = {
       texto: [
         { se: (st) => !st.f.pulou_gromm && !olhouGromm(st), t: '— AHERYN.' }, // v37 (E5)
         { se: (st) => !st.f.pulou_gromm && !olhouGromm(st), t: 'Do fundo dos ossos, só o nome. Gromm era o único ser vivo que o sabia. Eu tinha dito numa troca, muitos invernos antes, e ele guardou.' }, // v37 (E5)
+        { se: (st) => !st.f.pulou_gromm && !olhouGromm(st), t: 'Nuuk falou da soleira, sem tirar os olhos de Gromm:' }, // v43 clareza
         { se: (st) => !st.f.pulou_gromm && !olhouGromm(st), t: '— IR EMBORA OU GROMM MATAR.' },
-        { se: (st) => !st.f.pulou_gromm && !olhouGromm(st), t: 'Foi mais um aviso do que uma ameaça de Nuuk. Percebi na voz dele o medo que sentia de Gromm.' },
+        { se: (st) => !st.f.pulou_gromm && !olhouGromm(st), t: 'Era um aviso, não uma ameaça. Percebi na voz de Nuuk o medo que ele sentia de Gromm.' },
         { se: (st) => !st.f.pulou_gromm && !olhouGromm(st), t: '— Certo, vamos buscar a bebida. Espero que melhore da dor de barriga, Gromm.' },
         { se: (st) => !st.f.pulou_gromm, t: 'Nuuk não disse mais nada. Só me levou de volta pelos túneis.' },
         { se: (st) => st.aug >= 1, t: 'No caminho, sem se virar, ele empurrou com o pé uma pedra solta para fora da minha frente.' }, // NOVO
@@ -588,7 +590,7 @@ window.LIVRO = {
     { id: 'p19', zona: 'glaciar', fundo: { img: 'assets/images/destilaria.jpg', kb: 'in', dim: .4, foco: '40% 60%', lado: 'dir', clima: 'cristais' },
       narracao: 'assets/audio/narration/line3.mp3', narracaoLang: 'en', capitular: true,
       texto: [
-        'O gigante me levou até onde armazenam o destilado. A vista sempre me faz repensar meu hábito de beber, mas é necessário quando se é alguém que não pode pensar como eu:',
+        'O gigante me levou até onde armazenam o destilado. A vista sempre me faz repensar meu hábito de beber, mas beber é necessário para quem não pode se dar ao luxo de pensar, como eu.',
         'Basicamente eles arrancam uma raiz doce do gelo, mastigam até virar pasta e cospem em uma tina de madeira. Em seguida, guardam a tina perto das fendas quentes por uma semana. A mistura borbulha e vira um líquido aguado.',
         { se: (st) => st.escolhas.atencao === 'cheiro', t: 'O cheiro doce dos túneis vinha dali.' }, // NOVO (eco: o que Aheryn percebeu)
       ],
@@ -790,7 +792,7 @@ window.LIVRO = {
 
     { id: 'p27', estado: 'alerta', conter: { mostra: 1 }, zona: 'tacets', fundo: { img: 'assets/images/tacets-neve.jpg', kb: 'in', dim: .4, foco: '60% 50%', clima: 'neve' }, passos: true,
       texto: [
-        'Pousei a concha. Fiquei muito quieto, com a planta dos pés colada à terra, contando. Tacets.',
+        'Pousei a concha de água. Fiquei muito quieto, com a planta dos pés colada à terra, contando. Tacets.',
         'Três. Vinham três.',
         { se: (st) => !st.f.leu_tacets, t: 'E eu soube o que eram antes de subir ao alto e vê-los recortados contra a neve, porque o compasso daquilo estava gravado em mim mais fundo do que a língua morta, mais fundo que a canção. Eram obra da minha gente. Criamos os Tacets séculos atrás, construídos à base de bronze e magia para nos ajudar nos serviços braçais. Hoje eles vivem por conta própria porque nenhum Lúmae existe mais. Exceto um.' },
         { se: (st) => st.f.leu_tacets, t: 'E eu soube o que eram antes de subir ao alto e vê-los recortados contra a neve, porque o compasso daquilo estava gravado em mim mais fundo do que a língua morta, mais fundo que a canção. Eram obra da minha gente. Hoje eles vivem por conta própria porque nenhum Lúmae existe mais. Exceto um.' }, // ALTERADO (quem leu o diário já sabe o resto)
@@ -816,7 +818,7 @@ window.LIVRO = {
 
     { id: 'visao', zona: 'tacets', som: 'assets/audio/sfx/visao.mp3', se: (st) => st.escolhas.proibido === 'tocar', fundo: { img: 'assets/images/rosto-veias.jpg', kb: 'in', dim: .35, tint: 'visao', foco: '40% 35%', lado: 'dir' },
       texto: [
-        'A mão já subia quando vi. O bronze virando cinza no vento. A cinza chegando ao sul antes de mim, em boca de viajante, em aviso de mercador. Trinta Tacets no ano seguinte. Trezentos caçadores depois deles. Uma cabana nova em outra neve, e a mesma soleira, e a mesma espera.', // NOVO
+        'A mão já subia quando vi o que viria depois. O bronze virando cinza no vento. A cinza chegando ao sul antes de mim, em boca de viajante, em aviso de mercador. Trinta Tacets no ano seguinte. Trezentos caçadores depois deles. Uma cabana nova em outra neve, e a mesma soleira, e a mesma espera.', // NOVO
         'A mão parou no ar.', // NOVO
       ] },
 
@@ -855,7 +857,7 @@ window.LIVRO = {
         { se: (st) => st.gelunah >= 1, t: 'Por um instante, tive certeza de que não era só o meu pedido que o gelo estava atendendo.' }, // NOVO
         { se: (st) => quieto(st), t: 'Fiquei olhando a água fechar.' }, // NOVO v21 (quieto)
         { se: (st) => medido(st), t: 'A água fechou devagar sobre o rasgo, e o gelo voltou a ser só gelo.' }, // NOVO v21 (medido)
-        { se: (st) => aceso(st), t: 'Tive orgulho dela, e me lembrei de que foi esse mesmo orgulho que nos matou.' }, // NOVO v21 (aceso)
+        { se: (st) => aceso(st), t: 'Tive orgulho daquela fenda, e me lembrei de que foi esse mesmo orgulho que nos matou.' }, // NOVO v21 (aceso)
       ] },
 
     { id: 'p33', silencio: 2200, estado: 'seco', zona: 'tacets', fundo: { img: 'assets/images/queda-2.jpg', kb: 'in', dim: .35, foco: '45% 40%', lado: 'dir', clima: 'neve' },
@@ -915,7 +917,7 @@ window.LIVRO = {
 
     // v35: a despedida de Nuuk vira escolha
     { id: 'adeus-nuuk', zona: 'borda', fundo: { img: 'assets/images/soleira.jpg', kb: 'out', dim: .42, foco: '72% 45%', clima: 'neve' },
-      texto: ['Faltava Nuuk. O Glaciar ficava no caminho de onde eles tinham vindo.'],
+      texto: ['Faltava Nuuk. O Glaciar ficava no caminho de onde os Tacets tinham vindo.'],
       escolha: { id: 'adeusNuuk', pergunta: 'Antes de descer para o sul, o que Aheryn faz?', opcoes: [
         { eixo: 'perto', id: 'glaciar', txt: 'Descer ao Glaciar e dizer a Nuuk que vou embora.', rs: 'Foi ao Glaciar dizer a Nuuk que ia embora.', aviso: 'Nuuk sabe que fui.', voz: 'adeus-nuuk', vozAtraso: 1500,
           fundo: { img: 'assets/images/boca-glaciar.jpg', kb: 'in', dim: .42, foco: '62% 60%', clima: 'neve' },

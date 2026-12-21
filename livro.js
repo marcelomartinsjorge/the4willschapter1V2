@@ -13,7 +13,10 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
 const H264 = !!document.createElement('video').canPlayType('video/mp4; codecs="avc1.42E01E"');
-const vsrc = (u) => (H264 || !/\.mp4$/.test(u) ? u : u.replace(/\.mp4$/, '.webm'));
+const LEVE = matchMedia('(max-width: 820px), (pointer: coarse)').matches; // v43 mobile: versões leves de imagem e vídeo
+const MLIST = window.LIVRO_MOBILE || {};
+const vsrc = (u) => { if (LEVE && MLIST[u]) return MLIST[u]; return H264 || !/\.mp4$/.test(u) ? u : u.replace(/\.mp4$/, '.webm'); };
+const isrc = (u) => (LEVE && u && MLIST[u] ? MLIST[u] : u);
 const SAVE_KEY = 'livro_' + L.id;
 // idioma: o livro começa em inglês; o leitor pode trocar para português
 let LANG = 'en'; try { LANG = localStorage.getItem('livro_lang') || 'en'; } catch (e) {}
@@ -25,14 +28,14 @@ const UI = {
     gelo: 'O gelo obedece', geloSub: 'Toque as runas que acendem. Não toque as armadilhas.', geloRuna: 'Runa: toque', geloTrap: 'Armadilha: não toque', geloLuz: (r) => ['A luz quase não acendeu hoje.', 'A luz está nas pontas dos dedos.', 'A luz está nos pulsos.', 'A luz chegou ao pescoço.', 'A luz chegou ao peito.', 'A luz chegou ao rosto.'][r] + ' Quanto mais acesa, mais rápido os Tacets chegam.',
     suasTodas: 'Suas escolhas', travaQuieta: 'Minha cabeça está quieta demais para isso.', travaAcesa: 'A luz não me deixa calar.',
     persona: { quieto: 'O Aheryn que você fez: quieto.', medido: 'O Aheryn que você fez: medido. Pensou só o que podia pagar.', aceso: 'O Aheryn que você fez: aceso. Pensou tudo o que um Lúmae pensa e brilhou por isso.' }, regioes: ['nada', 'dedos', 'pulsos', 'pescoço', 'peito', 'rosto'], apagarA: 'Apagar',
-    goL1: 'Não desviei.', goL2: 'A pedra de Gromm não errou. Aheryn morreu no Glaciar Oco.', goBtn: 'Voltar a Gromm', rsQ: { armadilha: 'A cova', gelunah: 'Gelunah', passo: 'Atrás de Nuuk', atencao: 'O que Aheryn percebeu', bronze: 'O bronze no chão', pedra: 'A pedra de Gromm', mente: 'Sozinho com o trenó', cacadores: 'Os caçadores', culpa: 'O grito de Gromm', sujeira: 'A sujeira', ritual: 'A noite na cabana', hino: 'O hino', proibido: 'O proibido', dicaGromm: 'Antes de sair do aposento', adeusNuuk: 'Nuuk', titulo: 'O Título', promessa: 'A promessa a Nuuk' }, mesmoQue: 'escolheram igual',
+    goL1: 'Não desviei.', goL2: 'A pedra de Gromm não errou. Aheryn morreu no Glaciar Oco.', goBtn: 'Voltar a Gromm', rsQ: { armadilha: 'A cova', gelunah: 'Gelunah', passo: 'Atrás de Nuuk', atencao: 'O que Aheryn percebeu', bronze: 'O bronze no chão', pedra: 'A pedra de Gromm', mente: 'Sozinho com o trenó', cacadores: 'Os caçadores', culpa: 'A culpa diante de Gromm', sujeira: 'A sujeira', ritual: 'A noite na cabana', hino: 'O hino', proibido: 'O proibido', dicaGromm: 'Antes de sair do aposento', adeusNuuk: 'Nuuk', titulo: 'O Título', promessa: 'A promessa a Nuuk' }, mesmoQue: 'escolheram igual',
     segure: 'segure', mg: { escuta: 'Ouvir pelo frio', goles: 'Um pensamento a menos', 'hino-do-gelo': 'O gelo obedece', cabana: 'Conferir a casa', despedida: 'O que levar', olhar: 'Olhar sem ser visto', frascos: 'Encher os frascos' },
     ex: { abrir: 'Abrir', fechar: 'Fechar', voltar: '← Voltar', levar: 'Levar', deixar: 'Deixar', recolocar: 'Recolocar a tábua', falta: 'Escolha o que fazer com o diário antes de partir.', diarioCab: 'Lembranças do Velho Mundo', deslize: 'Deslize para ver a cabana inteira', deslizeOlhar: 'Deslize para ver o aposento' },
     dica: { escuta: 'Segure para deixar a luz descer até os pés e ouvir o chão. Solte para abrir os olhos.', frascos: 'Segure para derramar o destilado e solte na marca. Passou da marca, derrama no chão.', olhar: 'Segure um ponto para olhar. Cabem dois olhares no tempo de uma respiração de Gromm. Cada olhar acende um pouco a luz.', cabana: 'Toque em cada coisa da cabana antes de sair.', despedida: 'Escolha o que vai na mochila.', goles: 'Cada gole apaga um pensamento. Você escolhe quais afogar e quando parar de beber. O que ficar aceso vira Luz.', jogo: (r) => `${['A luz quase não acendeu hoje.', 'A luz está nas pontas dos dedos.', 'A luz está nos pulsos.', 'A luz chegou ao pescoço.', 'A luz chegou ao peito.', 'A luz chegou ao rosto.'][r]} O que acendeu começa aceso no gelo, mas faz os Tacets chegarem mais rápido.` }, dicaSegure: 'segure para seguir', dicaApaga: 'toque para apagar',
     coverEye: 'As Quatro Vontades · Livro I · Capítulo I', coverLede: 'Cem anos escondido no fim do mundo. Aheryn: o último dos Lúmae.', coverGo: 'Entrar no mundo gelado', coverCont: 'Continuar de onde parei', coverRestart: 'Começar do início', coverHint: 'Use fones. Avance com o botão, com a seta → ou deslizando para o lado.',
     luzTitle: 'A Luz do Aheryn: sobe quando ele sente, lembra e canta; desce quando ele se cala',
     confirm: 'Recomeçar o capítulo? Suas escolhas serão apagadas.', capI: 'Capítulo I', fimCap: 'Fim do Capítulo I', ficou: 'O que ficou de você no gelo', luz: 'Luz', suas: 'O que você levou', pedraQ: 'A pedra', diarioQ: 'O diário', levouPedra: 'Levou a pedra', deixouPedra: 'Deixou a pedra onde estava', nuncaPedra: 'Nunca a encontrou', levouDiario: 'Levou o diário', deixouDiario: 'Deixou o diário', reler: 'Reler e escolher diferente', mesmo: (p) => `${p}% dos leitores fizeram o mesmo`,
-    fraseAlta: 'Aheryn deixou a luz subir mais do que devia. Alguém, em algum lugar, pode ter visto.', fraseBaixa: 'Aheryn quase não acendeu. Ninguém em cem léguas saberia que ele esteve ali.', fraseMeio: 'Aheryn acendeu e apagou na medida de quem sobrevive há um século.',
+    fraseAlta: 'Aheryn deixou a luz subir mais do que devia. Alguém, em algum lugar, pode ter visto.', fraseBaixa: 'Aheryn quase não acendeu. Em cem léguas, não haveria quem soubesse que ele esteve ali.', fraseMeio: 'Aheryn acendeu e apagou na medida de quem sobrevive há um século.',
     augMais: 'Os Aug: Nuuk vai lembrar de você com algum respeito.', augMenos: 'Os Aug: Nuuk vai lembrar de você com desconfiança.', augZero: 'Os Aug: nada mudou entre vocês.', augPulou: 'Os Aug: Nuuk levou você direto à bebida. Gromm ficou sem ser visto.', gelMais: 'Gelunah: algo entre vocês ficou mais perto.', gelZero: 'Gelunah: a distância de sempre.',
     jogoVenceu: (t, s) => `O gelo obedeceu em ${t}, com ${s} pontos.`, jogoSeguiu: 'O primeiro Tacet chegou antes do gelo. Aheryn carrega a marca de bronze no braço.', venceu: 'Venceu', perdeu: 'Os Tacets chegaram primeiro', silencioR: 'Silêncio', desviou: 'Desviou', atingido: 'Foi atingido',
     passoT: 'Acompanhar Nuuk', passoSub: 'Não perca Nuuk de vista.', sumindo: 'Nuuk está sumindo nas curvas…', perdi: 'Perdi Nuuk de vista.', atras: 'Você ficou para trás.', junto: 'Você acompanhou Nuuk.', esq: 'Pé esquerdo', dir: 'Pé direito',
@@ -44,7 +47,7 @@ const UI = {
     gelo: 'The ice obeys', geloSub: 'Tap the runes that light up. Don’t touch the traps.', geloRuna: 'Rune: tap it', geloTrap: 'Trap: don’t touch', geloLuz: (r) => ['The light barely rose today.', 'The light is at the fingertips.', 'The light is at the wrists.', 'The light has reached the neck.', 'The light has reached the chest.', 'The light has reached the face.'][r] + ' The brighter it is, the faster the Tacets come.',
     suasTodas: 'Your choices', travaQuieta: 'My head is too quiet for that.', travaAcesa: 'The light won’t let me stay silent.',
     persona: { quieto: 'The Aheryn you made: quiet.', medido: 'The Aheryn you made: measured. He thought only what he could pay for.', aceso: 'The Aheryn you made: lit. He thought everything a Lúmae thinks, and shone for it.' }, regioes: ['nothing', 'fingertips', 'wrists', 'neck', 'chest', 'face'], apagarA: 'Put it out',
-    goL1: 'I didn\'t move.', goL2: 'Gromm\'s rock didn\'t miss. Aheryn died in the Hollow Glacier.', goBtn: 'Back to Gromm', rsQ: { armadilha: 'The pit', gelunah: 'Gelunah', passo: 'Behind Nuuk', atencao: 'What Aheryn noticed', bronze: 'The bronze on the floor', pedra: 'Gromm’s rock', mente: 'Alone with the sled', cacadores: 'The hunters', culpa: 'Gromm’s shout', sujeira: 'The trash', ritual: 'The night in the cabin', hino: 'The hymn', proibido: 'The forbidden', dicaGromm: 'Before leaving the chamber', adeusNuuk: 'Nuuk', titulo: 'The Title', promessa: 'The promise to Nuuk' }, mesmoQue: 'chose the same',
+    goL1: 'I didn\'t move.', goL2: 'Gromm\'s rock didn\'t miss. Aheryn died in the Hollow Glacier.', goBtn: 'Back to Gromm', rsQ: { armadilha: 'The pit', gelunah: 'Gelunah', passo: 'Behind Nuuk', atencao: 'What Aheryn noticed', bronze: 'The bronze on the floor', pedra: 'Gromm’s rock', mente: 'Alone with the sled', cacadores: 'The hunters', culpa: 'The blame before Gromm', sujeira: 'The trash', ritual: 'The night in the cabin', hino: 'The hymn', proibido: 'The forbidden', dicaGromm: 'Before leaving the chamber', adeusNuuk: 'Nuuk', titulo: 'The Title', promessa: 'The promise to Nuuk' }, mesmoQue: 'chose the same',
     segure: 'hold', mg: { escuta: 'Listen through the cold', goles: 'One thought less', 'hino-do-gelo': 'The ice obeys', cabana: 'Check the house', despedida: 'What to take', olhar: 'Look without being seen', frascos: 'Fill the flasks' },
     ex: { abrir: 'Open', fechar: 'Close', voltar: '← Back', levar: 'Take it', deixar: 'Leave it', recolocar: 'Put the board back', falta: 'Decide what to do with the diary before leaving.', diarioCab: 'Memories of the Old World', deslize: 'Swipe to see the whole cabin', deslizeOlhar: 'Swipe to see the whole chamber' },
     dica: { escuta: 'Hold to let the light sink to your feet and hear the ground. Let go to open your eyes.', frascos: 'Hold to pour the spirit and let go at the line. Past the line, it spills on the floor.', olhar: 'Hold a spot to look. There is time for two looks in one of Gromm’s breaths. Each look lights you a little.', cabana: 'Touch each thing in the cabin before leaving.', despedida: 'Choose what goes in the pack.', goles: 'Each swallow drowns one thought. You choose which to drown and when to stop drinking. Whatever stays lit becomes Light.', jogo: (r) => `${['The light barely rose today.', 'The light is at the fingertips.', 'The light is at the wrists.', 'The light has reached the neck.', 'The light has reached the chest.', 'The light has reached the face.'][r]} What is lit starts lit in the ice, but it brings the Tacets faster.` }, dicaSegure: 'hold to follow', dicaApaga: 'tap to put it out',
@@ -190,14 +193,14 @@ function setFundo(f) {
   const layer = document.createElement('div');
   layer.className = 'bgl kb-' + (f.kb || 'in') + (f.tint ? ' tint-' + f.tint : '') + (f.retrato ? ' retrato' : '') + (f.desloca ? ' desloca' : '') + (f.apagada ? ' apagada' : '');
   layer.style.setProperty('--dim', f.dim != null ? f.dim : .5);
-  layer.style.setProperty('--foco', f.foco || '50% 40%');
+  layer.style.setProperty('--foco', f.foco || '50% 40%'); if (f.focoRetrato) layer.style.setProperty('--focoR', f.focoRetrato);
   if (f.desloca) layer.style.setProperty('--dx', (f.desloca * 100) + '%');
-  const src = f.img;
+  const src = isrc(f.img);
   if (f.retrato || f.desloca) { const b = document.createElement('div'); b.className = 'blur'; b.style.backgroundImage = `url("${src}")`; layer.appendChild(b); }
   if (f.video || f.clip) {
     const v = document.createElement('video'); v.src = vsrc(f.video || f.clip); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.autoplay = true;
-    v.style.objectPosition = f.foco || '50% 40%'; v.className = 'img';
-    if (f.img) v.poster = f.img; layer.appendChild(v); v.play().catch(() => {});
+    v.className = 'img';
+    if (f.img) v.poster = src; layer.appendChild(v); v.play().catch(() => {});
   } else { const im = document.createElement('div'); im.className = 'img'; im.style.backgroundImage = `url("${src}")`; layer.appendChild(im); }
   bgWrap.appendChild(layer);
   document.body.classList.toggle('lado-dir', f.lado === 'dir');
@@ -239,10 +242,11 @@ const Clima = (() => {
         cx.beginPath(); cx.fillStyle = `rgba(${pf.cor},${al.toFixed(3)})`; cx.arc(q.x, q.y, q.r, 0, 6.283); cx.fill();
       }
     }
-    requestAnimationFrame(loop);
+    if (!parado) requestAnimationFrame(loop);
   };
+  let parado = false;
   requestAnimationFrame(loop);
-  return { set(m) { if (m === modo) return; if (matchMedia('(prefers-reduced-motion: reduce)').matches) m = null; modo = m; parts = []; dens = 0; alvo = m ? 1 : 0; } };
+  return { pausa(sim) { if (sim === parado) return; parado = sim; if (sim) cx.clearRect(0, 0, innerWidth, innerHeight); else { last = performance.now(); requestAnimationFrame(loop); } }, set(m) { if (m === modo) return; if (matchMedia('(prefers-reduced-motion: reduce)').matches) m = null; modo = m; parts = []; dens = 0; alvo = m ? 1 : 0; } };
 })();
 
 // ---------------------------------------------------------------- codex (palavras douradas)
@@ -644,6 +648,8 @@ function renderApagar(p) {
 
 // ---------------------------------------------------------------- render de página
 const txt = $('#ptext'), box = $('#choices'), btnNext = $('#next'), btnPrev = $('#prev'), panel = $('#page');
+// v43 mobile: no retrato, a imagem ocupa o que sobra acima do painel de texto
+if (window.ResizeObserver) new ResizeObserver(() => { document.body.style.setProperty('--painelH', Math.round(panel.getBoundingClientRect().height) + 'px'); }).observe(panel);
 const paras = (list) => (list || []).map((p) => (typeof p === 'string' ? p : (p.se(st) ? p.t : null))).filter(Boolean).map(tr);
 const ehAug = (p) => { const f = p.replace(/^—\s*/, ''); return /[A-ZÀ-Ú]{2}/.test(f) && f === f.toUpperCase(); };
 function pHTML(p, extra = '') { const dlg = p.startsWith('—'); return `<p class="${dlg ? 'dlg' : ''}${dlg && ehAug(p) ? ' aug' : ''} ${extra}">${linkify(p)}</p>`; }
@@ -986,8 +992,11 @@ function mostraGuardados() {
   txt.insertAdjacentHTML('beforeend', `<p class="guardados"><span>${U('guardados')}:</span> ${g.length ? g.map((t) => esc(tr(t))).join(' · ') : U('afogados')}</p>`);
 }
 const overlay = $('#mg');
-function abreOverlay(cls) { overlay.className = 'show ' + cls; overlay.innerHTML = ''; document.body.classList.add('mg-on'); return overlay; }
-function fechaOverlay() { overlay.className = ''; overlay.innerHTML = ''; document.body.classList.remove('mg-on'); }
+// v43 mobile: enquanto um minijogo está aberto, o fundo do livro para (vídeo e neve), e volta ao fechar
+const pausaFundo = (sim) => { bgWrap.querySelectorAll('video').forEach((v) => { if (sim) v.pause(); else v.play().catch(() => {}); }); Clima.pausa(sim); };
+function abreOverlay(cls) { overlay.className = 'show ' + cls; overlay.innerHTML = ''; document.body.classList.add('mg-on'); pausaFundo(true); return overlay; }
+function fechaOverlay() { overlay.className = ''; overlay.innerHTML = ''; document.body.classList.remove('mg-on'); pausaFundo(false); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) pausaFundo(true); else if (!document.body.classList.contains('mg-on')) pausaFundo(false); });
 
 // ---------------------------------------------------------------- explorar: a cabana em point-and-click
 function explorar(p, modo) {
@@ -998,7 +1007,7 @@ function explorar(p, modo) {
     const oculto = (pt) => (typeof pt.oculto === 'function' ? pt.oculto(st) : !!pt.oculto);
     const obrig = ex.pontos.filter((pt) => !pt.opcional);
     if (A.ctx) { ex.pontos.forEach((pt) => [].concat(pt.voz || []).forEach((v) => A.buf(vozUrl(v)))); if (modo === 'cabana') L.diario.entradas.forEach((e) => e.voz && A.buf(vozUrl(e.voz))); else ['diario-levar', 'diario-deixar'].concat(L.pedra.razoes.map((r) => r.voz)).forEach((n) => A.buf(vozUrl(n))); }
-    o.innerHTML = `<div class="ex-rolo"><div class="ex-caixa" style="--r:${ex.proporcao};background-image:url('${ex.img}')"></div></div>
+    o.innerHTML = `<div class="ex-rolo"><div class="ex-caixa" style="--r:${ex.proporcao};background-image:url('${isrc(ex.img)}')"></div></div>
       <p class="ex-instr"></p>
       <div class="ex-texto"><div class="ex-corpo"></div><div class="ex-acoes"></div></div>`;
     const caixa = o.querySelector('.ex-caixa'), corpo = o.querySelector('.ex-corpo'), acoes = o.querySelector('.ex-acoes'), instr = o.querySelector('.ex-instr'), rolo = o.querySelector('.ex-rolo');
@@ -1172,11 +1181,11 @@ const MG = {
     return new Promise((resolve) => {
       const ex = p.olhar, o = abreOverlay('explorar olhar');
       const pts = ex.pontos.filter((pt) => !pt.soSe || pt.soSe(st));
-      o.innerHTML = `<div class="ex-rolo"><div class="ex-caixa" style="--r:${ex.proporcao};background-image:url('${ex.img}')"></div></div>
+      o.innerHTML = `<div class="ex-rolo"><div class="ex-caixa" style="--r:${ex.proporcao};background-image:url('${isrc(ex.img)}')"></div></div>
         <p class="ex-instr"></p><div class="ol-resp"><i></i></div>
         <div class="ex-texto"><div class="ex-corpo"></div><div class="ex-acoes"></div></div>`;
       const caixa = o.querySelector('.ex-caixa'), corpo = o.querySelector('.ex-corpo'), acoes = o.querySelector('.ex-acoes'), instr = o.querySelector('.ex-instr'), barra = o.querySelector('.ol-resp i'), rolo = o.querySelector('.ex-rolo');
-      const dur = (aceso(st) ? ex.janelaAceso : ex.janela) * 1000; let vistos = 0, fim = false, t0 = 0;
+      const dur = (aceso(st) ? ex.janelaAceso : ex.janela) * 1000 * (IS_TOUCH ? 1.5 : 1); let vistos = 0, fim = false, t0 = 0; // v43: mais tempo no toque
       const mostra = (t) => { corpo.innerHTML = `<p>${esc(tr(t))}</p>`; corpo.classList.remove('novo'); void corpo.offsetWidth; corpo.classList.add('novo'); };
       const conta = () => { instr.textContent = `${tr(ex.instrucao)} · ${vistos}/${ex.max}`; };
       const encerra = () => {
@@ -1222,7 +1231,7 @@ const MG = {
         if (rola) {
           const d = document.createElement('p'); d.className = 'ex-deslize'; d.textContent = '‹  ' + U('ex').deslizeOlhar + '  ›'; o.appendChild(d);
           rolo.addEventListener('scroll', () => d.classList.add('some'), { once: true });
-          caixa.addEventListener('pointerdown', inicia, { once: true }); timers.push(setTimeout(inicia, 9000));
+          caixa.querySelectorAll('.ex-pt').forEach((b) => b.addEventListener('pointerdown', inicia, { once: true })); timers.push(setTimeout(inicia, 15000)); // v43: arrastar para ver não gasta o tempo
         } else timers.push(setTimeout(inicia, 900));
       });
     });
@@ -1283,7 +1292,7 @@ const MG = {
       pens.forEach((p, k) => {
         const b = document.createElement('button'); b.className = 'pens'; b.textContent = tr(p.t); p.el = b; p.hp = p.forte || 1; p.brilho = .35;
         const a = (k / pens.length) * Math.PI * 2 + Math.random() * .4;
-        p.x = .5 + Math.cos(a) * .34; p.y = .5 + Math.sin(a) * .32; p.vx = (Math.random() - .5) * .02; p.vy = (Math.random() - .5) * .02;
+        const estreito = innerWidth < 600; p.x = .5 + Math.cos(a) * (estreito ? .16 : .34); p.y = .5 + Math.sin(a) * .32; p.xmin = estreito ? .32 : .12; p.xmax = estreito ? .68 : .88; p.vx = (Math.random() - .5) * .02; p.vy = (Math.random() - .5) * .02;
         b.onclick = () => {
           if (fim || p.morto) return;
           if (goles >= limite) { o.querySelector('.mgsub').textContent = tr('Quatro goles. Era o combinado comigo mesmo.'); fala('gole-acabou'); setTimeout(encerra, 1400); return; }
@@ -1320,7 +1329,7 @@ const MG = {
         const dt = Math.min((now - lastF) / 1000, .1); lastF = now;
         for (const p of pens) {
           if (p.morto || fim) continue;
-          p.x += p.vx * dt; p.y += p.vy * dt; if (p.x < .12 || p.x > .88) p.vx *= -1; if (p.y < .15 || p.y > .85) p.vy *= -1;
+          p.x += p.vx * dt; p.y += p.vy * dt; if (p.x < p.xmin || p.x > p.xmax) p.vx *= -1; if (p.y < .15 || p.y > .85) p.vy *= -1;
           p.brilho = Math.min(1, p.brilho + dt * .05);
           p.el.style.left = (p.x * 100) + '%'; p.el.style.top = (p.y * 100) + '%'; p.el.style.setProperty('--b', p.brilho.toFixed(2));
         }
@@ -1334,7 +1343,7 @@ const MG = {
   'hino-do-gelo'() {
     return new Promise((resolve) => {
       const o = abreOverlay('jogo');
-      const q = new URLSearchParams({ livro: '1',  luz: String(Math.round(st.luz)), bronze: st.f.examinou_bronze ? '1' : '0', tacets: st.f.leu_tacets ? '1' : '0', escuta: st.escolhas.escuta === 'contou' ? '1' : st.escolhas.escuta === 'nada' ? '-1' : '0', acesos: String(st.f.acesosCompasso || 0), besta: st.f.feridoBesta ? '1' : '0', hesitou: st.f.hesitou ? '1' : '0', lang: LANG });
+      const q = new URLSearchParams({ livro: '1',  luz: String(Math.round(st.luz)), bronze: st.f.examinou_bronze ? '1' : '0', tacets: st.f.leu_tacets ? '1' : '0', escuta: st.escolhas.escuta === 'contou' ? '1' : st.escolhas.escuta === 'nada' ? '-1' : '0', acesos: String(st.f.acesosCompasso || 0), besta: st.f.feridoBesta ? '1' : '0', hesitou: st.f.hesitou ? '1' : '0', lang: LANG }); if (/[?&]debug=1/.test(location.search)) q.set('debug', '1');
       const somAntes = A.on;
       o.innerHTML = `<iframe src="jogo/index.html?${q}" allow="autoplay; fullscreen" title="${U('mg')['hino-do-gelo']}"></iframe>
         <div class="gcard"><p class="g-eye">${U('momento')}</p><h2>${esc(U('gelo'))}</h2><span class="ct-orn">✦</span>

@@ -220,7 +220,7 @@ body.portrait #hud .barrow { margin-top: 60px; } body.portrait #bar { width: 70v
 @media (max-height: 560px) { #end { padding-top: 60px; } .endline { font-size: 22px; } #stats { gap: 8px 18px; margin: 6px 0 16px; } #stats dd { font-size: 19px; } #lbList { max-height: 22vh; } }
 
 /* ---------- teclado de símbolos (toque) ---------- */
-body.touch .rune { pointer-events: none; }
+body.touch .rune { pointer-events: auto; touch-action: none; } /* v43: no toque, a runa também é tocável */
 #keypad { position: fixed; inset: auto 0 0 0; z-index: 12; pointer-events: none; display: none; }
 body.playing #keypad { display: block; }
 #keypad .kp { position: absolute; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: repeat(2, 64px); grid-template-rows: repeat(2, 64px); gap: 8px; pointer-events: auto; }
