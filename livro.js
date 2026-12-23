@@ -1172,7 +1172,8 @@ const MG = {
       o.addEventListener('contextmenu', (e) => e.preventDefault());
       const kd = (e) => { if (e.key === ' ' || e.key === 'Enter') { if (!o.classList.contains('frascos')) return removeEventListener('keydown', kd); e.preventDefault(); if (!e.repeat) segura(); } };
       const ku = (e) => { if (e.key === ' ' || e.key === 'Enter') { if (!o.classList.contains('frascos')) return removeEventListener('keyup', ku); solta(); } };
-      addEventListener('keydown', kd); addEventListener('keyup', ku);
+      const kb = () => { if (!o.classList.contains('frascos')) return removeEventListener('blur', kb); solta(); };
+      addEventListener('keydown', kd); addEventListener('keyup', ku); addEventListener('blur', kb);
       desenha();
     });
   },
@@ -1249,19 +1250,27 @@ const MG = {
       const pulso = (forte) => { if (!segura) return; o.classList.remove('pulso', 'pulso-f'); void o.offsetWidth; o.classList.add(forte ? 'pulso-f' : 'pulso'); };
       const set = (v) => { segura = v; o.classList.toggle('ouvindo', v); if (vei) { if (v) vei.style.setProperty('--luz', Math.min(1, st.luz / 100 + .25).toFixed(3)); else vei.style.removeProperty('--luz'); } };
       orb.addEventListener('pointerdown', (ev) => { if (fim) return; ev.preventDefault(); tocou = true; set(true); A.ctx && A.tone(330, .8, 'sine', .02, 0, -.5); });
-      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => orb.addEventListener(ev, () => set(false)));
+      // v44: no teclado também é segurar: aperta liga, solta desliga; a repetição da tecla não conta, e perder o foco solta
+      let tecla = false; const ehTecla = (ev) => ev.key === 'Enter' || ev.key === ' ';
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => orb.addEventListener(ev, () => { if (!tecla) set(false); }));
       orb.addEventListener('contextmenu', (ev) => ev.preventDefault());
-      orb.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); tocou = true; set(!segura); } });
+      orb.addEventListener('keydown', (ev) => { if (!ehTecla(ev)) return; ev.preventDefault(); if (ev.repeat || fim) return; tecla = tocou = true; set(true); });
+      orb.addEventListener('keyup', (ev) => { if (!ehTecla(ev)) return; ev.preventDefault(); tecla = false; set(false); });
+      const perdeu = () => { tecla = false; if (!fim) set(false); };
+      orb.addEventListener('blur', perdeu); addEventListener('blur', perdeu);
+      orb.focus({ preventScroll: true });
       // primeiro ela, longe e sem compasso; depois eles, três e pausa, três vezes
       [1400, 3300].forEach((ms) => later(() => { A.ctx && A.passoGelunah(segura ? .6 : .15); pulso(true); }, ms));
       let t = 5200;
       for (let g = 0; g < 3; g++) { for (let k = 0; k < 3; k++) { later(() => { A.ctx && A.passoV(segura ? .8 : .12); if (segura) { ouvidos++; conta.textContent = '●'.repeat(((ouvidos - 1) % 3) + 1); } pulso(false); }, t); t += 520; } t += 1250 - 520; }
       later(() => {
-        fim = true; set(false); orb.disabled = true; o.classList.add('fim');
+        const presa = tecla; fim = true; set(false); removeEventListener('blur', perdeu); orb.disabled = true; o.classList.add('fim');
         const r = !tocou ? 'nada' : ouvidos >= 6 ? 'contou' : 'cedo';
         st.escolhas.escuta = r; registrar('escuta', r); if (E.luz[r]) mudaLuz(E.luz[r]); salvar();
         conta.textContent = ''; res.innerHTML = `<p>${esc(tr(E[r]))}</p><button class="cta">${esc(tr(E.fechaBtn))}</button>`;
-        res.querySelector('button').onclick = () => { fechaOverlay(); resolve(); };
+        const bt = res.querySelector('button'); bt.onclick = () => { fechaOverlay(); resolve(); };
+        // quem ainda segura a tecla só recebe o foco no botão depois de soltar, para não fechar sem ler
+        if (presa) addEventListener('keyup', () => bt.isConnected && bt.focus({ preventScroll: true }), { once: true }); else bt.focus({ preventScroll: true });
       }, t + 600);
     });
   },
