@@ -96,7 +96,8 @@ window.LIVRO = {
   paginas: [
 
     // ===================================================== ABERTURA (v20): tela preta, a contenção
-    { id: 'abertura', escuro: true, estado: 'seco', zona: 'borda', fundo: { img: 'assets/images/soleira.jpg', kb: 'none', dim: .95 },
+    { id: 'abertura', escuro: true, olhos: { gole: 'assets/clip/bebendo.mp4', poster: 'assets/images/gole.jpg', dia: 'assets/images/cabana-dia.jpg', cedo: 'assets/images/cabana-amanhecer.jpg' }, // v46: a abertura pelos olhos dele
+      estado: 'seco', zona: 'borda', fundo: { img: 'assets/images/soleira.jpg', kb: 'none', dim: .95 },
       // v35: os nove dias sem bebida. Segurar acende (+2); deixar passar é conter (−1). A soma é a Luz com que ele sai.
       dias: { atraso: 2600, lista: [
         { id: 'dia1', voz: 'abertura-1', vida: 5600, luz: 2, luzSolta: -1, t: 'Na primeira noite de cada estação, a cidade inteira acendia junto.', mais: 'Na Noite Luminosa nada se escondia, e de longe parecia que o chão tinha pegado fogo.' },
@@ -122,7 +123,7 @@ window.LIVRO = {
       texto: [
         'A neve daquele ano chegou cedo, e chegou seca, do jeito que ela manda quando anda de bom humor. Depois de tantas décadas vivendo na Borda do Mundo, é natural para mim reconhecer o estado de espírito da Mãe do Inverno.',
         { se: (st) => st.feitos['dias:abertura'] && st.luz <= 15, t: 'As mãos estavam frias. Nove dias segurando a luz sem bebida.' }, // v35 (P1)
-        { se: (st) => st.feitos['dias:abertura'] && st.luz > 15 && st.luz < 30, t: 'As pontas dos dedos ainda guardavam alguma coisa dos nove dias.' }, // v35 (P1)
+        { se: (st) => st.feitos['dias:abertura'] && st.luz > 15 && st.luz < 30, t: 'As pontas dos dedos ainda guardavam um pouco do calor dos nove dias.' }, // v35 (P1)
         { se: (st) => st.feitos['dias:abertura'] && st.luz >= 30, t: 'Os pulsos ainda estavam quentes dos nove dias. Puxei as mangas até os dedos.' }, // v35 (P1)
         'Saí da soleira rumo à armadilha de cova que uso para capturar os pinguins. Os Aug adoram o sabor de pinguins, mas, com mais que o dobro da altura de um homem, é muito difícil capturarem um. E eles não sabem fazer armadilhas. O escambo é simples: eu junto centenas de pinguins e troco com eles por outros materiais. Pele de urso das neves, madeiras das árvores de Frígia e, claro, bebida alcoólica. Muita.',
       ] },
@@ -196,7 +197,7 @@ window.LIVRO = {
             texto: [
               'A água do degelo na bacia tem uma película de gelo que eu quebro com o dedo toda manhã.', // NOVO
               { se: (st) => st.escolhas.armadilha === 'rapido', t: 'Lavei as mãos duas vezes. A segunda foi por causa do cheiro, que não era da água.' }, // NOVO
-              { se: (st) => st.escolhas.armadilha === 'frio', t: 'Lavei as mãos, que não tinham tocado em nada. Lavei por hábito. Alguém como eu precisa ter hábitos e não questioná-los.' }, // NOVO
+              { se: (st) => st.escolhas.armadilha === 'frio', t: 'Lavei as mãos, embora não tivessem matado nenhum. Lavei por hábito. Alguém como eu precisa ter hábitos e não questioná-los.' }, // NOVO
               { se: (st) => st.escolhas.armadilha === 'salvar', t: 'Lavei as mãos. Havia uma pena de pinguim presa na manga, e eu a deixei onde estava.' }, // NOVO
             ] },
           { id: 'janela', rotulo: 'A janela', x: 44.5, y: 29, w: 16, h: 25, som: 'vidraca-geada',
@@ -321,7 +322,7 @@ window.LIVRO = {
             '— Último aviso. Ou o trenó, ou a estrada.',
             { se: (st) => st.f.olhouBesta, t: 'Eu sabia que ele ia atirar, e mesmo assim não fui rápido o bastante.' },
             'A seta entrou no meu ombro direito e me girou meio corpo. Cheguei nele assim mesmo, torto, antes que armasse a segunda, e a lâmina entrou abaixo das costelas, até o cabo.',
-            'Ele caiu de costas na neve, me olhando sem entender. O de perna ruim puxou o mais novo para trás da crista. Não voltaram para buscá-lo.',
+            'Ele caiu de costas na neve, me olhando sem entender. O de perna ruim puxou o mais novo para trás da crista. Não voltaram para buscar o companheiro.',
             'Fiquei de joelhos ao lado dele até ele parar. Mais de cinquenta anos escondido na Borda do Mundo, e o que eu fiz para continuar vivo foi isso.',
             'Arranquei a seta sozinho, sentado na neve. O braço ainda respondia, mas cada vez que eu fechava a mão, a dor subia até a nuca e apagava todo o resto.',
           ] }, // v24: só a espada mata; a magia dele não mata
@@ -340,6 +341,7 @@ window.LIVRO = {
             '— Vocês estão com fome, não com raiva. Tem diferença, e eu conheço as duas.',
             '— E se eu for mesmo um Conjurador, acham que uma besta basta?', // v35 voz
             'Peguei cinco pinguins e pus nas mãos do mais novo, não nas do líder. O garoto ficou parado, segurando os bichos contra o peito.',
+            'O alto baixou a besta.', // v46 (F5)
             'O garoto perguntou, ainda com os pinguins no colo:', // v43 clareza
             '— De onde você é, velho?',
             'Não respondi. Foram embora pelo mesmo caminho por onde vieram, e o mais novo olhou para trás duas vezes.',
@@ -357,7 +359,7 @@ window.LIVRO = {
         { se: (st) => !st.f.naoVisto && st.escolhas.cacadores === 'dar', t: 'Cheguei ao Glaciar com o trenó mais leve: oitenta e poucos pinguins. Os Aug sabem contar até cem quando o assunto é comida.' },
         { se: (st) => !st.f.naoVisto && st.escolhas.cacadores === 'mentir', t: 'Tinha usado o nome dos Aug para assustar homens. Se soubessem o medo que metem nos outros, dominariam o mundo. Ainda bem que só querem pinguim.' },
         { se: (st) => !st.f.naoVisto && st.escolhas.cacadores === 'lutar', t: 'Puxei o trenó com a mão esquerda até o Glaciar, com o braço direito morto ao lado do corpo e o sangue endurecido na manga. Com sorte, o álcool ia afogar a dor.' },
-        { se: (st) => !st.f.naoVisto && st.escolhas.cacadores === 'gelo', t: 'Olhei para trás o resto do caminho. Ninguém me seguia, o que não me deixou mais tranquilo. Talvez nem precisassem me seguir. Bastava contarem a alguém.' },
+        { se: (st) => !st.f.naoVisto && st.escolhas.cacadores === 'gelo', t: 'Olhei para trás o resto do caminho. Ninguém me seguia, o que não me deixou mais tranquilo.' },
         { se: (st) => !st.f.naoVisto && st.escolhas.cacadores === 'fome', t: 'O trenó estava cinco pinguins mais leve. Não senti diferença no peso.' },
         'A boca do Glaciar Oco me engoliu como sempre: devagar, azul, e com aquele cheiro.',
       ] }, // NOVO v25
@@ -375,7 +377,7 @@ window.LIVRO = {
         { se: (st) => st.f.deuPinguins, t: '— Certo, Nuuk. Vim falar dos pinguins. São menos do que eu queria, oitenta e poucos. Ainda tenho na minha cabana muita madeira e pele. Nessa temporada preciso apenas de banha e do destilado.' }, // NOVO v22
         { se: (st) => st.f.deuPinguins, t: '— PINGUIM POUCO. BEBIDA POUCA.' }, // NOVO v22
         { se: (st) => st.f.deuPinguins, t: 'Era o comércio mais honesto que eu conhecia.' }, // v35 (H2)
-        { se: (st) => quieto(st), t: 'Nuuk esperou a resposta olhando para os pinguins.' }, // NOVO v21 (quieto)
+        { se: (st) => quieto(st), t: 'Nuuk demorou a responder, olhando para os pinguins.' }, // NOVO v21 (quieto)
         { se: (st) => medido(st), t: 'Nuuk tinha líquen novo nos ombros. Fazia um ano que eu não o via.' }, // NOVO v21 (medido)
         { se: (st) => aceso(st), t: 'Os Aug vivem tão devagar que o musgo cresce neles como cresce nas pedras. Nuuk tinha líquen novo nos ombros, e eu calculei sem querer quantos invernos aquilo levava para pegar.' }, // NOVO v21 (aceso)
       ],
@@ -386,12 +388,13 @@ window.LIVRO = {
         { eixo: 'perto', id: 'esperar', txt: 'Esperar que Nuuk faça primeiro.', rs: 'Esperou Nuuk fazer o sinal primeiro.', flag: 'sinal',
           resultado: ['Os Aug agem como se tivessem todo o tempo do mundo. Eu realmente tenho.', 'Nuuk acabou abrindo a mão sobre o peito e a virou para baixo, como quem entrega um peso. É o sinal dos Aug para uma troca justa. Devolvi o gesto.'] },
         { eixo: 'longe', id: 'apontar', txt: 'Só apontar o trenó.', rs: 'Só apontou o trenó.',
-          resultado: ['Apontei o trenó. Nuuk olhou para a minha mão vazia antes de olhar para os pinguins.'] },
+          resultado: ['Nuuk olhou para a minha mão vazia antes de olhar para os pinguins.'] },
       ] } },
 
     { id: 'c-passo', zona: 'tunel', fundo: { video: 'assets/video/glaciar-walk.mp4', img: 'assets/images/seguindo-nuuk.jpg', dim: .35, foco: '38% 55%', clima: 'cristais' }, passosGigante: true,
       texto: [
-        'Ele não respondeu, só se virou. Por mais lentos que sejam a cada passo, a estatura deles me obriga a correr para acompanhá-lo.',
+        { se: (st) => st.f.sinal, t: 'Feita a troca, ele se virou. Por mais lentos que sejam a cada passo, a estatura deles me obriga a correr para acompanhá-lo.' }, // v46 (F2)
+        { se: (st) => !st.f.sinal, t: 'Ele não respondeu, só se virou. Por mais lentos que sejam a cada passo, a estatura deles me obriga a correr para acompanhá-lo.' },
       ],
       escolha: { id: 'passo', opcoes: [
         { eixo: 'perto', id: 'correr', txt: 'Correr atrás dele.',
@@ -408,6 +411,7 @@ window.LIVRO = {
         '— GROMM TAR MAL.',
         '— NUM CONSEGUIR FICAR DE PÉ.',
         '— NUNCA VER GROMM ASSIM.',
+        'Quando nos viram, calaram.', // v46 (F3)
       ],
       escolha: { id: 'atencao', pergunta: 'O que Aheryn percebe?', opcoes: [
         { eixo: 'perto', id: 'nuuk', txt: 'Nuuk.',
@@ -415,7 +419,7 @@ window.LIVRO = {
         { id: 'gelo', txt: 'O gelo.', luz: 2,
           resultado: ['Por baixo da camada turquesa há outra, mais escura, e por baixo dela outra. Contei sete antes de o azul ficar escuro demais.'] }, // NOVO
         { id: 'cheiro', txt: 'O cheiro.',
-          resultado: ['Peixe velho, gordura e alguma coisa doce por baixo, a raiz que eles mastigam para fazer o destilado.'] }, // NOVO
+          resultado: ['Peixe velho, gordura e, por baixo, um doce que eu conhecia bem.'] }, // NOVO
       ] } },
 
     { id: 'd-nuuk', zona: 'tunel', fundo: { img: 'assets/images/nuuk.jpg', kb: 'out', dim: .4, foco: '62% 8%', clima: 'cristais' },
@@ -474,7 +478,7 @@ window.LIVRO = {
           { id: 'cacos', rotulo: 'Um caco', x: 68, y: 80, w: 34, h: 18, flag: 'viuCacos', flags: ['examinou_bronze'], som: 'bronze-caco', voz: (st) => (st.f.leu_tacets ? 'bronze-2' : 'bronze-1'),
             texto: (st) => 'Peguei um caco. Frio, pesado para o tamanho, com as bordas ainda vivas, de quem quebrou há pouco. Bronze aqui?' + (st.f.leu_tacets ? ' Nada bom.' : '') }, // v38 (O9)
           { id: 'pes', rotulo: 'Os pés de Nuuk', x: 22, y: 72, w: 30, h: 30, flag: 'olhouPes', flags: ['leuNuuk'],
-            texto: 'Os pés dele paravam na soleira, com os dedos virados para trás, prontos para sair. Os Aug não recuam diante de quase nada.' },
+            texto: 'Os pés de Nuuk tinham parado na soleira, já virados para a saída. Os Aug não recuam diante de quase nada.' },
         ],
       },
       depois: [
@@ -483,7 +487,7 @@ window.LIVRO = {
         { se: (st) => st.f.viuCacos, t: 'Peguei um caco. Frio, pesado para o tamanho, com as bordas ainda vivas, de quem quebrou há pouco. Bronze aqui?' },
         { se: (st) => st.f.viuCacos && st.f.leu_tacets, t: 'Nada bom.' },
         { se: (st) => st.f.viuCacos, t: 'Larguei o caco onde estava. Depois disso fiquei de sobreaviso, com o peso nos calcanhares.' },
-        { se: (st) => st.f.olhouPes, t: 'Os pés dele paravam na soleira, com os dedos virados para trás, prontos para sair. Os Aug não recuam diante de quase nada.' },
+        { se: (st) => st.f.olhouPes, t: 'Os pés de Nuuk tinham parado na soleira, já virados para a saída. Os Aug não recuam diante de quase nada.' },
         { se: (st) => !st.f.olhouFerida && !st.f.olhouPeito && !st.f.viuCacos && !st.f.olhouPes, t: 'Não olhei nada com atenção. Na casa dos outros não se encara o dono.' },
       ] },
 
@@ -503,14 +507,14 @@ window.LIVRO = {
         { eixo: 'perto', id: 'assumir', txt: 'Tomar a culpa para mim.', rs: 'Tomou a culpa para si.', aug: 1, flag: 'culpaMinha', aviso: 'Nuuk sabe quem mentiu por ele.',
           resultado: ['— Fui eu que insisti em vir, Gromm. Nuuk não queria me trazer.', 'Nuuk soltou o ar devagar, um som de fole velho. Gromm virou a cabeça para mim, e era isso que eu queria: que ele olhasse para mim e não para Nuuk.'] },
         { eixo: 'longe', id: 'calar', txt: '…', silencio: true, rs: 'Ficou em silêncio.',
-          resultado: ['Não disse nada. Nuuk encolheu o pescoço entre os ombros, um gigante tentando caber num lugar menor que ele.'] },
+          resultado: ['Nuuk encolheu o pescoço entre os ombros, um gigante tentando caber num lugar menor que ele.'] },
         { eixo: 'longe', id: 'nuuk', txt: 'Deixar a culpa com Nuuk.', rs: 'Deixou a culpa com Nuuk.', aug: -1, flag: 'culpaNuuk', aviso: 'Nuuk sabe quem mentiu sobre ele.',
           resultado: ['— Foi Nuuk que me chamou, Gromm.', 'Era mentira, e Nuuk sabia. Não olhou para mim. Gromm rosnou para ele do fundo do peito, e Nuuk recuou até a entrada.'] },
       ] } },
 
     { id: 'p16', checkpoint: true, se: (st) => !st.f.pulou_gromm, zona: 'glaciar', fundo: { img: 'assets/images/gromm-ferido.jpg', kb: 'in', dim: .45, tint: 'sangue', foco: '72% 35%' },
       texto: [
-        { se: (st) => !st.escolhas.culpa || st.escolhas.culpa === 'calar', t: 'Não esperei a reação de Nuuk e respondi.' },
+        { se: (st) => !st.escolhas.culpa || st.escolhas.culpa === 'calar', t: 'Falei com Gromm, não com Nuuk.' },
         { se: (st) => st.escolhas.culpa === 'assumir' || st.escolhas.culpa === 'nuuk', t: 'Continuei antes que Gromm respondesse.' }, // NOVO v20
         '— Vim te ajudar, Gromm. Sei que está mal da barriga.',
         '— SE PEQUENINO ANDAR MAIS PERTO DE GROMM, PEQUENINO ESMAGADO.',
@@ -556,12 +560,12 @@ window.LIVRO = {
         { se: (st) => !st.f.pulou_gromm && !olhouGromm(st), t: '— Certo, vamos buscar a bebida. Espero que melhore da dor de barriga, Gromm.' },
         { se: (st) => !st.f.pulou_gromm, t: 'Nuuk não disse mais nada. Só me levou de volta pelos túneis.' },
         { se: (st) => st.aug >= 1, t: 'No caminho, sem se virar, ele empurrou com o pé uma pedra solta para fora da minha frente.' }, // NOVO
-        { se: (st) => st.escolhas.atencao === 'nuuk', t: 'Ele pisou nas mesmas duas marcas da ida.' }, // NOVO (eco: o que Aheryn percebeu)
+        { se: (st) => st.escolhas.atencao === 'nuuk' && !st.f.pulou_gromm, t: 'Ele pisou nas mesmas duas marcas da ida.' }, // NOVO (eco: o que Aheryn percebeu)
         { se: (st) => st.aug <= -1 && !st.f.pulou_gromm, t: 'No caminho, ele manteve mais distância entre nós dois do que na ida.' }, // NOVO
         { se: (st) => st.aug <= -1 && st.f.pulou_gromm, t: 'No caminho, ele manteve mais distância entre nós dois do que antes.' }, // NOVO
         { se: (st) => perfil(st) >= 2, t: 'No túnel, andei mais perto dele do que costumo andar de alguém.' }, // NOVO
         { se: (st) => perfil(st) <= -2, t: 'Nuuk caminhava à minha frente, e eu atrás, contando os passos dele.' }, // NOVO
-        { se: (st) => quieto(st), t: 'Na volta não pensei em nada. Era o mais seguro.' }, // NOVO v21 (quieto)
+        { se: (st) => quieto(st), t: 'No resto do caminho não pensei em nada. Era o mais seguro.' }, // NOVO v21 (quieto)
         { se: (st) => medido(st) && !st.f.pulou_gromm, t: 'Na volta, o sangue de Gromm ficou comigo mais tempo do que eu queria.' }, // NOVO v21 (medido)
         { se: (st) => aceso(st) && !st.f.pulou_gromm, t: 'Um gigante que derruba mamutes não sangra por causa de uma barriga. Alguma coisa tinha entrado no Glaciar Oco e saído em pedaços, e eu não parava de pensar no que podia ser.' }, // NOVO v21 (aceso)
         { se: (st) => perfil(st) > -2 && perfil(st) < 2 && st.f.pulou_gromm, t: 'Pensei em perguntar de novo sobre Gromm, mas Nuuk andava rápido demais para perguntas.' }, // NOVO
@@ -607,11 +611,11 @@ window.LIVRO = {
       minijogo: 'frascos',
       frascos: { total: 12, poucos: 8, numeros: ['Um.', 'Dois.', 'Três.', 'Quatro.', 'Cinco.', 'Seis.', 'Sete.', 'Oito.', 'Nove.', 'Dez.', 'Onze.', 'Doze.'], acabou: 'A bexiga secou antes do último frasco.', instrucao: 'Encher os frascos' },
       depois: [
-        { se: (st) => st.f.deuPinguins, t: 'Nuuk me deu menos destilado do que nos outros invernos. Os pinguins que ficaram com os caçadores faltaram para o resto. Cada frasco ia ter de durar mais do que um mês.' }, // NOVO v22
+        { se: (st) => st.f.deuPinguins, t: 'Nuuk me deu menos destilado do que nos outros invernos, porque eu tinha trazido menos pinguins. Cada frasco ia ter de durar mais do que um mês.' }, // NOVO v22
         { se: (st) => (st.f.derramou || 0) >= 2, t: 'Derramei um pouco. Nuuk se abaixou e lambeu o gelo onde tinha caído.' }, // v35 (P2)
         { se: (st) => !st.f.derramou, t: 'Não derramei uma gota.' }, // v35 (P2)
         { se: (st) => quieto(st), t: 'O cheiro subiu e eu não deixei que levasse nada junto.' }, // NOVO v21 (quieto)
-        { se: (st) => medido(st) && !st.f.deuPinguins, t: 'Doze, um por lua, como sempre.' },
+        { se: (st) => medido(st) && !st.f.deuPinguins && !(st.f.frascosCheios < 12), t: 'Doze, um por lua, como sempre.' },
         { se: (st) => aceso(st), t: 'Os Lúmae teriam feito disso uma ciência: a raiz certa, o tempo certo, um tratado sobre a melhor maneira de esquecer.' }, // NOVO v21 (aceso)
       ] },
 
@@ -619,8 +623,8 @@ window.LIVRO = {
       texto: ['Nuuk deu um nó na boca da bexiga e ficou parado, esperando.'],
       escolha: { id: 'destilaria', pergunta: 'O que Aheryn diz?', opcoes: [
         { eixo: 'perto', id: 'fala', txt: '“Nuuk. Gromm vai ficar bem?”', rs: 'Perguntou a Nuuk por Gromm.',
-          resultado: ['— Nuuk. Gromm vai ficar bem?', '— GROMM AINDA TAR MAL.', 'Guardei os frascos na mochila. Ele esperou eu terminar.'] },
-        { eixo: 'longe', id: 'cala', txt: '…', silencio: true, rs: 'Ficou em silêncio com Nuuk.', resultado: ['Guardei os frascos na mochila. Ele esperou eu terminar.'] },
+          resultado: ['— Nuuk. Gromm vai ficar bem?', '— GROMM AINDA TAR MAL.', 'Guardei os frascos e a banha na mochila. Ele esperou eu terminar.', { se: (st) => st.aug < 1, t: 'Depois sumiu pelo túnel, e eu achei a saída sozinho.' }] },
+        { eixo: 'longe', id: 'cala', txt: '…', silencio: true, rs: 'Ficou em silêncio com Nuuk.', resultado: ['Guardei os frascos e a banha na mochila. Ele esperou eu terminar.', { se: (st) => st.aug < 1, t: 'Depois sumiu pelo túnel, e eu achei a saída sozinho.' }] },
       ] },
       fimDeParte: true },
 
@@ -648,10 +652,10 @@ window.LIVRO = {
       capitular: true,
       texto: [
         'Voltei à cabana com os frascos cheios e a noite em cima do telhado.', // ALTERADO
-        { se: (st) => st.f.matouCacadores, t: 'Na volta passei pelo lugar. A neve já tinha coberto metade dele. Não parei.' }, // NOVO v25
-        { se: (st) => st.escolhas.cacadores === 'gelo', t: 'Na volta, o muro de gelo ainda estava de pé, torto, com a seta partida no pé dele.' }, // NOVO v25
-        { se: (st) => st.f.naoVisto, t: 'Na volta, as pegadas deles cortavam as minhas na crista. Três pares, e nenhum tinha descido.' }, // NOVO v25
-        { se: (st) => st.escolhas.destilaria === 'cala', t: 'Não tinha dito uma palavra a Nuuk desde os túneis. Alguns anos passam assim.' }, // NOVO
+        { se: (st) => st.f.matouCacadores, t: 'Na volta passei pelo caçador morto. A neve já tinha coberto metade dele. Não parei.' }, // NOVO v25
+        { se: (st) => st.escolhas.cacadores === 'gelo', t: 'Na volta, o muro de gelo ainda estava de pé, torto, com a seta partida na base.' }, // NOVO v25
+        { se: (st) => st.f.naoVisto, t: 'Na volta, as pegadas dos caçadores cortavam as minhas na crista. Três pares, e nenhum tinha descido.' }, // NOVO v25
+        { se: (st) => st.escolhas.destilaria === 'cala' && st.escolhas.promessa !== 'volto', t: 'Não tinha dito uma palavra a Nuuk desde os túneis. Alguns anos passam assim.' }, // NOVO
         { se: (st) => st.f.matouCacadores, t: 'Tentei não pensar no homem da besta, e passei a noite nisso.' }, // NOVO v22
         { se: (st) => st.f.feridoBesta, t: 'Tirei a camisa com cuidado. O furo da seta tinha fechado por fora e continuava aberto por dentro.' }, // NOVO v22
         { se: (st) => st.luz <= 30, t: 'Quando os Lúmae ainda se reuniam para… Não. Não pensar nisso.' }, // NOVO
@@ -665,7 +669,7 @@ window.LIVRO = {
         { id: 'fogo', txt: 'Pôr lenha no fogo.', flag: 'fogo',
           resultado: ['Pus duas achas no fogo. Madeira de Frígia, que chegou até aqui em troca de pinguins.', 'Fogo, para quem não sente frio, é só companhia.'] }, // NOVO
         { eixo: 'longe', id: 'frasco', txt: 'Abrir o frasco antes de tirar as luvas.', luz: -3, flag: 'frasco',
-          resultado: ['Abri o frasco antes de tirar as luvas, e o primeiro gole veio com gosto de couro.'] }, // NOVO
+          resultado: ['O primeiro gole veio com gosto de couro.'] }, // NOVO
       ] } },
 
     // v39 (N3): o que contar a Gelunah (o Cap. V cobra)
@@ -870,8 +874,8 @@ window.LIVRO = {
         { se: (st) => !st.f.pulou_gromm, t: 'Foi então que pensei em Gromm: nos cacos de bronze espalhados pelo chão do seu aposento, no sangue, na pedra que ele me jogou. Três Tacets não fazem tanto estrago. Deviam ser trinta, ou perto disso. Talvez Gromm os tivesse enfrentado por mim, talvez só porque entraram no aposento dele. Nunca saberia ao certo. Desejei, sem poder dizer isso a ninguém, que ele estivesse melhor.' }, // v37 (E7)
         { se: (st) => st.f.pulou_gromm, t: 'Foi então que pensei no Glaciar, que ficava no caminho deles. Pensei em Gromm, que eu não tinha visto, e no mal-estar que Nuuk nunca explicou. Os Aug têm dois estômagos e uma digestão incrível, e preferi acreditar que era só isso. Desejei, sem poder dizer isso a ninguém, que ele estivesse melhor.' }, // NOVO
         { se: (st) => st.aug >= 1, t: 'Pensei em Nuuk também, que na noite anterior tirara uma pedra do meu caminho sem se virar.' }, // NOVO
-        { se: (st) => st.f.leuNuuk, t: 'O medo nos pés de Nuuk, na soleira do aposento, não era de Gromm.' }, // NOVO v20
-        { se: (st) => st.f.culpaMinha, t: 'Eu tinha tomado para mim a culpa de entrar no aposento dele. A dívida corria no sentido contrário.' }, // NOVO v20
+        { se: (st) => st.f.leuNuuk, t: 'O medo nos pés de Nuuk, na soleira do aposento, não era só de Gromm.' }, // NOVO v20
+        { se: (st) => st.f.culpaMinha, t: 'Eu tinha tomado para mim a culpa de entrar no aposento de Gromm. A culpa que eu tinha era outra.' }, // NOVO v20
         { se: (st) => st.f.culpaNuuk, t: 'E eu tinha posto em Nuuk a culpa de me levar até lá.' }, // NOVO v20
         { se: (st) => st.f.insistiu, t: 'Sujeira, Nuuk tinha dito. Duas vezes, porque eu perguntei duas vezes.' }, // NOVO v20
         { se: (st) => st.f.matouCacadores, t: 'Na véspera, um homem de Frígia tinha morrido na minha espada por causa de pinguins. Os três Tacets, que vinham me matar, estavam inteiros no fundo da água. Não soube dizer qual das duas coisas pesava mais.' }, // NOVO v22
@@ -903,7 +907,7 @@ window.LIVRO = {
       texto: [
         'Voltei à soleira uma última vez.',
         'A oeste, sob o gelo, o frio tinha um peso conhecido. Ela estava perto, ou estivera, ou estaria. Com ela os tempos do verbo nunca foram firmes. Não disse adeus. Não se diz adeus a uma vizinha que vai durar mil anos depois de a nossa estrada ter virado pó; seria pretensão minha. Apenas olhei o norte branco uma vez, demoradamente.',
-        { se: (st) => st.gelunah >= 1, t: 'Por um instante, o vento virou de norte para oeste e voltou.' }, // NOVO
+        { se: (st) => st.gelunah >= 1, t: 'O vento virou de norte para oeste e voltou.' }, // NOVO
         { se: (st) => quieto(st), t: 'Fechei a porta da cabana sem olhar para dentro.' }, // NOVO v21 (quieto)
         { se: (st) => medido(st), t: 'Olhei a cabana uma vez antes de fechar a porta. Pequena de propósito, como sempre.' }, // NOVO v21 (medido)
         { se: (st) => aceso(st), t: 'Cinquenta e seis riscos na viga, cinquenta e sete na memória. Um dos dois estava errado, e eu ia embora sem saber qual.' }, // NOVO v21 (aceso)
@@ -929,7 +933,7 @@ window.LIVRO = {
             { se: (st) => st.f.promessaNuuk, t: '— UM DIA… COM PINGUIM.' }, // v39 (N2)
             { se: (st) => st.f.sinal, t: 'Antes de eu virar as costas, Nuuk abriu a mão sobre o peito e a virou para baixo. Não havia nada para trocar.' }, // v38 (O7)
             { se: (st) => st.escolhas.dicaGromm === 'precisa' || st.escolhas.dicaGromm === 'vaga', t: 'Pedi que lembrasse Gromm do que eu tinha dito. Ele abaixou a cabeça bem lentamente, e entendi que era sim.' },
-            'Do alto da encosta não olhei para trás, talvez com medo de mudar de ideia e ficar.',
+            'Virei as costas e subi a encosta. Lá do alto não olhei para trás, talvez com medo de mudar de ideia e ficar.',
           ] },
         { eixo: 'perto', id: 'treno', txt: 'Deixar o trenó na porta da cabana, para Nuuk achar.', rs: 'Deixou o trenó na porta para Nuuk.', aviso: 'Nuuk vai achar o trenó.',
           fundo: { img: 'assets/images/treno-porta.jpg', kb: 'none', dim: .38, foco: '62% 60%', clima: 'neve' },

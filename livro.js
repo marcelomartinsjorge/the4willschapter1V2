@@ -32,7 +32,7 @@ const UI = {
     segure: 'segure', mg: { escuta: 'Ouvir pelo frio', goles: 'Um pensamento a menos', 'hino-do-gelo': 'O gelo obedece', cabana: 'Conferir a casa', despedida: 'O que levar', olhar: 'Olhar sem ser visto', frascos: 'Encher os frascos' },
     ex: { abrir: 'Abrir', fechar: 'Fechar', voltar: '← Voltar', levar: 'Levar', deixar: 'Deixar', recolocar: 'Recolocar a tábua', falta: 'Escolha o que fazer com o diário antes de partir.', diarioCab: 'Lembranças do Velho Mundo', deslize: 'Deslize para ver a cabana inteira', deslizeOlhar: 'Deslize para ver o aposento' },
     dica: { escuta: 'Segure para deixar a luz descer até os pés e ouvir o chão. Solte para abrir os olhos.', frascos: 'Segure para derramar o destilado e solte na marca. Passou da marca, derrama no chão.', olhar: 'Segure um ponto para olhar. Cabem dois olhares no tempo de uma respiração de Gromm. Cada olhar acende um pouco a luz.', cabana: 'Toque em cada coisa da cabana antes de sair.', despedida: 'Escolha o que vai na mochila.', goles: 'Cada gole apaga um pensamento. Você escolhe quais afogar e quando parar de beber. O que ficar aceso vira Luz.', jogo: (r) => `${['A luz quase não acendeu hoje.', 'A luz está nas pontas dos dedos.', 'A luz está nos pulsos.', 'A luz chegou ao pescoço.', 'A luz chegou ao peito.', 'A luz chegou ao rosto.'][r]} O que acendeu começa aceso no gelo, mas faz os Tacets chegarem mais rápido.` }, dicaSegure: 'segure para seguir', dicaApaga: 'toque para apagar',
-    coverEye: 'As Quatro Vontades · Livro I · Capítulo I', coverLede: 'Cem anos escondido no fim do mundo. Aheryn: o último dos Lúmae.', coverGo: 'Entrar no mundo gelado', coverCont: 'Continuar de onde parei', coverRestart: 'Começar do início', coverHint: 'Use fones. Avance com o botão, com a seta → ou deslizando para o lado.',
+    coverEye: 'As Quatro Vontades · Livro I · Capítulo I', coverLede: 'Cem anos escondido no fim do mundo. Aheryn: o último dos Lúmae.', coverGo: 'Entrar no mundo gelado', coverCont: 'Continuar de onde parei', coverRestart: 'Começar do início', coverHint: 'Use fones para uma experiência melhor. Leia com atenção, no seu tempo. Avance deslizando a tela ou com as teclas →, Espaço ou Enter.', coverHintToque: 'Use fones para uma experiência melhor. Leia com atenção, no seu tempo. Avance deslizando a tela.',
     luzTitle: 'A Luz do Aheryn: sobe quando ele sente, lembra e canta; desce quando ele se cala',
     confirm: 'Recomeçar o capítulo? Suas escolhas serão apagadas.', capI: 'Capítulo I', fimCap: 'Fim do Capítulo I', ficou: 'O que ficou de você no gelo', luz: 'Luz', suas: 'O que você levou', pedraQ: 'A pedra', diarioQ: 'O diário', levouPedra: 'Levou a pedra', deixouPedra: 'Deixou a pedra onde estava', nuncaPedra: 'Nunca a encontrou', levouDiario: 'Levou o diário', deixouDiario: 'Deixou o diário', reler: 'Reler e escolher diferente', mesmo: (p) => `${p}% dos leitores fizeram o mesmo`,
     fraseAlta: 'Aheryn deixou a luz subir mais do que devia. Alguém, em algum lugar, pode ter visto.', fraseBaixa: 'Aheryn quase não acendeu. Em cem léguas, não haveria quem soubesse que ele esteve ali.', fraseMeio: 'Aheryn acendeu e apagou na medida de quem sobrevive há um século.',
@@ -51,7 +51,7 @@ const UI = {
     segure: 'hold', mg: { escuta: 'Listen through the cold', goles: 'One thought less', 'hino-do-gelo': 'The ice obeys', cabana: 'Check the house', despedida: 'What to take', olhar: 'Look without being seen', frascos: 'Fill the flasks' },
     ex: { abrir: 'Open', fechar: 'Close', voltar: '← Back', levar: 'Take it', deixar: 'Leave it', recolocar: 'Put the board back', falta: 'Decide what to do with the diary before leaving.', diarioCab: 'Memories of the Old World', deslize: 'Swipe to see the whole cabin', deslizeOlhar: 'Swipe to see the whole chamber' },
     dica: { escuta: 'Hold to let the light sink to your feet and hear the ground. Let go to open your eyes.', frascos: 'Hold to pour the spirit and let go at the line. Past the line, it spills on the floor.', olhar: 'Hold a spot to look. There is time for two looks in one of Gromm’s breaths. Each look lights you a little.', cabana: 'Touch each thing in the cabin before leaving.', despedida: 'Choose what goes in the pack.', goles: 'Each swallow drowns one thought. You choose which to drown and when to stop drinking. Whatever stays lit becomes Light.', jogo: (r) => `${['The light barely rose today.', 'The light is at the fingertips.', 'The light is at the wrists.', 'The light has reached the neck.', 'The light has reached the chest.', 'The light has reached the face.'][r]} What is lit starts lit in the ice, but it brings the Tacets faster.` }, dicaSegure: 'hold to follow', dicaApaga: 'tap to put it out',
-    coverEye: 'The Four Wills · Book I · Chapter I', coverLede: 'A hundred years hidden at the end of the world. Aheryn: the last of the Lúmae.', coverGo: 'Enter the frozen world', coverCont: 'Continue where I left off', coverRestart: 'Start from the beginning', coverHint: 'Wear headphones. Move on with the button, the → key, or a swipe.',
+    coverEye: 'The Four Wills · Book I · Chapter I', coverLede: 'A hundred years hidden at the end of the world. Aheryn: the last of the Lúmae.', coverGo: 'Enter the frozen world', coverCont: 'Continue where I left off', coverRestart: 'Start from the beginning', coverHint: 'Wear headphones for a better experience. Read closely, at your own pace. Move on by swiping, or with the →, Space or Enter keys.', coverHintToque: 'Wear headphones for a better experience. Read closely, at your own pace. Swipe to move on.',
     luzTitle: 'Aheryn’s Light: it rises when he feels, remembers and sings; it falls when he goes silent',
     confirm: 'Restart the chapter? Your choices will be erased.', capI: 'Chapter I', fimCap: 'End of Chapter I', ficou: 'What of you remained in the ice', luz: 'Light', suas: 'What you carried', pedraQ: 'The stone', diarioQ: 'The diary', levouPedra: 'Took the stone', deixouPedra: 'Left the stone where it was', nuncaPedra: 'Never found it', levouDiario: 'Took the diary', deixouDiario: 'Left the diary', reler: 'Read again and choose differently', mesmo: (p) => `${p}% of readers did the same`,
     fraseAlta: 'Aheryn let the light rise more than he should have. Someone, somewhere, may have seen it.', fraseBaixa: 'Aheryn barely lit at all. No one for a hundred leagues would know he had been there.', fraseMeio: 'Aheryn lit and dimmed in the measure of someone who has survived for a century.',
@@ -402,25 +402,66 @@ function sobePensa(th, k, cb) {
   let raf = 0, t0 = 0, fim = false;
   const vida = th.vida || 7500;
   if (th.voz) fala(th.voz);
-  const morre = setTimeout(() => { if (fim || !el.isConnected) return; fim = true; el.classList.add('contido'); st.feitos['pe:' + th.id] = 'conteve'; salvar(); if (th.luzSolta) { mudaLuz(th.luzSolta); A.ctx && A.apaga(); } if (th.vozCortar) fala(th.vozCortar); setTimeout(() => el.remove(), 1600); fimCb('conteve'); }, vida);
+  // v45: enquanto o dedo segura, o tempo do pensamento para; ao soltar, ele continua de onde parou, com uma folga para tentar de novo
+  let morre = 0, resta = vida, desde = 0, preso = false;
+  const corre = (ms) => { clearTimeout(morre); resta = ms; desde = performance.now(); morre = setTimeout(acaba, ms); };
+  const acaba = () => { if (fim || !el.isConnected) return; fim = true; el.classList.add('contido'); st.feitos['pe:' + th.id] = 'conteve'; salvar(); Olhos.fim('conteve'); if (th.luzSolta) { mudaLuz(th.luzSolta); A.ctx && A.apaga(); } if (th.vozCortar) fala(th.vozCortar); setTimeout(() => el.remove(), 1600); fimCb('conteve'); };
+  corre(vida);
   let avisou = false; const fimCb = (r) => { if (avisou) return; avisou = true; cb && cb(r); };
   const segue = () => {
     if (fim) return; fim = true; clearTimeout(morre); cancelAnimationFrame(raf); el.classList.add('seguido');
-    st.feitos['pe:' + th.id] = 'seguiu'; registrar('pensa:' + th.id, 'seguiu'); salvar(); if (th.vozSeguir) fala(th.vozSeguir);
+    Olhos.fim('seguiu'); st.feitos['pe:' + th.id] = 'seguiu'; registrar('pensa:' + th.id, 'seguiu'); salvar(); if (th.vozSeguir) fala(th.vozSeguir);
     mudaLuz(th.luz || 4);
     if (th.mais) setTimeout(() => { txt.insertAdjacentHTML('beforeend', pHTML(tr(th.mais), 'novo pensado')); panel.scrollTop = panel.scrollHeight; }, 700);
     if (th.prende) setTimeout(() => { document.body.classList.add('prende'); A.ctx && A.prende(); setTimeout(() => document.body.classList.remove('prende'), 2400); }, 1500);
     setTimeout(() => el.remove(), 1500); fimCb('seguiu');
   };
   const anda = () => { const q = Math.min(1, (performance.now() - t0) / 1100); el.style.setProperty('--k', q.toFixed(3)); if (q >= 1) return segue(); raf = requestAnimationFrame(anda); };
-  el.addEventListener('pointerdown', (ev) => { if (fim) return; ev.preventDefault(); cancelAnimationFrame(raf); t0 = performance.now(); el.classList.add('segura'); raf = requestAnimationFrame(anda); });
-  const solta = () => { if (fim) return; cancelAnimationFrame(raf); el.classList.remove('segura');
+  el.addEventListener('pointerdown', (ev) => { if (fim) return; ev.preventDefault(); if (!preso) { preso = true; resta -= performance.now() - desde; clearTimeout(morre); Olhos.segura(true); } cancelAnimationFrame(raf); t0 = performance.now(); el.classList.add('segura'); raf = requestAnimationFrame(anda); });
+  const solta = () => { if (fim || !preso) return; preso = false; Olhos.segura(false); corre(Math.max(resta, 1600)); cancelAnimationFrame(raf); el.classList.remove('segura');
+    if (!el.querySelector('.pensa-dica')) el.insertAdjacentHTML('beforeend', `<small class="pensa-dica">${esc(U('dicaSegure'))}</small>`); // v45: quem só tocou lê que é para segurar
     // v29: o toque curto responde (o anel enche um pouco e volta), para o jogador descobrir que segurar faz alguma coisa
     const k0 = parseFloat(el.style.getPropertyValue('--k')) || 0; el.style.setProperty('--k', Math.max(k0, .33).toFixed(2)); clearTimeout(el._volta); el._volta = setTimeout(() => { if (!fim) el.style.setProperty('--k', '0'); }, 280); };
   ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => el.addEventListener(ev, solta));
   el.addEventListener('contextmenu', (ev) => ev.preventDefault());
   el.addEventListener('keydown', (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && !fim) { ev.preventDefault(); segue(); } });
 }
+// v46: a abertura pelos olhos dele. O último gole, o escuro, e depois um piscar por dia, com a cabana cada vez mais nítida.
+// segurar um pensamento abre os olhos e doura a cabana; deixar passar fecha os olhos e esfria tudo.
+const Olhos = (() => {
+  let el = null, base = .4, ts = [];
+  const depois = (ms, fn) => ts.push(setTimeout(() => el && fn(), ms));
+  const abre = (v) => el && el.style.setProperty('--ab', v), ouro = (v) => el && el.style.setProperty('--ouro', v);
+  const DIAS = ['dia', 'noite', 'cedo', 'dia', 'noite', 'cedo', 'noite', 'dia', 'cedo'];
+  const cena = (k) => { // k: 1 a 9 · o borrão e a imagem dobrada somem com os dias
+    const n = Math.max(0, 1 - (k - 1) / 6); el.dataset.hora = DIAS[k - 1] || 'dia';
+    el.style.setProperty('--borra', (n * 7).toFixed(1) + 'px'); el.style.setProperty('--dobra', (n * .45).toFixed(2)); base = .32 + k * .045;
+  };
+  return {
+    get on() { return !!el; },
+    monta(O) {
+      this.sai(true); el = document.createElement('div'); el.id = 'olhos'; el.setAttribute('aria-hidden', 'true');
+      const im = (k, u) => `<i class="ol-im ol-${k}" style="background-image:url('${isrc(u)}')"></i>`;
+      el.innerHTML = `<div class="ol-sala">${im('dia', O.dia)}${im('cedo', O.cedo)}<b class="ol-dobra">${im('dia', O.dia)}${im('cedo', O.cedo)}</b></div><div class="ol-ouro"></div><div class="ol-pe"></div>
+        <svg class="ol-p ol-c" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0H100V100Q50 40 0 100Z"/></svg><svg class="ol-p ol-b" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100H100V0Q50 60 0 0Z"/></svg>`;
+      document.body.insertBefore(el, document.getElementById('fx')); cena(1);
+    },
+    // o gole: devolve a quem chamou quando acabou (ou foi pulado com um toque)
+    gole(O, fim) {
+      const g = document.createElement('div'); g.className = 'ol-gole'; g.style.backgroundImage = `url('${O.poster}')`;
+      const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.src = vsrc(O.gole); g.appendChild(v); el.appendChild(g); v.play().catch(() => {});
+      let foi = false; const acaba = () => { if (foi || !el) return; foi = true; removeEventListener('pointerdown', acaba); g.classList.add('sai'); depois(1300, () => { g.remove(); fim(); }); };
+      depois(40, () => g.classList.add('on')); depois(900, () => { A.ctx && A.sfx('gole', .7); addEventListener('pointerdown', acaba); }); depois(3900, () => A.ctx && A.sfx('gole', .45)); depois(5300, acaba);
+      this._larga = () => removeEventListener('pointerdown', acaba);
+    },
+    dia(k) { if (!el) return; abre(0); ouro(0); el.classList.remove('frio'); depois(k === 1 ? 60 : 330, () => { cena(k); abre(base); }); },
+    segura(sim) { if (!el) return; el.classList.toggle('presa', sim); abre(sim ? .92 : base); ouro(sim ? .5 : 0); },
+    fim(r) { if (!el) return; el.classList.remove('presa'); if (r === 'seguiu') { abre(1); ouro(.75); } else { ouro(0); el.classList.add('frio'); abre(.06); } },
+    escapa() { if (!el) return; cena(9); el.classList.remove('frio'); abre(1.05); ouro(1); depois(2400, () => ouro(.12)); },
+    parado() { if (!el) return; cena(9); abre(1.05); ouro(.12); },
+    sai(ja) { ts.forEach(clearTimeout); ts = []; if (this._larga) this._larga(); if (!el) return; const e = el; el = null; if (ja) return e.remove(); e.classList.add('sai'); setTimeout(() => e.remove(), 1400); },
+  };
+})();
 // v35: os nove dias. Um risco por dia no pé da tela, um pensamento por dia; segurar acende, deixar passar contém.
 function dias(p) {
   const D = p.dias, rs = document.createElement('div'); rs.className = 'riscos';
@@ -429,7 +470,7 @@ function dias(p) {
   const proximo = () => {
     if (P[st.i] !== p || fechou || dias.vez !== vez) return;
     if (k >= D.lista.length) return fecha();
-    const th = D.lista[k]; rs.children[k].classList.add('on'); k++;
+    const th = D.lista[k]; rs.children[k].classList.add('on'); k++; Olhos.dia(k);
     if (A.ctx) A.tone(660, .25, 'sine', .025, 0, .9);
     if (st.feitos['pe:' + th.id]) return timers.push(setTimeout(proximo, 250));
     // quem deixou os três primeiros dias passarem está contendo: os outros passam mais depressa
@@ -446,14 +487,19 @@ function dias(p) {
     // v37: no nono dia a luz escapa, para todo jogador. É ela que traz os Tacets até o Glaciar.
     const E = D.escapa ? 4200 : 0;
     if (D.escapa) {
-      timers.push(setTimeout(() => { if (ok()) escapaLuz(); }, 500));
+      timers.push(setTimeout(() => { if (ok()) { Olhos.escapa(); escapaLuz(); } }, 500));
       timers.push(setTimeout(() => { if (ok()) appendParas([D.escapa]); }, 1700));
     }
     timers.push(setTimeout(() => A.ctx && A.frasco(), 500 + E));
     timers.push(setTimeout(() => { if (ok()) { mostraTitulo(1); if (D.eco) A.eco(D.eco.src, D.eco); } }, 1500 + E));
     timers.push(setTimeout(() => { if (!ok()) return; rs.classList.add('sai'); appendParas(D.saida); setNext(true); }, 4200 + E));
   };
-  timers.push(setTimeout(proximo, D.atraso || 2000));
+  if (!p.olhos) return void timers.push(setTimeout(proximo, D.atraso || 2000));
+  const comeca = () => { if (P[st.i] !== p || dias.vez !== vez) return; txt.classList.remove('espera'); rs.classList.remove('oculto'); timers.push(setTimeout(proximo, D.atraso || 2000)); };
+  Olhos.monta(p.olhos);
+  if (st.feitos['gole:' + p.id]) return comeca();
+  txt.classList.add('espera'); rs.classList.add('oculto');
+  Olhos.gole(p.olhos, () => { st.feitos['gole:' + p.id] = 1; salvar(); comeca(); });
 }
 // ---------------------------------------------------------------- v38: biblioteca de efeitos de tela
 // geada: o frio dela nas bordas · golpe: impacto · corta: pensamento interrompido · soletra: letra a letra · oscila: a memória não confere
@@ -661,6 +707,7 @@ function render(dir = 1) {
   clearTimers(); A.stopNarr(); A.stopVozes && A.stopVozes();
   const p = P[st.i]; if (!p) return;
   setFundo(resolveFundo(p));
+  if (!p.olhos) Olhos.sai(); else if (st.feitos['dias:' + p.id]) { Olhos.monta(p.olhos); Olhos.parado(); }
   if (A.ctx) {
     A.setZone(p.zona);
     if (p.som && dir > 0) A.once(p.som, .55);
@@ -1383,7 +1430,7 @@ const MG = {
 
 // ----- goles: o texto canônico avança a cada gole
 function golesTexto(g) {
-  const pre = st.f.diasContidos ? ['Restava pouco para afogar. Eu tinha feito quase todo o trabalho de manhã, sem frasco.'] : []; // v35
+  const pre = st.f.diasContidos ? ['Restava pouco para afogar. Eu tinha feito quase todo o trabalho naqueles nove dias, sem frasco.'] : []; // v35
   const seq = ['Bebi.',
     'O líquido era espesso na boca. Gosto de ferro primeiro, depois uma doçura enjoativa, de coisa que fermentou tempo demais, e por fim um amargo de terra e de carne crua. Uma gordura cobria a língua e deixava atrás um sal de bicho. Bebida de quem vive entre a vida e a podridão. Era repugnante, e eu não conseguia parar.',
     'Bebi de novo, e foi um pensamento de menos.',
@@ -1411,9 +1458,13 @@ function irProxima() {
 function irAnterior() { const j = idxVis(st.i, -1); if (j < 0) return; st.i = j; A.ctx && A.virar(); render(-1); }
 btnNext.onclick = () => { if (!btnNext.disabled) irProxima(); };
 btnPrev.onclick = irAnterior;
+let porTab = false; // v46: só quem navega com Tab usa Enter e Espaço nos botões; depois de um clique, eles voltam a avançar a página
+addEventListener('keydown', (e) => { if (e.key === 'Tab') porTab = true; }, true); addEventListener('pointerdown', () => { porTab = false; }, true);
 addEventListener('keydown', (e) => {
   if (document.body.classList.contains('mg-on') || !$('#cover').classList.contains('hide')) return;
   if ($('#codex').classList.contains('show')) { if (e.key === 'Escape') $('#codex').classList.remove('show'); return; }
+  // v46: quem anda com Tab aciona o botão em foco; o atalho de avançar só vale fora dos botões
+  if (e.key === 'Enter' || e.key === ' ') { const b = e.target.closest && e.target.closest('button, a[href]'); if (b && !b.disabled && porTab) return; }
   if (['ArrowRight', 'Enter', ' '].includes(e.key)) { e.preventDefault(); if (!btnNext.disabled) irProxima(); }
   else if (e.key === 'ArrowLeft') irAnterior();
   else if (/^[1-4]$/.test(e.key)) { const b = [...box.querySelectorAll('.opt:not(:disabled)')].find((x) => { const k = x.querySelector('.k'); return k && k.textContent === e.key; }); b && b.click(); }
@@ -1484,7 +1535,7 @@ function aplicaIdioma() {
   document.documentElement.lang = LANG === 'pt' ? 'pt-BR' : 'en';
   document.querySelectorAll('.lang').forEach((b) => { b.textContent = LANG === 'pt' ? 'EN' : 'PT'; b.setAttribute('aria-label', LANG === 'pt' ? 'Read in English' : 'Ler em português'); });
   $('#cvEye').textContent = U('coverEye'); $('#cvSub').textContent = LANG === 'en' ? L.subtituloEn : L.subtitulo; $('#cvLede').textContent = U('coverLede');
-  $('#cvGo').textContent = salvo && salvo.i > 0 ? U('coverRestart') : U('coverGo'); $('#cvCont').textContent = U('coverCont'); $('#cvHint').textContent = U('coverHint');
+  $('#cvGo').textContent = salvo && salvo.i > 0 ? U('coverRestart') : U('coverGo'); $('#cvCont').textContent = U('coverCont'); $('#cvHint').textContent = U(matchMedia('(pointer: coarse)').matches ? 'coverHintToque' : 'coverHint'); // v46: no toque não há teclas
   $('.tl .cap').textContent = U('capI'); $('#rhead').textContent = `${L.titulo} · ${LANG === 'en' ? L.subtituloEn : L.subtitulo}`; $('#luz').title = U('luzTitle'); $('#luz .lbl').textContent = U('luz');
   $('#rsEye').textContent = U('fimCap'); $('#rsH').textContent = U('ficou'); $('#rsLuzL').textContent = U('luz'); $('#rsSuas').textContent = U('suasTodas'); $('#rsReler').textContent = U('reler');
   $('#rsProx').textContent = (LANG === 'en' ? L.proximo.tituloEn : L.proximo.titulo) + ' →';
