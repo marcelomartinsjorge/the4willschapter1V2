@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aheryn: o hino do gelo, As Quatro Vontades</title>
-<meta name="description" content="Minigame do Capítulo I de As Quatro Vontades. Três Tacets sobem a encosta; cante o hino e abra o gelo sob eles.">
+<title>Aheryn: The hymn of the ice, The Four Wills</title>
+<meta name="description" content="Minigame from Chapter I of The Four Wills. Three Tacets climb the slope; sing the hymn and open the ice beneath them.">
 <meta name="theme-color" content="#0d1b24">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,11 +16,11 @@
 <canvas id="scene"></canvas>
 
 <div class="chrome">
-  <button id="mute" class="icon" aria-label="Som">
+  <button id="mute" class="icon" aria-label="Sound">
     <svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg>
   </button>
-  <button id="fs" class="icon" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-  <button id="lang" class="icon txt">EN</button>
+  <button id="fs" class="icon" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="lang" class="icon txt">PT</button>
 </div>
 
 <div id="hud">
@@ -34,9 +34,9 @@
 <p id="caption" class="caption"></p>
 
 <section id="title" class="panel">
-  <p class="book" data-t="book">Capítulo I de As Quatro Vontades</p>
+  <p class="book" data-t="book">Chapter I of The Four Wills</p>
   <h1 data-t="title">Aheryn</h1>
-  <p class="sub" data-t="sub">O hino do gelo</p>
+  <p class="sub" data-t="sub">The hymn of the ice</p>
   <p class="lede" data-t="lede"></p>
   <div class="how">
     <div class="legend" aria-hidden="true">
@@ -45,7 +45,7 @@
     </div>
     <p><span data-t="how1"></span><br><span data-t="how2"></span></p>
   </div>
-  <button id="start" class="cta" disabled data-t="loading">Carregando o gelo</button>
+  <button id="start" class="cta" disabled data-t="loading">Loading the ice</button>
   <p class="rotate" data-t="rotate"></p>
   <div id="load"><i></i></div>
 </section>
@@ -56,20 +56,20 @@
   <p id="endTip" class="tip"></p>
   <dl id="stats"></dl>
   <div id="lb">
-    <div id="lbForm"><input id="lbName" maxlength="16" autocomplete="nickname" data-ph="lb_ph"><button id="lbSend" data-t="lb_send">Gravar no placar</button></div>
+    <div id="lbForm"><input id="lbName" maxlength="16" autocomplete="nickname" data-ph="lb_ph"><button id="lbSend" data-t="lb_send">Save score</button></div>
     <p id="lbMsg"></p>
-    <p id="lbTitle" data-t="lb_title">Os que cantaram mais alto</p>
+    <p id="lbTitle" data-t="lb_title">Those who sang the loudest</p>
     <ol id="lbList"></ol>
   </div>
   <div class="row">
-    <button id="again" class="cta" data-t="again">Cantar de novo</button>
-    <button id="back" class="ghost" data-t="back">Voltar ao início</button>
+    <button id="again" class="cta" data-t="again">Sing again</button>
+    <button id="back" class="ghost" data-t="back">Back to start</button>
   </div>
 </section>
 
-<div id="cine"><video id="cineVideo" playsinline webkit-playsinline preload="auto"></video><button id="skip" class="ghost" data-t="skip">Pular</button></div>
+<div id="cine"><video id="cineVideo" playsinline webkit-playsinline preload="auto"></video><button id="skip" class="ghost" data-t="skip">Skip</button></div>
 
-<script type="module" src="game.js?v=43"></script>
+<script type="module" src="game.js?v=47"></script>
 <script>/* v43: medidor para testar no celular (abra com ?debug=1) */
 if(/[?&]debug=1/.test(location.search)){addEventListener('load',()=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:6px;bottom:6px;z-index:99999;font:12px monospace;color:#0f0;background:rgba(0,0,0,.6);padding:3px 6px;pointer-events:none';document.body.appendChild(d);let n=0,t=performance.now(),pior=0,ult=t;const f=(now)=>{n++;pior=Math.max(pior,now-ult);ult=now;if(now-t>1000){const m=performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576)+'MB':'';d.textContent=Math.round(n*1000/(now-t))+' fps · pior '+Math.round(pior)+'ms '+m;n=0;t=now;pior=0}requestAnimationFrame(f)};requestAnimationFrame(f)})}
 </script>
