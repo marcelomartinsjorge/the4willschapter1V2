@@ -99,7 +99,7 @@ window.LIVRO = {
     { id: 'abertura', escuro: true, olhos: { gole: 'assets/clip/bebendo.mp4', poster: 'assets/images/gole.jpg', dia: 'assets/images/cabana-dia.jpg', cedo: 'assets/images/cabana-amanhecer.jpg' }, // v46: a abertura pelos olhos dele
       estado: 'seco', zona: 'borda', fundo: { img: 'assets/images/soleira.jpg', kb: 'none', dim: .95 },
       // v35: os nove dias sem bebida. Segurar acende (+2); deixar passar é conter (−1). A soma é a Luz com que ele sai.
-      dias: { atraso: 2600, lista: [
+      dias: { atraso: 4000, lista: [
         { id: 'dia1', voz: 'abertura-1', vida: 5600, luz: 2, luzSolta: -1, t: 'Na primeira noite de cada estação, a cidade inteira acendia junto.', mais: 'Na Noite Luminosa nada se escondia, e de longe parecia que o chão tinha pegado fogo.' },
         { id: 'dia2', voz: 'abertura-2', vida: 3400, luz: 2, luzSolta: -1, t: 'Gelunah passou baixo ontem. Ou anteontem.' },
         { id: 'dia3', vida: 3600, luz: 2, luzSolta: -1, t: 'Antes da Borda houve outros esconderijos. Lembro de quatro. Devem ter sido mais.', mais: 'Em todos, alguém acabou me achando. Foi sempre pela luz.' },
