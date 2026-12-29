@@ -885,3 +885,16 @@ body.mg-on:has(#mg.escuta) #page, body.mg-on:has(#mg.escuta) #page * { visibilit
 #mg.escuta.ouvindo .es-nao { visibility: hidden; }
 #mg.escuta .es-instr { opacity: .95; text-shadow: 0 1px 8px #000, 0 0 2px #000; }
 #mg.escuta .es-orb { background-color: rgba(3,4,7,.55); }
+
+/* ===== v52: quadros ===== */
+#page.quadro:not(.cartao) { background: linear-gradient(180deg, rgba(9,17,23,.62), rgba(9,17,23,.8)); }
+#page.quadro.in #ptext > p { animation-duration: .6s; }
+#ptext .fr { transition: opacity .55s ease; }
+#ptext.falando .fr:not(.dita) { opacity: .42; }
+.kb-perto .img { animation: kbperto 24s ease-out forwards; }
+@keyframes kbperto { from { transform: scale(1.75); } to { transform: scale(1.95); } }
+.bgl.uma-vez.on video { animation: kbin 26s ease-out forwards; }
+#page.lembranca #ptext > p { font-style: italic; }
+@media (prefers-reduced-motion: reduce) { .kb-perto .img { transform: scale(1.8); } .bgl.uma-vez.on video { animation: none; } #ptext .fr { transition: none; } }
+/* celular deitado: o assunto das imagens novas está à direita, então o texto fica à esquerda */
+@media (max-height: 480px) and (orientation: landscape) { body:not(.lado-dir) #page.quadro:not(.cartao) { left: 0; right: auto; width: 47vw; padding: 12px 22px 10px; bottom: 0; } #page.quadro #rhead { display: none; } }

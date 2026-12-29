@@ -78,7 +78,7 @@ const narrOf = (p) => (typeof p.narracao === 'function' ? p.narracao(st) : p.nar
 const fala = (nome, depois) => { if (A.ctx && nome) A.narrate(vozUrl(nome), depois); };
 // uma fala ou uma fila de falas, uma depois da outra
 // fala na fila: se outra voz do Aheryn está tocando, espera ela acabar (nunca corta, nunca sobrepõe); some se a página mudar
-const falaFila = (nome, pg = st.i, t0 = Date.now()) => { if (!A.ctx || !nome || st.i !== pg) return; if (A.narr && Date.now() - t0 < 15000) { timers.push(setTimeout(() => falaFila(nome, pg, t0), 300)); return; } fala(nome); };
+const falaFila = (nome, pg = st.i, t0 = Date.now()) => { if (!A.ctx || !nome || st.i !== pg) return; if (A.narr && Date.now() - t0 < 45000) { timers.push(setTimeout(() => falaFila(nome, pg, t0), 300)); return; } fala(nome); };
 const falaSeq = (v) => { if (!v) return; if (!Array.isArray(v)) return fala(v); if (!v.length) return; fala(v[0], () => setTimeout(() => falaSeq(v.slice(1)), 350)); };
 const idxVis = (from, dir) => { let i = from + dir; while (i >= 0 && i < P.length && !visivel(P[i])) i += dir; return i; };
 
@@ -129,13 +129,18 @@ const A = {
   async narrate(url, onEnd, pensa) {
     this.stopNarr(); const b = await this.buf(url); if (!b) return false;
     const s = this.ctx.createBufferSource(); s.buffer = b; s.connect(pensa ? this.mente() : this.master); s.start();
-    this.duck(true); this.narr = s; s.onended = () => { if (this.narr === s) { this.narr = null; this.duck(false); onEnd && onEnd(); } };
+    this.duck(true); this.narr = s; this.narrDur = b.duration; s.onended = () => { if (this.narr === s) { this.narr = null; this.duck(false); onEnd && onEnd(); } };
     return true;
   },
   stopNarr() { if (this.narr) { const s = this.narr; this.narr = null; try { s.stop(); } catch (e) {} this.duck(false); } },
   duck(on) { const t = this.ctx.currentTime; this.bed.gain.cancelScheduledValues(t); this.bed.gain.setTargetAtTime(on ? .25 : 1, t, .25); },
   async music(url) { if (this.musicH) return; this.musicH = await this.loop(url, .55, 2.5); if (this.zoneH) this.zoneH.g.gain.setTargetAtTime(.08, this.ctx.currentTime, .6); },
   musicOut() { if (!this.musicH) return; this.stop(this.musicH, 4); this.musicH = null; const c = ZONES[this.zone]; if (this.zoneH && c) this.zoneH.g.gain.setTargetAtTime(c.volume * .8, this.ctx.currentTime, 1.2); },
+  // v52: som de fundo que só existe em um quadro (nevasca, a praça, o fundo do mar)
+  async ambiente(a) { const k = a ? a.join() : null; if (this.ambK === k) return; const mesmo = a && this.ambK && this.ambK.split(',')[0] === a[0]; this.ambK = k;
+    if (mesmo && this.ambH) { this.ambH.g.gain.setTargetAtTime(a[1], this.ctx.currentTime, .8); return; }
+    const velho = this.ambH; this.ambH = null; this.stop(velho, 1.8); if (!a) return;
+    const h = await this.loop('assets/audio/' + a[0] + '.mp3', a[1], 1.6); if (this.ambK === k || (this.ambK && this.ambK.split(',')[0] === a[0])) this.ambH = h; else this.stop(h, .3); },
   async stepsOn() { if (this.stepsH) return; this.stepsH = await this.loop('assets/audio/tacet_passos.mp3', .35, 1.5); },
   stepsOff() { if (this.stepsH) { this.stop(this.stepsH, 1.5); this.stepsH = null; } },
   setOn(on) { this.on = on; if (this.master) this.master.gain.setTargetAtTime(on ? 1 : 0, this.ctx.currentTime, .1); },
@@ -201,14 +206,14 @@ const resolveFundo = (p) => (st.fundoPag && st.fundoPag[p.id]) || (typeof p.fund
 function setFundo(f) {
   if (!f) return; const key = JSON.stringify(f); if (key === bgKey) return; bgKey = key;
   const layer = document.createElement('div');
-  layer.className = 'bgl kb-' + (f.kb || 'in') + (f.tint ? ' tint-' + f.tint : '') + (f.retrato ? ' retrato' : '') + (f.desloca ? ' desloca' : '') + (f.apagada ? ' apagada' : '');
+  layer.className = 'bgl kb-' + (f.kb || 'in') + (f.tint ? ' tint-' + f.tint : '') + (f.retrato ? ' retrato' : '') + (f.desloca ? ' desloca' : '') + (f.apagada ? ' apagada' : '') + (f.umaVez ? ' uma-vez' : '');
   layer.style.setProperty('--dim', f.dim != null ? f.dim : .5);
   layer.style.setProperty('--foco', f.foco || '50% 40%'); if (f.focoRetrato) layer.style.setProperty('--focoR', f.focoRetrato);
   if (f.desloca) layer.style.setProperty('--dx', (f.desloca * 100) + '%');
   const src = isrc(f.img);
   if (f.retrato || f.desloca) { const b = document.createElement('div'); b.className = 'blur'; b.style.backgroundImage = `url("${src}")`; layer.appendChild(b); }
   if (f.video || f.clip) {
-    const v = document.createElement('video'); v.src = vsrc(f.video || f.clip); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.autoplay = true;
+    const v = document.createElement('video'); v.src = vsrc(f.video || f.clip); v.muted = true; v.loop = !f.umaVez; v.playsInline = true; v.setAttribute('playsinline', ''); v.autoplay = true;
     v.className = 'img';
     if (f.img) v.poster = src; layer.appendChild(v); v.play().catch(() => {});
   } else { const im = document.createElement('div'); im.className = 'img'; im.style.backgroundImage = `url("${src}")`; layer.appendChild(im); }
@@ -609,7 +614,7 @@ function conter(p) {
   const ps = [...txt.children], m = p.conter.mostra || 1;
   ps.slice(m).forEach((el) => { el.style.display = 'none'; });
   const g = (st.guardados || []).slice(0, 4); let acesos = 0, k = 0;
-  let passo = 0; const ritmo = () => { if (P[st.i] !== p) return; A.ctx && A.passo(); passo++; timers.push(setTimeout(ritmo, passo % 3 === 0 ? 1250 : 520)); };
+  let passo = 0; const ritmo = () => { if (P[st.i] !== p) return; A.ctx && A.passo(); bate(); passo++; timers.push(setTimeout(ritmo, passo % 3 === 0 ? 1250 : 520)); };
   timers.push(setTimeout(ritmo, 900));
   const proximo = () => {
     if (P[st.i] !== p) return;
@@ -694,7 +699,7 @@ function mente(p) {
   };
   // v49 (C1): as vozes só sobem depois que o leitor terminou o parágrafo e tocou em Continuar
   txt.insertAdjacentHTML('beforeend', `<div class="mente mente-antes"><button class="cta">${esc(U('continuar'))}</button></div>`);
-  const antes = txt.querySelector('.mente-antes'); antes.querySelector('button').onclick = () => { antes.remove(); later(comeca, 700); };
+  const antes = txt.querySelector('.mente-antes'); antes.querySelector('button').onclick = () => { antes.remove(); A.stopNarr(); apagaPartes(); const nb = $('#narr'); if (nb) nb.classList.remove('on'); later(comeca, 700); };
 }
 function menteFim(p, res) {
   const M = p.mente; if (!res || txt.querySelector('.mente-res')) return;
@@ -756,22 +761,26 @@ function render(dir = 1) {
     { const sl = typeof p.silencio === 'function' ? p.silencio(st) : p.silencio; if (sl && dir > 0) A.silencio(sl); }
     if (p.eco && dir > 0) timers.push(setTimeout(() => { if (P[st.i] === p) A.eco(p.eco.src, p.eco); }, p.eco.ms || 0));
     if (p.passos) A.stepsOn(); else A.stepsOff();
+    A.ambiente(p.amb || null);
+    if (p.sfx && dir > 0) p.sfx.forEach(([n, ms, v]) => timers.push(setTimeout(() => { if (P[st.i] === p) A.sfx(n, v); }, ms)));
   }
+  if (p.compasso) compasso(p);
   efeitosPagina(p, dir);
   document.body.dataset.zona = p.zona;
   sensacao(p, dir);
   // falas do Aheryn ligadas à página (uma vez por jogo, a não ser que a página peça de novo)
   if (p.falas && dir >= 0 && A.ctx) p.falas.forEach((f, k) => { const key = 'fala:' + p.id + ':' + k; if (st.feitos[key] || (f.se && !f.se(st))) return; timers.push(setTimeout(() => { if (P[st.i] !== p) return; st.feitos[key] = 1; falaFila(typeof f.n === 'function' ? f.n(st) : f.n); }, f.ms || 1500)); });
   { let k = st.i; while (k > 0 && !P[k].parte) k--; $('#parte').textContent = U('parte') + ' ' + (P[k].parte || 'I'); }
-  const vis = P.filter(visivel), n = vis.indexOf(p) + 1; $('#pnum').textContent = `${n}`;
+  const vis = P.filter(visivel), n = vis.indexOf(p) + 1; $('#pnum').textContent = `${contaTelas(vis.slice(0, n))}`; // v52: quadros da mesma cena contam como uma página só
   $('#prog').style.setProperty('--p', (n / vis.length).toFixed(3));
   panel.classList.remove('in'); void panel.offsetWidth; panel.classList.add('in');
-  panel.classList.toggle('cartao', !!p.cartao);
+  panel.classList.toggle('cartao', !!p.cartao); panel.classList.toggle('quadro', !!p.quadro); panel.classList.toggle('lembranca', !!p.lembranca);
   if (p.cartao) {
     const c = p.cartao;
     txt.innerHTML = `<div class="ct"><p class="ct-num">${U('parte')} ${c.num}</p><h2 class="ct-nome">${esc(tr(c.nome))}</h2><span class="ct-orn">✦</span>
       <blockquote class="ct-epi"><p>${esc(tr(c.epigrafe))}</p><cite>${esc(tr(c.fonte))}</cite></blockquote></div>`;
   } else txt.innerHTML = paras(p.texto).map((t, k) => pHTML(t, k === 0 && p.capitular ? 'cap' : '')).join('');
+  txt.classList.remove('falando'); if (p.quadro && narrOf(p)) partes(p);
   box.innerHTML = ''; box.classList.remove('urgente');
   [...txt.children].forEach((el, k) => { el.style.animationDelay = (k * .35) + 's'; });
   const extras = $('#extras'); extras.innerHTML = '';
@@ -782,7 +791,7 @@ function render(dir = 1) {
   if (p.cena) extras.insertAdjacentHTML('beforeend', `<button class="chip" id="cena">${U('cena')}</button>`);
   if (narracaoOk) {
     ligaNarr(p);
-    if (A.ctx && A.on && dir >= 0) timers.push(setTimeout(() => { const b = $('#narr'); if (b && P[st.i] === p && !A.narr) b.click(); }, 700));
+    if (A.ctx && A.on && dir >= 0) { if (p.quadro) txt.classList.add('falando'); timers.push(setTimeout(() => { const b = $('#narr'); if (b && P[st.i] === p && !A.narr) b.click(); }, p.vozAtraso || 700)); }
   }
   if (p.cena) $('#cena').onclick = () => verCena(p.cena);
   if (p.efeito && !st.feitos['ef:' + p.id]) { st.feitos['ef:' + p.id] = 1; if (p.efeito.flag) st.f[p.efeito.flag] = true; if (p.efeito.luz) timers.push(setTimeout(() => mudaLuz(p.efeito.luz), 1200)); }
@@ -842,13 +851,51 @@ function render(dir = 1) {
 }
 function ligaNarr(p) {
   const b = $('#narr'); if (!b) return;
+  const fim = () => { b.classList.remove('on'); apagaPartes(); };
   b.onclick = () => {
-    if (A.narr) { A.stopNarr(); b.classList.remove('on'); return; }
+    if (A.narr) { A.stopNarr(); fim(); return; }
     b.classList.add('on');
     A.narrate(p._narr || narrOf(p), () => {
-      if (p.narracaoDepois) A.narrate(p.narracaoDepois, () => b.classList.remove('on')); else b.classList.remove('on');
-    });
+      if (p.narracaoDepois) A.narrate(p.narracaoDepois, fim); else fim();
+    }).then((ok) => { if (!ok) return fim(); if (p.quadro) acendePartes(A.narrDur); });
   };
+}
+// ----- v52: quadros
+const contaTelas = (vis) => new Set(vis.map((x) => (x.quadro ? x.id.replace(/\.\d+$/, '') : x.id))).size;
+// o texto falado é dividido em frases; cada uma acende quando a voz chega nela (as outras ficam legíveis, só mais apagadas)
+function partes(p) {
+  const marcado = (p.texto || []).some((x) => x && x.voz); // se algum trecho diz voz: true, só ele é falado
+  const falados = new Set((p.texto || []).filter((x) => (typeof x === 'string' ? !marcado : x.voz && x.se(st))).map((x) => tr(typeof x === 'string' ? x : x.t))); let k = 0;
+  [...txt.children].forEach((el) => {
+    if (!falados.has(el.textContent)) { el.classList.add('muda'); return; }
+    [...el.childNodes].forEach((no) => {
+      if (no.nodeType !== 3) { no.dataset.k = k; no.classList.add('fr'); return; }
+      const f = document.createDocumentFragment(); (no.textContent.match(/[^.!?…]+[.!?…]*["”’)]*\s*|[.!?…]+\s*/g) || [no.textContent]).forEach((s) => { const sp = document.createElement('span'); if (!p.trecho || p.trecho.some((t) => t.includes(s.trim()))) sp.className = 'fr'; sp.dataset.k = k; sp.textContent = s; f.appendChild(sp); if (/[.!?…]["”’)]*\s*$/.test(s)) k++; });
+      no.replaceWith(f);
+    }); k++;
+  });
+}
+let partesT = [];
+function acendePartes(dur) {
+  partesT.forEach(clearTimeout); partesT = [];
+  const fr = [...txt.querySelectorAll('.fr')]; if (!fr.length) return; const ks = [...new Set(fr.map((x) => x.dataset.k))], tam = ks.map((k) => fr.filter((x) => x.dataset.k === k).reduce((a, x) => a + x.textContent.length, 0) + 9);
+  const tot = tam.reduce((a, b) => a + b, 0); let t = 0; txt.classList.add('falando');
+  ks.forEach((k, i) => { partesT.push(setTimeout(() => fr.filter((x) => x.dataset.k === k).forEach((x) => x.classList.add('dita')), Math.max(0, t * dur * 1000 - 250))); t += tam[i] / tot; });
+}
+function apagaPartes() { partesT.forEach(clearTimeout); partesT = []; txt.classList.remove('falando'); }
+// os Tacets mandam na tela: três batidas e uma pausa; depois que o veem, quatro, mais rápidas
+const semMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+function bate(f = 1) { if (!semMovimento.matches && bgWrap.animate) bgWrap.animate([{ transform: 'none' }, { transform: `translateY(${(4 * f).toFixed(1)}px) scale(${(1 + .004 * f).toFixed(4)})`, offset: .25 }, { transform: 'none' }], { duration: 230, easing: 'ease-out' }); }
+function compasso(p) {
+  const vol = p.compassoVol || .35, passo = () => { A.ctx && A.passoV(vol); bate(p.compasso === 4 ? 1.3 : vol < .28 ? .4 : 1); };
+  const vd = p.fundo && p.fundo.video && /agua-tremor/.test(p.fundo.video);
+  if (vd) { // a água já ondula no compasso: o som segue o relógio do vídeo
+    let ult = -1; const B = [0, .52, 1.04], C = 2.2917; const olha = () => { if (P[st.i] !== p) return; const v = [...bgWrap.querySelectorAll('video')].pop();
+      if (v && !v.paused && !document.body.classList.contains('mg-on')) { const c = Math.floor(v.currentTime / C), r = v.currentTime - c * C, k = B.filter((x) => r >= x).length - 1, id = c * 10 + k; if (id !== ult) { if (ult !== -1) passo(); ult = id; } }
+      timers.push(setTimeout(olha, 40)); }; timers.push(setTimeout(olha, 900)); return;
+  }
+  let k = 0; const n = p.compasso, vai = () => { if (P[st.i] !== p) return; if (!document.body.classList.contains('mg-on')) passo(); k++; timers.push(setTimeout(vai, k % n === 0 ? (n === 4 ? 820 : 1250) : (n === 4 ? 380 : 520))); };
+  timers.push(setTimeout(vai, 1100));
 }
 function setNext(on) { btnNext.disabled = !on; btnNext.classList.toggle('pulse', on); }
 function appendParas(list, cls = '') { paras(list).forEach((t, k) => { txt.insertAdjacentHTML('beforeend', pHTML(t, 'novo ' + cls)); txt.lastElementChild.style.animationDelay = (k * .35) + 's'; }); }
@@ -959,7 +1006,8 @@ function renderDialogo(p) {
     });
   };
   if (acabou()) { next(); return true; }
-  if (!feito.length) { box.innerHTML = ''; p._gate = next; return true; }
+  if (!feito.length) { box.innerHTML = ''; p._gate = () => { if (p.fundoFala) setFundo(p.fundoFala); next(); }; return true; }
+  if (p.fundoFala) setFundo(p.fundoFala);
   next();
   return false;
 }
@@ -1023,12 +1071,13 @@ const CINEMA = {
         setTimeout(() => { if (o.classList.contains('olho')) fechaOverlay(); resolve(); }, 900);
       };
       const t0 = Date.now(); o.onclick = () => { if (Date.now() - t0 > 3000) fim(); }; // v34: um toque apressado nos 3 primeiros segundos não fecha o olho
+      // v52: o vídeo tem 8 s e a voz quase 12. O vídeo desacelera para acabar junto com ela, e a cena fecha sem quadro parado
+      v.onended = fim;
       setTimeout(() => {
-        if (fechado) return;
-        if (!A.ctx || !A.on) return setTimeout(fim, 6000);
-        A.narrate(vozUrl('olho-gelunah'), () => setTimeout(fim, 1000)).then((ok) => { if (!ok) setTimeout(fim, 6000); });
+        if (fechado || !A.ctx || !A.on) return;
+        A.narrate(vozUrl('olho-gelunah'), fim).then((ok) => { if (!ok || fechado) return; const resta = (v.duration || 8) - v.currentTime; v.playbackRate = Math.max(.45, Math.min(1, resta / (A.narrDur + 1.1))); });
       }, 900);
-      setTimeout(fim, 16000);
+      setTimeout(fim, 18000);
     });
   },
   pedra(modo) {
@@ -1498,9 +1547,9 @@ function irProxima() {
   if (p && p.quieto && !st.escolhas[p.quieto.id]) { st.escolhas[p.quieto.id] = 'cala'; aplicar({ eixo: 'longe' }); registrar(p.quieto.id, 'cala'); salvar(); }
   if (p && p.fim) return resumo();
   const j = idxVis(st.i, 1); if (j >= P.length) return resumo();
-  st.i = j; A.ctx && A.virar(); render(1);
+  st.i = j; if (A.ctx && !(P[j].quadro > 1)) A.virar(); render(1);
 }
-function irAnterior() { const j = idxVis(st.i, -1); if (j < 0) return; st.i = j; A.ctx && A.virar(); render(-1); }
+function irAnterior() { const j = idxVis(st.i, -1); if (j < 0) return; const deQ = P[st.i].quadro > 1; st.i = j; if (A.ctx && !deQ) A.virar(); render(-1); }
 btnNext.onclick = () => { if (!btnNext.disabled) irProxima(); };
 btnPrev.onclick = irAnterior;
 let porTab = false; // v46: só quem navega com Tab usa Enter e Espaço nos botões; depois de um clique, eles voltam a avançar a página
@@ -1611,5 +1660,5 @@ $('#cvGo').onclick = () => comecar(false);
 $('#cvCont').onclick = () => comecar(true);
 $('#som').onclick = () => { A.init(); A.setOn(!A.on); $('#som').classList.toggle('off', !A.on); };
 drawLuz();
-window.__LIVRO = { get st() { return st; }, render, irProxima, resumo, MG, A };
+window.__LIVRO = { P, get st() { return st; }, render, irProxima, resumo, MG, A };
 })();
