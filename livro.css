@@ -776,7 +776,7 @@ body.frestas::after { content: ''; position: fixed; inset: 0; pointer-events: no
 .opt .seg-dica { display: block; font-size: .72em; opacity: .55; letter-spacing: .12em; text-transform: uppercase; margin-top: .2em; }
 
 /* minijogo: ouvir pelo frio */
-#mg.escuta { background: radial-gradient(ellipse at 50% 60%, #0b0f16 0%, #030407 80%); display: flex; align-items: center; justify-content: center; }
+#mg.escuta { background: rgba(3,4,7,.28); transition: background-color .5s ease; display: flex; align-items: center; justify-content: center; }
 #mg.escuta .es-wrap { text-align: center; max-width: 34rem; padding: 2rem 1.4rem; }
 #mg.escuta .es-instr { opacity: .7; font-style: italic; margin-bottom: 2.2rem; }
 #mg.escuta .es-orb { width: 9.5rem; height: 9.5rem; border-radius: 50%; border: 1px solid rgba(255,212,138,.35); background: radial-gradient(circle, rgba(255,212,138,.08), rgba(0,0,0,0) 70%);
@@ -875,3 +875,13 @@ body.nos-dias .riscos { top: 12vh; }
 #mg.olhar .ol-pt i { width: 26px; height: 26px; margin: -13px 0 0 -13px; border-width: 2px; }
 #mg.olhar .ex-instr { white-space: nowrap; }
 @media (max-width: 420px) { #mg.olhar .ex-instr { font-size: 11px; letter-spacing: .06em; padding: 7px 10px; } }
+
+/* v51: ouvir pelo frio. Segurar fecha os olhos, soltar abre: a manhã aparece atrás */
+body.mg-on:has(#mg.escuta) #page, body.mg-on:has(#mg.escuta) #page * { visibility: hidden; }
+#mg.escuta.ouvindo { background-color: #030407; transition-duration: .35s; }
+#mg.escuta.fim { background-color: transparent; transition-duration: 1.1s; }
+#mg.escuta .es-wrap { transition: opacity .5s; }
+#mg.escuta.fim .es-wrap { opacity: 0; }
+#mg.escuta.ouvindo .es-nao { visibility: hidden; }
+#mg.escuta .es-instr { opacity: .95; text-shadow: 0 1px 8px #000, 0 0 2px #000; }
+#mg.escuta .es-orb { background-color: rgba(3,4,7,.55); }

@@ -16,6 +16,7 @@
 window.quieto = (st) => st.luz <= 30;
 window.medido = (st) => st.luz > 30 && st.luz < 60;
 window.aceso = (st) => st.luz >= 60;
+window.frascoVazio = (st) => !!st.f.frascoVazio; // v51: afogou tudo e bebeu cinco goles ou mais
 window.frascosSobra = (st) => Math.max(0, (st.f.frascosCheios != null ? st.f.frascosCheios : (st.f.deuPinguins ? 8 : 12)) - 1); // v37 (E6)
 window.olhouGromm = (st) => !!(st.f.olhouFerida || st.f.olhouPeito); // v35
 window.perfil = (st) => ((st.perfil && st.perfil.perto) || 0) - ((st.perfil && st.perfil.longe) || 0);
@@ -734,18 +735,30 @@ window.LIVRO = {
     { id: 'p25', zona: 'cabana', fundo: (st) => (st.escolhas.hino === 'frestas' ? { clip: 'assets/clip/frestas.mp4', img: 'assets/images/frestas.jpg', dim: .35, foco: '40% 50%', lado: 'dir', clima: 'neve' } : { img: 'assets/images/noite-frasco.jpg', kb: 'in', dim: .45, foco: '35% 45%', lado: 'dir' }), musicaSai: true,
       texto: [
         'Cantei o louvor até o fim, cada verso que me chamava de grande.',
-        { se: (st) => frascosSobra(st) === 0, t: 'Depois contei os frascos que sobravam. Nenhum.' }, // v37 (E6)
-        { se: (st) => frascosSobra(st) === 1, t: 'Depois contei os frascos que sobravam. Um.' }, // v37 (E6)
-        { se: (st) => frascosSobra(st) === 2, t: 'Depois contei os frascos que sobravam. Dois.' }, // v37 (E6)
-        { se: (st) => frascosSobra(st) === 3, t: 'Depois contei os frascos que sobravam. Três.' }, // v37 (E6)
-        { se: (st) => frascosSobra(st) === 4, t: 'Depois contei os frascos que sobravam. Quatro.' }, // v37 (E6)
-        { se: (st) => frascosSobra(st) === 5, t: 'Depois contei os frascos que sobravam. Cinco.' }, // v37 (E6)
-        { se: (st) => frascosSobra(st) === 6, t: 'Depois contei os frascos que sobravam. Seis.' }, // v37 (E6)
-        { se: (st) => frascosSobra(st) === 7, t: 'Depois contei os frascos que sobravam. Sete.' }, // v37 (E6)
-        { se: (st) => frascosSobra(st) === 8, t: 'Depois contei os frascos que sobravam. Oito.' }, // v37 (E6)
-        { se: (st) => frascosSobra(st) === 9, t: 'Depois contei os frascos que sobravam. Nove.' }, // v37 (E6)
-        { se: (st) => frascosSobra(st) === 10, t: 'Depois contei os frascos que sobravam. Dez.' }, // v37 (E6)
-        { se: (st) => frascosSobra(st) === 11, t: 'Depois contei os frascos que sobravam. Onze.' }, // v37 (E6)
+        { se: (st) => frascosSobra(st) === 0 && !frascoVazio(st), t: 'Depois contei os frascos. Só restava o aberto.' }, // v51
+        { se: (st) => frascosSobra(st) === 0 && frascoVazio(st), t: 'Depois contei os frascos que sobravam. Nenhum. Tinha bebido um mês numa noite.' }, // v51
+        { se: (st) => frascosSobra(st) === 1 && !frascoVazio(st), t: 'Depois contei os frascos. Um cheio e um aberto.' }, // v51
+        { se: (st) => frascosSobra(st) === 1 && frascoVazio(st), t: 'Depois contei os frascos que sobravam. Um. Tinha bebido um mês numa noite.' }, // v51
+        { se: (st) => frascosSobra(st) === 2 && !frascoVazio(st), t: 'Depois contei os frascos. Dois cheios e um aberto.' }, // v51
+        { se: (st) => frascosSobra(st) === 2 && frascoVazio(st), t: 'Depois contei os frascos que sobravam. Dois. Tinha bebido um mês numa noite.' }, // v51
+        { se: (st) => frascosSobra(st) === 3 && !frascoVazio(st), t: 'Depois contei os frascos. Três cheios e um aberto.' }, // v51
+        { se: (st) => frascosSobra(st) === 3 && frascoVazio(st), t: 'Depois contei os frascos que sobravam. Três. Tinha bebido um mês numa noite.' }, // v51
+        { se: (st) => frascosSobra(st) === 4 && !frascoVazio(st), t: 'Depois contei os frascos. Quatro cheios e um aberto.' }, // v51
+        { se: (st) => frascosSobra(st) === 4 && frascoVazio(st), t: 'Depois contei os frascos que sobravam. Quatro. Tinha bebido um mês numa noite.' }, // v51
+        { se: (st) => frascosSobra(st) === 5 && !frascoVazio(st), t: 'Depois contei os frascos. Cinco cheios e um aberto.' }, // v51
+        { se: (st) => frascosSobra(st) === 5 && frascoVazio(st), t: 'Depois contei os frascos que sobravam. Cinco. Tinha bebido um mês numa noite.' }, // v51
+        { se: (st) => frascosSobra(st) === 6 && !frascoVazio(st), t: 'Depois contei os frascos. Seis cheios e um aberto.' }, // v51
+        { se: (st) => frascosSobra(st) === 6 && frascoVazio(st), t: 'Depois contei os frascos que sobravam. Seis. Tinha bebido um mês numa noite.' }, // v51
+        { se: (st) => frascosSobra(st) === 7 && !frascoVazio(st), t: 'Depois contei os frascos. Sete cheios e um aberto.' }, // v51
+        { se: (st) => frascosSobra(st) === 7 && frascoVazio(st), t: 'Depois contei os frascos que sobravam. Sete. Tinha bebido um mês numa noite.' }, // v51
+        { se: (st) => frascosSobra(st) === 8 && !frascoVazio(st), t: 'Depois contei os frascos. Oito cheios e um aberto.' }, // v51
+        { se: (st) => frascosSobra(st) === 8 && frascoVazio(st), t: 'Depois contei os frascos que sobravam. Oito. Tinha bebido um mês numa noite.' }, // v51
+        { se: (st) => frascosSobra(st) === 9 && !frascoVazio(st), t: 'Depois contei os frascos. Nove cheios e um aberto.' }, // v51
+        { se: (st) => frascosSobra(st) === 9 && frascoVazio(st), t: 'Depois contei os frascos que sobravam. Nove. Tinha bebido um mês numa noite.' }, // v51
+        { se: (st) => frascosSobra(st) === 10 && !frascoVazio(st), t: 'Depois contei os frascos. Dez cheios e um aberto.' }, // v51
+        { se: (st) => frascosSobra(st) === 10 && frascoVazio(st), t: 'Depois contei os frascos que sobravam. Dez. Tinha bebido um mês numa noite.' }, // v51
+        { se: (st) => frascosSobra(st) === 11 && !frascoVazio(st), t: 'Depois contei os frascos. Onze cheios e um aberto.' }, // v51
+        { se: (st) => frascosSobra(st) === 11 && frascoVazio(st), t: 'Depois contei os frascos que sobravam. Onze. Tinha bebido um mês numa noite.' }, // v51
       ],
       // v39 (N1): o que o Título foi, para a canção
       escolha: { id: 'titulo', pergunta: 'O que Aheryn foi, para a canção?', opcoes: [
@@ -753,8 +766,8 @@ window.LIVRO = {
           resultado: ['Disse isso em voz alta, para a cabana vazia. Minha voz saiu mais alta do que esperava.'] },
         { eixo: 'perto', id: 'ensinou', txt: 'Fui o que ensinou os outros a olhar além da realidade, que talvez não seja a verdadeira realidade…', rs: 'Disse que ensinou os outros a olhar.',
           resultado: ['Não terminei o pensamento.',
-            { se: (st) => frascosSobra(st) > 0, t: 'O resto da frase estava afogado, no fundo de um frasco que eu ainda não tinha aberto.' },
-            { se: (st) => frascosSobra(st) === 0, t: 'O resto da frase estava afogado, no fundo de um frasco que eu já tinha esvaziado.' }] },
+            { se: (st) => !frascoVazio(st), t: 'Dei um gole antes que o resto da frase chegasse.' },
+            { se: (st) => frascoVazio(st), t: 'Levei o frasco à boca antes que o resto chegasse. Estava vazio.' }] },
         { eixo: 'longe', id: 'nome', txt: 'Fui um nome numa canção. Canção que só eu ainda canto…', rs: 'Disse que foi só um nome numa canção.', luz: -2,
           resultado: ['Achei graça, uma graça agridoce. Depois fui lavar o rosto.'] },
       ] } },
@@ -763,7 +776,8 @@ window.LIVRO = {
       texto: [
         'Do lado de fora da cabana, o céu começava a clarear sem entusiasmo, como faz no inverno.',
         { se: (st) => st.f.fogo, t: 'O fogo tinha virado brasa e ainda esquentava o chão perto da mesa.' }, // NOVO
-        { se: (st) => st.f.frasco, t: 'O frasco estava vazio sobre a mesa. Não lembrava de tê-lo terminado.' }, // NOVO
+        { se: (st) => st.f.frasco && frascoVazio(st), t: 'O frasco estava vazio sobre a mesa. Não lembrava de tê-lo terminado.' },
+        { se: (st) => st.f.frasco && !frascoVazio(st), t: 'O frasco estava aberto sobre a mesa, ainda com destilado.' }, // NOVO
         { se: (st) => quieto(st), t: 'Lavei o rosto na bacia e esperei a luz da pele sumir antes que a do céu chegasse.' }, // NOVO v21 (quieto)
         { se: (st) => medido(st), t: 'Fiquei sentado até o céu clarear de todo. A garganta guardava a melodia.' }, // NOVO v21 (medido)
         { se: (st) => aceso(st), t: 'Nas Cidades-Espelho, cantar o louvor ao amanhecer era costume, e todo mundo acordava ouvindo o que eu tinha feito. Agora acordava só eu, e era a última coisa que eu queria ouvir.' }, // NOVO v21 (aceso)
@@ -783,22 +797,21 @@ window.LIVRO = {
 
     // v38 (O14): ouvir pelo frio. A percepção do Aheryn, jogada: o que ele ouve antes dos outros
     { id: 'escuta', zona: 'tacets', fundo: (st) => ({ img: st.luz >= 50 ? 'assets/images/amanhecer-luz.jpg' : 'assets/images/amanhecer.jpg', kb: 'none', dim: .7, foco: '70% 50%', clima: 'neve-leve' }),
-      texto: ['Fechei os olhos e deixei a luz descer em vez de subir, pelas pernas, até a planta dos pés. Os Lúmae chamavam isso de ouvir pelo frio, e quem ouve pelo frio acende um pouco.'],
+      texto: ['Fechei os olhos e deixei a luz descer em vez de subir, pelas pernas, até a planta dos pés. Aprendi isso sozinho, no Manto Branco. Chamo de ouvir pelo frio, e cada vez que faço isso a pele acende um pouco.'],
       minijogo: 'escuta',
       escuta: { instrucao: 'Segure para ouvir. Solte para abrir os olhos.', botao: 'Ouvir pelo frio', fechaBtn: 'Abrir os olhos', luz: { contou: 3, cedo: 1, nada: 0 },
-        contou: 'Primeiro, longe, o passo dela, vasto e sem pressa. Depois, por baixo dele, o outro: três batidas secas, uma pausa, três de novo. Contei até ter certeza.',
+        contou: 'Primeiro, longe, o passo dela, vasto e sem pressa. Depois, por baixo dele, o outro: três batidas secas, uma pausa, três de novo. Escutei até ter certeza.',
         cedo: 'Ouvi o passo dela, longe, e alguma coisa mais seca por baixo. Abri os olhos antes de saber quantos.',
         nada: 'Não me concentrei. O chão continuou falando sozinho, e eu só o ouvi quando já estava mais perto.' },
       depois: [
-        { se: (st) => st.escolhas.escuta === 'contou', t: 'Primeiro, longe, o passo dela, vasto e sem pressa. Depois, por baixo dele, o outro: três batidas secas, uma pausa, três de novo. Contei até ter certeza.' },
+        { se: (st) => st.escolhas.escuta === 'contou', t: 'Primeiro, longe, o passo dela, vasto e sem pressa. Depois, por baixo dele, o outro: três batidas secas, uma pausa, três de novo. Escutei até ter certeza.' },
         { se: (st) => st.escolhas.escuta === 'cedo', t: 'Ouvi o passo dela, longe, e alguma coisa mais seca por baixo. Abri os olhos antes de saber quantos.' },
         { se: (st) => st.escolhas.escuta === 'nada', t: 'Não me concentrei. O chão continuou falando sozinho, e eu só o ouvi quando já estava mais perto.' },
       ] },
 
     { id: 'p27', estado: 'alerta', conter: { mostra: 1 }, zona: 'tacets', fundo: { img: 'assets/images/tacets-neve.jpg', kb: 'in', dim: .4, foco: '60% 50%', clima: 'neve' }, passos: true,
       texto: [
-        'Pousei a concha de água. Fiquei muito quieto, com a planta dos pés colada à terra, contando. Tacets.',
-        'Três. Vinham três.',
+        'Pousei a concha de água. Fiquei muito quieto, com a planta dos pés colada à terra. Tacets. Três.',
         { se: (st) => !st.f.leu_tacets, t: 'E eu soube o que eram antes de subir ao alto e vê-los recortados contra a neve, porque o compasso daquilo estava gravado em mim mais fundo do que a língua morta, mais fundo que a canção. Eram obra da minha gente. Criamos os Tacets séculos atrás, construídos à base de bronze e magia para nos ajudar nos serviços braçais. Hoje eles vivem por conta própria porque nenhum Lúmae existe mais. Exceto um.' },
         { se: (st) => st.f.leu_tacets, t: 'E eu soube o que eram antes de subir ao alto e vê-los recortados contra a neve, porque o compasso daquilo estava gravado em mim mais fundo do que a língua morta, mais fundo que a canção. Eram obra da minha gente. Hoje eles vivem por conta própria porque nenhum Lúmae existe mais. Exceto um.' }, // ALTERADO (quem leu o diário já sabe o resto)
         { se: (st) => st.f.examinou_bronze && !st.f.leu_tacets, t: 'Bronze. Outra vez.' }, // NOVO
