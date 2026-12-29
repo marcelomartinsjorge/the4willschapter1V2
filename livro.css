@@ -847,3 +847,25 @@ body.escuro #olhos ~ #page #ptext { max-height: calc(100vh - 190px); max-height:
 body.nos-dias .pensa { background: radial-gradient(ellipse at center, rgba(3,7,10,.82), rgba(3,7,10,.55) 50%, rgba(3,7,10,0) 74%), radial-gradient(ellipse at center, rgba(241,182,80,calc(var(--k) * .4)), transparent 72%); }
 .pensa .pensa-dica, .pensa-larga { font-size: 12px; font-style: normal; letter-spacing: .12em; }
 @media (orientation: landscape) and (max-height: 520px) { body.nos-dias .pensa { max-width: 640px; width: max-content; } body.nos-dias .riscos { top: 3vh; } body.nos-dias .riscos i { height: 14px; } .pensa-tut { font-size: 13px; margin-top: 4px; padding-top: 8px; } .pensa-pe { margin-top: 2px; } }
+
+/* v49: o prólogo */
+.ol-pro { position: absolute; inset: 0; background: #020406; transition: opacity 1.3s ease; }
+.ol-pro.sai { opacity: 0; }
+.ol-q { position: absolute; inset: 0; background: 50% 35% / cover no-repeat; opacity: 0; transition: opacity 1.4s ease; }
+.ol-q.on { opacity: 1; }
+.ol-q video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.ol-q-rosto { filter: brightness(.12) saturate(.4); }
+.ol-q-rosto.on { filter: none; transition: opacity 1s ease, filter 4.2s ease .7s; }
+.ol-q-longe { background-position: 24% 50%; transform: scale(1.16); } .ol-q-longe.on { transform: none; transition: opacity 1.4s ease, transform 9s ease-out; }
+.ol-pro::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 48%; background: linear-gradient(0deg, rgba(2,4,6,.92), rgba(2,4,6,.62) 45%, rgba(2,4,6,0)); }
+.ol-fala { position: absolute; z-index: 2; left: 50%; bottom: 15vh; width: min(720px, 88vw); margin: 0; transform: translateX(-50%); text-align: center; text-wrap: balance; font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.1vw, 30px); line-height: 1.45; color: #f1e8d6; text-shadow: 0 0 14px #000, 0 1px 4px #000; opacity: 0; }
+.ol-fala.on { opacity: 1; transition: opacity .9s ease; }
+.ol-pula { position: absolute; z-index: 2; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom,0px)); transform: translateX(-50%); font-family: var(--sans); font-size: 12px; letter-spacing: .1em; color: rgba(221,231,235,.6); white-space: nowrap; }
+@media (max-width: 820px), (orientation: portrait) { .ol-q video { object-position: 52% 40%; } .ol-q-longe { background-position: 22% 50%; } }
+/* a Luz aparece desde a primeira decisão */
+body.escuro.luz-on .top { opacity: 1; } body.escuro.luz-on .top .tl, body.escuro.luz-on .top .ic { display: none; } body.escuro.luz-on .top .tr { margin-left: auto; }
+.pensa .pensa-pe .pensa-dica { white-space: nowrap; } .pensa-larga { white-space: nowrap; }
+@media (max-width: 420px) { .pensa-pe { gap: 4px; } .pensa .pensa-dica, .pensa-larga { letter-spacing: .06em; } .pensa-larga { padding: 0 8px; } }
+@media (orientation: landscape) and (max-height: 520px) { body.escuro #olhos ~ #page #ptext { max-height: calc(100dvh - 130px); padding: 6px 10px; } body.escuro #page { bottom: 3vh !important; } }
+body.nos-dias .riscos { top: 12vh; }
+@media (orientation: landscape) and (max-height: 520px) { body.nos-dias .riscos { top: 3vh; } .ol-fala { bottom: 18vh; font-size: 20px; } }

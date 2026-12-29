@@ -12,7 +12,7 @@ window.LIVRO_EN = {
   "Como cantou o hino": "How he sang the hymn",
   "A magia proibida": "The forbidden magic",
   "A neve daquele ano chegou cedo, e chegou seca, do jeito que ela manda quando anda de bom humor. Depois de tantas décadas vivendo na Borda do Mundo, é natural para mim reconhecer o estado de espírito da Mãe do Inverno.": "The snow that year came early, and came dry, the way it does when she's in a good mood. After so many decades living at the Edge of the World, it's only natural that I've learned to read the moods of the Mother of Winter.",
-  "Saí da soleira rumo à armadilha de cova que uso para capturar os pinguins. Os Aug adoram o sabor de pinguins, mas, com mais que o dobro da altura de um homem, é muito difícil capturarem um. E eles não sabem fazer armadilhas. O escambo é simples: eu junto centenas de pinguins e troco com eles por outros materiais. Pele de urso das neves, madeiras das árvores de Frígia e, claro, bebida alcoólica. Muita.": "I left the threshold for the pit trap I use to catch penguins. The Aug love the taste of penguin, but standing nearly four meters tall, they find it nearly impossible to catch one themselves. And they don't know how to build traps. The trade is simple: I gather hundreds of penguins and exchange them for other materials. Snow-bear hide, timber from the trees of Frigia, and, of course, liquor. Plenty of it.",
+  "Saí da soleira rumo à armadilha de cova que uso para capturar os pinguins. Os Aug adoram o sabor de pinguins, mas, com mais que o dobro da altura de um homem, é muito difícil capturarem um. E eles não sabem fazer armadilhas. O escambo é simples: eu junto centenas de pinguins e troco com eles por outros materiais. Pele de urso das neves, madeiras das árvores de Frígia e, claro, bebida alcoólica. Muita.": "I left the threshold for the pit trap I use to catch penguins. The Aug love the taste of penguin, but standing more than twice the height of a man, they find it nearly impossible to catch one themselves. And they don't know how to build traps. The trade is simple: I gather hundreds of penguins and exchange them for other materials. Snow-bear hide, timber from the trees of Frigia, and, of course, liquor. Plenty of it.",
   "No início eu me importava com a severidade do inverno. Claro que por aqui sempre fez frio, mas quando Gelunah, a Mãe do Inverno, se incomodava com algo, geralmente fome, ela tornava o ambiente inabitável. Exceto para mim… e para os Aug, os gigantes que são os únicos seres minimamente conscientes com quem mantenho contato desde que cheguei.": "At first I cared about the severity of the winter. Of course it has always been cold here, but when Gelunah, the Mother of Winter, grew troubled by something, usually hunger, she made the place uninhabitable. Except for me… and for the Aug, the giants who are the only minimally conscious beings I've kept contact with since I arrived.",
   "Gelunah também é consciente, claro, de um jeito que não sei medir. Mas a comunicação com ela é diferente: não diria telepatia, e sim algo “espiritual”. Algo que eu, como Lúmae, devo evitar sentir. Foi exatamente esse tipo de investigação mais profunda do imaterial que levou à extinção completa dos meus semelhantes, e é o motivo de eu viver na Borda do Mundo.": "Gelunah is conscious too, of course, in a way I can't measure. But communicating with her is different: I wouldn't call it telepathy, more something “spiritual”. Something that I, as a Lúmae, must be careful not to feel. It was exactly that kind of deeper inquiry into the immaterial that led to the complete extinction of my kind, and it's the reason I live at the Edge of the World.",
   "Às vezes sinto falta de uma conversa mais elaborada. Os Aug não são conhecidos por grande intelecto. Mas a vantagem é essa: não ligam se sou um Lúmae ou não, nem se deveriam se juntar ao resto do mundo, mais rico em conhecimento, para me declarar inimigo mortal da existência. Alguns anos passam sem eu proferir uma única palavra.": "Sometimes I miss a more elaborate conversation. The Aug aren't known for great intellect. But that's the advantage: they don't care whether I'm a Lúmae or not, or whether I should join the rest of the world, richer in knowledge, in declaring me a mortal enemy of existence. Some years pass without me uttering a single word.",
@@ -136,7 +136,7 @@ window.LIVRO_EN = {
   "Quando eu era o herói do meu povo.": "When I was my people's hero.",
   "Todas as magias que sei lançar.": "Every spell I know I can cast.",
   "O olhar dela, hoje, sobre a montanha.": "Her gaze, today, over the mountain.",
-  "Um dragão triste, a oeste.": "A sad dragon, to the west.",
+  "Uma dragã triste, a oeste.": "A sad dragon, to the west.",
   "O sangue de Gromm no chão.": "Gromm's blood on the ground.",
   "O caco de bronze, morno, no bolso.": "The bronze shard, warm, in my pocket.",
   "O Título.": "The Title.",
@@ -808,3 +808,32 @@ window.LIVRO_EN = {
   "O vento virou de norte para oeste e voltou.": "The wind turned from north to west, and back.",
   "Na volta, o muro de gelo ainda estava de pé, torto, com a seta partida na base.": "On the way back, the ice wall was still standing, crooked, with the broken bolt at its foot.",
 };
+
+// v49: abertura
+Object.assign(window.LIVRO_EN, {
+  "Bebo para não precisar pensar.": "I drink so that I don't have to think.",
+  "Sou um Lúmae. Quando um de nós pensa, a luz sobe pela pele.": "I am a Lúmae. When one of us thinks, light rises through the skin.",
+  "Essa luz se vê de longe, e há homens que me caçam por causa dela.": "It shows from a long way off, and there are men who hunt me for it.",
+  "A dragã passou baixo ontem. Ou anteontem.": "The dragon flew low yesterday. Or the day before.",
+  "Fiquei na soleira olhando até não ver mais nada, e os pulsos esquentaram.": "I stood in the doorway until she was gone, and my wrists grew warm.",
+  "Naquela noite cheguei a trinta e uma.": "That night I got to thirty-one.",
+  "Há uma magia que eu recuso há cem anos. No nono dia sem beber, ela fica mais perto da mão.": "There is a magic I have refused for a hundred years. On the ninth day without a drink, it comes closer to my hand."
+});
+
+// v49: correções de texto aprovadas
+Object.assign(window.LIVRO_EN, {
+  "O olho dela deslizou um instante na direção da cabana. Azul, depois violeta, a cor que eu tinha girado contra a luz de manhã. Depois ela seguiu.": "Her eye slid for an instant toward the cabin. Blue, then violet, the color I had turned against the light that morning. Then she flew on.",
+  "Na volta passei pelo caçador morto. A neve já tinha coberto metade dele.": "On the way back I passed the dead hunter. The snow had already covered half of him.",
+  "Naquela noite não contei o dia a Gelunah, como costumo fazer.": "That night I did not tell Gelunah about the day, as I usually do.",
+  "Passei a mão no bolso duas vezes antes do meio-dia, para ver se a pedra ainda estava lá.": "Twice before noon I put my hand in my pocket to check the stone was still there.",
+  "Passei a mão no bolso duas vezes antes do meio-dia, para ver se a Pedra da Borda ainda estava lá.": "Twice before noon I put my hand in my pocket to check the Edge Stone was still there.",
+  "Passei a mão no bolso duas vezes antes do meio-dia, para ver se o Olho de Gelunah ainda estava lá.": "Twice before noon I put my hand in my pocket to check Gelunah's Eye was still there.",
+  "Passei a mão no bolso duas vezes antes do meio-dia, para ver se a pedra azul ainda estava lá. A cor me lembrava de alguma coisa que eu não alcançava.": "Twice before noon I put my hand in my pocket to check the blue stone was still there. The color reminded me of something I couldn’t reach.",
+  "Alguma coisa, além do Título, continuava acesa em mim.": "Something, besides the Title, was still lit in me.",
+  "Na véspera, um homem de Frígia tinha morrido na minha espada por causa de pinguins. Os três Tacets, que vinham me matar, estavam inteiros no fundo da água.": "The day before, a man from Frígia had died on my sword over penguins. The three Tacets, who had come to kill me, lay whole at the bottom of the water.",
+  "Era a primeira vez que eu pisava ali. Havia dezenas, talvez centenas, de pedaços de bronze espalhados pelo chão. Bronze não sai da terra, é liga, e os Aug não sabem fundir cobre nem estanho. Aquilo não tinha o que fazer ali.": "It was the first time I'd set foot there. There were dozens, maybe hundreds, of bronze fragments scattered across the ground. Bronze doesn't come out of the earth, it's an alloy, and the Aug don't know how to smelt copper or tin. It had no business being there.",
+  "O de perna ruim já estava a três passos do trenó, a mão aberta, contando os pinguins.": "The one with the bad leg was already three steps from the sled, hand open, counting the penguins.",
+  "Eu sabia que ele ia atirar, e não fui rápido o bastante.": "I knew he was going to shoot, and I wasn't fast enough.",
+  "Lavei as mãos por hábito, embora não tivessem matado nenhum.": "I washed my hands out of habit, though they hadn't killed any.",
+  "Alguns anos passam sem eu proferir uma única palavra. Os Aug não ligam para o que eu sou. Para eles sou o pequenino dos pinguins, e há anos isso me descansa. Aprendi a silenciar os pensamentos, por sobrevivência. Esse domínio sobre a própria mente me ensinou também a deixar de sentir o frio. Quanto mais intenso o pensamento, mais forte a luz sob a pele, e é uma atenção que não posso me dar ao luxo de atrair.": "Some years pass without me uttering a single word. The Aug don't care what I am. To them I'm the little one with the penguins, and for years that has given me rest. I've learned to silence my thoughts, out of survival. That mastery over my own mind also taught me to stop feeling the cold. The more intense the thought, the stronger the light beneath the skin, and it's an attention I can't afford to attract."
+});

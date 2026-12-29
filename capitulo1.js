@@ -96,20 +96,23 @@ window.LIVRO = {
   paginas: [
 
     // ===================================================== ABERTURA (v20): tela preta, a contenção
-    { id: 'abertura', escuro: true, olhos: { gole: 'assets/clip/bebendo.mp4', poster: 'assets/images/gole.jpg', dia: 'assets/images/cabana-dia.jpg', cedo: 'assets/images/cabana-amanhecer.jpg' }, // v46: a abertura pelos olhos dele
+    { id: 'abertura', escuro: true, olhos: { gole: 'assets/clip/bebendo.mp4', poster: 'assets/images/gole.jpg', dia: 'assets/images/cabana-dia.jpg', cedo: 'assets/images/cabana-amanhecer.jpg',
+        // v49: quem ele é e o que a luz custa, antes da primeira decisão
+        prologo: [
+          { cena: 'gole', voz: 'intro-1', t: 'Bebo para não precisar pensar.' },
+          { cena: 'rosto', img: 'assets/images/rosto-veias.jpg', voz: 'intro-2', t: 'Sou um Lúmae. Quando um de nós pensa, a luz sobe pela pele.' },
+          { cena: 'longe', img: 'assets/images/frestas.jpg', voz: 'intro-3', t: 'Essa luz se vê de longe, e há homens que me caçam por causa dela.' },
+        ] },
       estado: 'seco', zona: 'borda', fundo: { img: 'assets/images/soleira.jpg', kb: 'none', dim: .95 },
-      // v35: os nove dias sem bebida. Segurar acende (+2); deixar passar é conter (−1). A soma é a Luz com que ele sai.
-      dias: { atraso: 4000, lista: [
-        { id: 'dia1', voz: 'abertura-1', vida: 5600, luz: 2, luzSolta: -1, t: 'Na primeira noite de cada estação, a cidade inteira acendia junto.', mais: 'Na Noite Luminosa nada se escondia, e de longe parecia que o chão tinha pegado fogo.' },
-        { id: 'dia2', voz: 'abertura-2', vida: 3400, luz: 2, luzSolta: -1, t: 'Gelunah passou baixo ontem. Ou anteontem.' },
-        { id: 'dia3', vida: 3600, luz: 2, luzSolta: -1, t: 'Antes da Borda houve outros esconderijos. Lembro de quatro. Devem ter sido mais.', mais: 'Em todos, alguém acabou me achando. Foi sempre pela luz.' },
-        { id: 'dia4', vida: 3400, luz: 2, luzSolta: -1, t: 'Não sobrou nenhum Lúmae. Pelo menos nenhum que eu tenha achado.', mais: 'Procurei pouco. Achar um seria fazer dois alvos.' },
-        { id: 'dia5', vida: 3000, luz: 2, luzSolta: -1, t: 'Houve um tempo em que cantavam canções sobre mim.' },
-        { id: 'dia6', vida: 3200, luz: 2, luzSolta: -1, t: 'Sei fazer o gelo me obedecer. E sei coisas piores que isso.' },
-        { id: 'dia7', vida: 3600, luz: 2, luzSolta: -1, t: 'No século passado eu sabia o nome de todas as estrelas. Hoje chego a umas vinte e paro.' },
-        { id: 'dia8', vida: 3400, luz: 2, luzSolta: -1, t: 'Me deram um Título. Não sobrou vivo quem saiba pronunciá-lo.', mais: 'Às vezes eu o digo baixo, para ver se ainda sai certo. Sai.' },
-        { id: 'dia9', vida: 5000, luz: 2, luzSolta: -1, t: 'Há uma magia que eu recuso há cem anos. Ela ganhou o nome de magia proibida após o Apagar das Luzes. No nono dia sem beber, ela fica mais perto da mão.' }, // v37: a luz escapa logo depois, para todos
-      ], escapa: 'A luz saiu antes de eu fechar a mão. Um instante só, dourada na parede da cabana. Contei até ela descer.', // v37
+      // v35: os nove dias sem bebida. v49: seis pensamentos em nove dias; os dias sem pensamento passam num piscar
+      dias: { atraso: 4200, total: 9, vozTexto: 'intro-4', lista: [
+        { dia: 1, id: 'dia1', voz: 'dia1', vozMais: 'dia1-mais', luz: 3, luzSolta: -1, t: 'Na primeira noite de cada estação, a cidade inteira acendia junto.', mais: 'Na Noite Luminosa nada se escondia, e de longe parecia que o chão tinha pegado fogo.' },
+        { dia: 2, id: 'dia2', voz: 'dia2', vozMais: 'dia2-mais', luz: 3, luzSolta: -1, t: 'A dragã passou baixo ontem. Ou anteontem.', mais: 'Fiquei na soleira olhando até não ver mais nada, e os pulsos esquentaram.' },
+        { dia: 4, id: 'dia3', voz: 'dia3', vozMais: 'dia3-mais', luz: 3, luzSolta: -1, t: 'Antes da Borda houve outros esconderijos. Lembro de quatro. Devem ter sido mais.', mais: 'Em todos, alguém acabou me achando. Foi sempre pela luz.' },
+        { dia: 5, id: 'dia7', voz: 'dia7', vozMais: 'dia7-mais', luz: 3, luzSolta: -1, t: 'No século passado eu sabia o nome de todas as estrelas. Hoje chego a umas vinte e paro.', mais: 'Naquela noite cheguei a trinta e uma.' },
+        { dia: 7, id: 'dia8', voz: 'dia8', vozMais: 'dia8-mais', luz: 3, luzSolta: -1, t: 'Me deram um Título. Não sobrou vivo quem saiba pronunciá-lo.', mais: 'Às vezes eu o digo baixo, para ver se ainda sai certo. Sai.' },
+        { dia: 9, id: 'dia9', voz: 'dia9', luz: 3, luzSolta: -1, t: 'Há uma magia que eu recuso há cem anos. No nono dia sem beber, ela fica mais perto da mão.' },
+      ], escapa: 'A luz saiu antes de eu fechar a mão. Um instante só, dourada na parede da cabana. Contei até ela descer.', vozEscapa: 'intro-escapa', vozSaida: 'intro-saida', // v37
         eco: { src: 'assets/audio/hino/louvor.mp3', ini: 6.8, dur: 6, vol: .09, lp: 700 }, // v37: o Título, ao longe
         saida: ['No décimo dia, saí para buscar mais.'] },
       texto: ['O último frasco tinha secado havia nove dias.'] }, // v35
@@ -160,7 +163,7 @@ window.LIVRO = {
 
     { id: 'p03', zona: 'borda', fundo: { img: 'assets/images/codex-lumae.webp', kb: 'none', dim: .45, retrato: true, foco: '50% 12%' }, // v35 (P3): p03 e p04 numa tela só
       texto: [
-        'Alguns anos passam sem eu proferir uma única palavra. Os Aug não ligam para o que eu sou. Para eles sou o pequenino dos pinguins, e há anos isso me descansa. Aprendi a silenciar os pensamentos, por sobrevivência. Esse domínio sobre a própria mente me ensinou também a deixar de sentir o frio. Nós, os Lúmae, temos veias douradas sob a pele que acendem quando pensamos, e quanto mais intenso o pensamento, mais forte a luz. É uma atenção que não posso me dar ao luxo de atrair.',
+        'Alguns anos passam sem eu proferir uma única palavra. Os Aug não ligam para o que eu sou. Para eles sou o pequenino dos pinguins, e há anos isso me descansa. Aprendi a silenciar os pensamentos, por sobrevivência. Esse domínio sobre a própria mente me ensinou também a deixar de sentir o frio. Quanto mais intenso o pensamento, mais forte a luz sob a pele, e é uma atenção que não posso me dar ao luxo de atrair.',
         'O ciclo é quase sempre o mesmo: me localizam. Querem me matar porque são recompensados por isso, ou porque são justiceiros e protetores do mundo, decididos a acabar com todo praticante de magia. E a magia que me protege deles é a mesma que guia os próximos até aqui.',
         'Mas já são cinquenta e seis ou cinquenta e sete anos aqui. Sou realmente grato a Gelunah, mas é um sentimento que não devo nutrir, porque me faz brilhar e eu acho que, de algum modo, ela sabe disso.',
       ],
@@ -197,7 +200,7 @@ window.LIVRO = {
             texto: [
               'A água do degelo na bacia tem uma película de gelo que eu quebro com o dedo toda manhã.', // NOVO
               { se: (st) => st.escolhas.armadilha === 'rapido', t: 'Lavei as mãos duas vezes. A segunda foi por causa do cheiro, que não era da água.' }, // NOVO
-              { se: (st) => st.escolhas.armadilha === 'frio', t: 'Lavei as mãos, embora não tivessem matado nenhum. Lavei por hábito. Alguém como eu precisa ter hábitos e não questioná-los.' }, // NOVO
+              { se: (st) => st.escolhas.armadilha === 'frio', t: 'Lavei as mãos por hábito, embora não tivessem matado nenhum.' }, // NOVO
               { se: (st) => st.escolhas.armadilha === 'salvar', t: 'Lavei as mãos. Havia uma pena de pinguim presa na manga, e eu a deixei onde estava.' }, // NOVO
             ] },
           { id: 'janela', rotulo: 'A janela', x: 44.5, y: 29, w: 16, h: 25, som: 'vidraca-geada',
@@ -211,7 +214,7 @@ window.LIVRO = {
       texto: [
         'Na soleira, com a mão ainda na porta, o frio mudou, e alguma coisa se apertou no peito.', // ALTERADO
         'Gelunah passou a oeste, longe, sobre a montanha mais distante. Linda. As escamas níveas devolviam o sol fraco, e ela voava quase sem bater as asas. Os olhos azul-violeta brilhavam feito pedra preciosa, e eram tristes… foi a tristeza que me apertou o peito. Parecia um aviso.',
-        { se: (st) => st.f.viu_pedra, t: 'O olho dela deslizou um instante na direção da cabana. Azul, depois violeta, a cor que eu tinha girado contra a luz de manhã. Eu não me mexi. Ela seguiu.' }, // NOVO
+        { se: (st) => st.f.viu_pedra, t: 'O olho dela deslizou um instante na direção da cabana. Azul, depois violeta, a cor que eu tinha girado contra a luz de manhã. Depois ela seguiu.' }, // NOVO
       ],
       olhoSe: (st) => st.f.viu_pedra,
       escolha: { id: 'gelunah', opcoes: [
@@ -242,7 +245,7 @@ window.LIVRO = {
     { id: 'treno', estado: 'alerta', zona: 'borda', fundo: { img: 'assets/images/treno.jpg', kb: 'in', dim: .45, foco: '45% 55%', clima: 'neve' },
       texto: ['Parei numa dobra da neve, onde o vento não alcançava, para descansar o ombro da corda do trenó. Foi um erro. Quando o corpo para, a cabeça começa a andar.'],
       mente: {
-        inicio: 3600, limite: 3, fim: 26000,
+        limite: 3, fim: 26000,
         alerta: 'As veias estão acendendo.',
         botao: 'Respirar fundo e silenciar a mente, como aprendi.',
         fios: [
@@ -288,7 +291,7 @@ window.LIVRO = {
         { id: 'besta', txt: 'A besta.', flag: 'olhouBesta', rs: 'Olhou a besta.',
           resultado: ['A trava estava solta, e o dedo não estava no gatilho, estava ao lado dele. Quem segura uma besta assim já matou gente e não gostou.'] },
         { id: 'mao', txt: 'A mão do que se aproxima do trenó.', flag: 'olhouMao', rs: 'Olhou a mão perto do trenó.',
-          resultado: ['O de perna ruim já estava a três passos do trenó, a mão aberta, olhando os pinguins como quem conta. Não olhava para mim. Olhava o que eu estava puxando.'] },
+          resultado: ['O de perna ruim já estava a três passos do trenó, a mão aberta, contando os pinguins.'] },
         { id: 'novo', txt: 'Os olhos do mais novo.', flag: 'olhouNovo', rs: 'Olhou os olhos do mais novo.',
           resultado: ['O mais novo não devia ter vinte invernos. Olhava os pinguins e engolia em seco, de um jeito que eu já tinha visto em outros rostos. Fome de dias.'] },
       ] } },
@@ -320,7 +323,7 @@ window.LIVRO = {
           resultado: [
             'A espada curta saiu da bainha antes que eu terminasse de decidir. Fazia décadas que eu não a usava para nada além de cortar corda.',
             '— Último aviso. Ou o trenó, ou a estrada.',
-            { se: (st) => st.f.olhouBesta, t: 'Eu sabia que ele ia atirar, e mesmo assim não fui rápido o bastante.' },
+            { se: (st) => st.f.olhouBesta, t: 'Eu sabia que ele ia atirar, e não fui rápido o bastante.' },
             'A seta entrou no meu ombro direito e me girou meio corpo. Cheguei nele assim mesmo, torto, antes que armasse a segunda, e a lâmina entrou abaixo das costelas, até o cabo.',
             'Ele caiu de costas na neve, me olhando sem entender. O de perna ruim puxou o mais novo para trás da crista. Não voltaram para buscar o companheiro.',
             'Fiquei de joelhos ao lado dele até ele parar. Mais de cinquenta anos escondido na Borda do Mundo, e o que eu fiz para continuar vivo foi isso.',
@@ -370,7 +373,6 @@ window.LIVRO = {
         { se: (st) => st.f.feridoBesta, t: 'Nuuk farejou o ar antes de falar.' }, // NOVO v25
         { se: (st) => st.f.feridoBesta, t: '— UCÊ SANGUE.' }, // NOVO v25
         { se: (st) => st.f.feridoBesta, t: '— Não é nada.' }, // NOVO v25
-        { se: (st) => st.f.feridoBesta, t: 'Ele olhou para o meu ombro e não perguntou mais.' }, // NOVO v25
         '— GROMM BARRIGA RUIM, JÁ CAGAR UM URSO. NUUK FALAR COM UCÊ.',
         'Não perguntei como se mede isso.', // v35 (H1)
         { se: (st) => !st.f.deuPinguins, t: '— Certo, Nuuk. Vim falar dos pinguins, tenho uma centena deles. Ainda tenho na minha cabana muita madeira e pele. Nessa temporada preciso apenas de banha e do destilado.' },
@@ -445,7 +447,6 @@ window.LIVRO = {
       ] },
       depois: [
         { se: (st) => st.escolhas.nuuk1 === 'morrendo' || st.escolhas.nuuk2 === 'deixar', t: 'Nuuk caminhou um pouco mais rígido depois da conversa, os ombros mais altos do que antes.' }, // ALTERADO
-        { se: (st) => st.escolhas.nuuk1 !== 'morrendo' && st.escolhas.nuuk2 !== 'deixar', t: 'Segui Nuuk sem mais perguntas.' }, // NOVO
         { se: (st) => !st.f.pulou_gromm, t: 'Não sabia se queria mesmo ajudá-lo. Queria entender o que tinha derrubado o maior dos Aug. O passo de Nuuk hesitou, e o corpo dele mudou de direção, para longe do destilado.' },
         { se: (st) => st.f.pulou_gromm, t: 'Nuuk não mudou de direção. Seguiu reto, rumo ao destilado, e o mal-estar de Gromm ficou onde estava, sem que eu o visse.' }, // NOVO
       ] },
@@ -460,7 +461,7 @@ window.LIVRO = {
 
     { id: 'c-bronze', se: (st) => !st.f.pulou_gromm, zona: 'glaciar', fundo: { img: 'assets/images/aposento.jpg', kb: 'out', dim: .38, foco: '40% 80%', lado: 'dir', clima: 'cristais' },
       texto: [
-        'Foi a primeira vez que pisei ali, e não foi a “arquitetura” que me chamou a atenção, mas sim dezenas, talvez centenas, de pedaços de bronze espalhados pelo chão. Bronze não sai da terra, é liga, e os Aug não sabem fundir cobre nem estanho. Aquilo não tinha o que fazer ali.',
+        'Era a primeira vez que eu pisava ali. Havia dezenas, talvez centenas, de pedaços de bronze espalhados pelo chão. Bronze não sai da terra, é liga, e os Aug não sabem fundir cobre nem estanho. Aquilo não tinha o que fazer ali.',
       ] }, // v38 (O9): a escolha do bronze foi para o minijogo de olhar
 
     // v35: olhar de longe, antes de Gromm notar. Dois olhares no tempo de uma respiração.
@@ -609,7 +610,7 @@ window.LIVRO = {
       ],
       // v35 (P2): encher os frascos é um gesto. Contar é o jeito dele de rezar.
       minijogo: 'frascos',
-      frascos: { total: 12, poucos: 8, numeros: ['Um.', 'Dois.', 'Três.', 'Quatro.', 'Cinco.', 'Seis.', 'Sete.', 'Oito.', 'Nove.', 'Dez.', 'Onze.', 'Doze.'], acabou: 'A bexiga secou antes do último frasco.', instrucao: 'Encher os frascos' },
+      frascos: { total: 12, poucos: 8, jogador: 5, numeros: ['Um.', 'Dois.', 'Três.', 'Quatro.', 'Cinco.', 'Seis.', 'Sete.', 'Oito.', 'Nove.', 'Dez.', 'Onze.', 'Doze.'], acabou: 'A bexiga secou antes do último frasco.', instrucao: 'Encher os frascos' },
       depois: [
         { se: (st) => st.f.deuPinguins, t: 'Nuuk me deu menos destilado do que nos outros invernos, porque eu tinha trazido menos pinguins. Cada frasco ia ter de durar mais do que um mês.' }, // NOVO v22
         { se: (st) => (st.f.derramou || 0) >= 2, t: 'Derramei um pouco. Nuuk se abaixou e lambeu o gelo onde tinha caído.' }, // v35 (P2)
@@ -652,7 +653,7 @@ window.LIVRO = {
       capitular: true,
       texto: [
         'Voltei à cabana com os frascos cheios e a noite em cima do telhado.', // ALTERADO
-        { se: (st) => st.f.matouCacadores, t: 'Na volta passei pelo caçador morto. A neve já tinha coberto metade dele. Não parei.' }, // NOVO v25
+        { se: (st) => st.f.matouCacadores, t: 'Na volta passei pelo caçador morto. A neve já tinha coberto metade dele.' }, // NOVO v25
         { se: (st) => st.escolhas.cacadores === 'gelo', t: 'Na volta, o muro de gelo ainda estava de pé, torto, com a seta partida na base.' }, // NOVO v25
         { se: (st) => st.f.naoVisto, t: 'Na volta, as pegadas dos caçadores cortavam as minhas na crista. Três pares, e nenhum tinha descido.' }, // NOVO v25
         { se: (st) => st.escolhas.destilaria === 'cala' && st.escolhas.promessa !== 'volto', t: 'Não tinha dito uma palavra a Nuuk desde os túneis. Alguns anos passam assim.' }, // NOVO
@@ -661,7 +662,7 @@ window.LIVRO = {
         { se: (st) => st.luz <= 30, t: 'Quando os Lúmae ainda se reuniam para… Não. Não pensar nisso.' }, // NOVO
         { se: (st) => st.luz > 30 && st.luz < 60, t: 'Quando os Lúmae ainda se reuniam para me ouvir, eu contava o que tinha visto, e não pensei no resto.' }, // NOVO
         { se: (st) => st.luz >= 60, t: 'Quando os Lúmae ainda se reuniam para me ouvir, eu contava o que tinha visto do outro lado do que se vê, e eles vinham ver também, todos.' }, // NOVO
-        { se: (st) => st.escolhas.gelunah === 'esvaziar', t: 'Pensei em contar a Gelunah o dia. Não contei. Ela também não perguntou.' }, // v37 (E4)
+        { se: (st) => st.escolhas.gelunah === 'esvaziar', t: 'Naquela noite não contei o dia a Gelunah, como costumo fazer.' }, // v37 (E4)
       ],
       escolha: { id: 'ritual', pergunta: 'Antes de beber, o que Aheryn faz?', opcoes: [
         { eixo: 'perto', id: 'janela', txt: 'Olhar pela janela, para o norte.', luz: 3, flag: 'olhouNorte',
@@ -873,20 +874,20 @@ window.LIVRO = {
         'Os Tacets seguem a luz. Lembrei do nono dia, do instante de ouro na parede da cabana, e de como eu tinha contado até ela descer, como se contar bastasse.', // v37 (E7)
         { se: (st) => !st.f.pulou_gromm, t: 'Foi então que pensei em Gromm: nos cacos de bronze espalhados pelo chão do seu aposento, no sangue, na pedra que ele me jogou. Três Tacets não fazem tanto estrago. Deviam ser trinta, ou perto disso. Talvez Gromm os tivesse enfrentado por mim, talvez só porque entraram no aposento dele. Nunca saberia ao certo. Desejei, sem poder dizer isso a ninguém, que ele estivesse melhor.' }, // v37 (E7)
         { se: (st) => st.f.pulou_gromm, t: 'Foi então que pensei no Glaciar, que ficava no caminho deles. Pensei em Gromm, que eu não tinha visto, e no mal-estar que Nuuk nunca explicou. Os Aug têm dois estômagos e uma digestão incrível, e preferi acreditar que era só isso. Desejei, sem poder dizer isso a ninguém, que ele estivesse melhor.' }, // NOVO
-        { se: (st) => st.aug >= 1, t: 'Pensei em Nuuk também, que na noite anterior tirara uma pedra do meu caminho sem se virar.' }, // NOVO
-        { se: (st) => st.f.leuNuuk, t: 'O medo nos pés de Nuuk, na soleira do aposento, não era só de Gromm.' }, // NOVO v20
-        { se: (st) => st.f.culpaMinha, t: 'Eu tinha tomado para mim a culpa de entrar no aposento de Gromm. A culpa que eu tinha era outra.' }, // NOVO v20
-        { se: (st) => st.f.culpaNuuk, t: 'E eu tinha posto em Nuuk a culpa de me levar até lá.' }, // NOVO v20
-        { se: (st) => st.f.insistiu, t: 'Sujeira, Nuuk tinha dito. Duas vezes, porque eu perguntei duas vezes.' }, // NOVO v20
-        { se: (st) => st.f.matouCacadores, t: 'Na véspera, um homem de Frígia tinha morrido na minha espada por causa de pinguins. Os três Tacets, que vinham me matar, estavam inteiros no fundo da água. Não soube dizer qual das duas coisas pesava mais.' }, // NOVO v22
-        { se: (st) => st.f.bronzeQuebra, t: 'Bronze não suja, eu tinha dito a Nuuk. Bronze quebra. Quebra quando alguém do tamanho de Gromm decide quebrá-lo.' }, // NOVO v21
-        { se: (st) => st.f.deduziu, t: 'Eu mesmo tinha dito a Nuuk que os Aug digerem pedra.' }, // NOVO v21
-        { se: (st) => st.f.magiaGromm, t: 'E Gromm tinha visto a luz. Os Aug não costumam contar o que veem.' }, // NOVO
-        { se: (st) => st.f.examinou_bronze, t: 'Eu tivera um daqueles cacos na mão, e tudo o que fiz foi perguntar o que bronze fazia num lugar sem forja.' }, // NOVO
-        { se: (st) => st.f.olhouFerida, t: 'A coisa escura e lisa dentro da ferida de Gromm era bronze. Só ali, na beira da fenda, eu soube.' }, // v35
-        { se: (st) => st.f.olhouPeito, t: 'A costela quebrada de Gromm, sem um corte por fora, era pancada. Pancada de metal, e muito.' }, // v35
-        { se: (st) => st.escolhas.dicaGromm === 'precisa', t: 'Se ele tirou o bronze antes de a ferida fechar, talvez feche limpa.' }, // v38: a dica paga
-        { se: (st) => st.escolhas.dicaGromm === 'vaga', t: 'Se ele não se deitou sobre aquele lado, talvez a costela tenha colado.' }, // v38: a dica paga
+        { mem: 5, se: (st) => st.aug >= 1, t: 'Pensei em Nuuk também, que na noite anterior tirara uma pedra do meu caminho sem se virar.' }, // NOVO
+        { mem: 4, se: (st) => st.f.leuNuuk, t: 'O medo nos pés de Nuuk, na soleira do aposento, não era só de Gromm.' }, // NOVO v20
+        { mem: 2, se: (st) => st.f.culpaMinha, t: 'Eu tinha tomado para mim a culpa de entrar no aposento de Gromm. A culpa que eu tinha era outra.' }, // NOVO v20
+        { mem: 2, se: (st) => st.f.culpaNuuk, t: 'E eu tinha posto em Nuuk a culpa de me levar até lá.' }, // NOVO v20
+        { mem: 4, se: (st) => st.f.insistiu, t: 'Sujeira, Nuuk tinha dito. Duas vezes, porque eu perguntei duas vezes.' }, // NOVO v20
+        { mem: 1, se: (st) => st.f.matouCacadores, t: 'Na véspera, um homem de Frígia tinha morrido na minha espada por causa de pinguins. Os três Tacets, que vinham me matar, estavam inteiros no fundo da água.' }, // NOVO v22
+        { mem: 3, se: (st) => st.f.bronzeQuebra, t: 'Bronze não suja, eu tinha dito a Nuuk. Bronze quebra. Quebra quando alguém do tamanho de Gromm decide quebrá-lo.' }, // NOVO v21
+        { mem: 5, se: (st) => st.f.deduziu, t: 'Eu mesmo tinha dito a Nuuk que os Aug digerem pedra.' }, // NOVO v21
+        { mem: 3, se: (st) => st.f.magiaGromm, t: 'E Gromm tinha visto a luz. Os Aug não costumam contar o que veem.' }, // NOVO
+        { mem: 4, se: (st) => st.f.examinou_bronze, t: 'Eu tivera um daqueles cacos na mão, e tudo o que fiz foi perguntar o que bronze fazia num lugar sem forja.' }, // NOVO
+        { mem: 1, se: (st) => st.f.olhouFerida, t: 'A coisa escura e lisa dentro da ferida de Gromm era bronze. Só ali, na beira da fenda, eu soube.' }, // v35
+        { mem: 1, se: (st) => st.f.olhouPeito, t: 'A costela quebrada de Gromm, sem um corte por fora, era pancada. Pancada de metal, e muito.' }, // v35
+        { mem: 1, se: (st) => st.escolhas.dicaGromm === 'precisa', t: 'Se ele tirou o bronze antes de a ferida fechar, talvez feche limpa.' }, // v38: a dica paga
+        { mem: 1, se: (st) => st.escolhas.dicaGromm === 'vaga', t: 'Se ele não se deitou sobre aquele lado, talvez a costela tenha colado.' }, // v38: a dica paga
         { se: (st) => !st.f.pulou_gromm, t: 'Cem anos recusando a magia para não derramar sangue alheio. E o sangue estava no chão de Gromm.' }, // v37 (E7)
       ] },
 
@@ -949,28 +950,28 @@ window.LIVRO = {
         { se: (st) => st.escolhas.titulo === 'orgulho', t: 'Quem viu mais longe ia agora pela estrada, com a cabeça baixa.' }, // v39 (N1)
         { se: (st) => st.escolhas.titulo === 'ensinou', t: 'Quem viu além ia agora pela estrada, com a cabeça baixa, observando os próprios pés.' }, // v39 (N1)
         { se: (st) => st.escolhas.titulo === 'nome', t: 'Quem já teve o nome louvado ia agora pela estrada, com a cabeça baixa, louvando o anonimato.' }, // v39 (N1)
-        { se: (st) => st.f.marcado, t: 'No antebraço, onde o bronze fechou, a pele ficou lisa e fria, sem veia nenhuma. A luz passava por ali e não acendia.' }, // NOVO
-        { se: (st) => st.luz >= 70, t: 'Levou mais tempo do que das outras vezes. A última linha só apagou quando a Borda já não aparecia atrás de mim.' }, // NOVO
-        { se: (st) => st.luz <= 30, t: 'Não levou tempo nenhum. Quase nada tinha acendido.' }, // NOVO
-        { se: (st) => st.luz > 30 && st.luz < 70, t: 'Levou o tempo de sempre.' }, // NOVO
-        { se: (st) => st.guardados && st.guardados.length === 0, t: 'Não sobrou nenhuma outra memória acesa além do Título. Achei que doeria mais.' }, // NOVO
-        { se: (st) => st.guardados && st.guardados.length > 0, t: 'Alguma coisa, além do Título, continuava acesa em mim. Não tentei apagar.' }, // NOVO
-        { se: (st) => st.escolhas.joia === 'misterio', t: 'Passei a mão no bolso duas vezes antes do meio-dia, para ver se a pedra ainda estava lá. Estava.' }, // NOVO
-        { se: (st) => st.escolhas.joia === 'valer', t: 'Passei a mão no bolso duas vezes antes do meio-dia, para ver se a Pedra da Borda ainda estava lá. Estava.' }, // NOVO
-        { se: (st) => st.escolhas.joia === 'gelunah', t: 'Passei a mão no bolso duas vezes antes do meio-dia, para ver se o Olho de Gelunah ainda estava lá. Estava.' }, // NOVO
-        { se: (st) => st.escolhas.joia === 'cor', t: 'Passei a mão no bolso duas vezes antes do meio-dia, para ver se a pedra azul ainda estava lá. Estava. A cor me lembrava de alguma coisa que eu não alcançava.' }, // NOVO v22
-        { se: (st) => st.f.feridoBesta, t: 'O ombro direito, onde a seta de Frígia entrou, latejava no frio a cada passo.' }, // NOVO v22
-        { se: (st) => st.f.matouCacadores, t: 'O homem da besta continuava na neve, em algum lugar atrás de mim. Frígia não ia mandar buscá-lo antes da primavera.' }, // v24
-        { se: (st) => st.f.viramLuz, t: 'Em algum lugar ao sul, numa taverna de Frígia, talvez três caçadores já estivessem contando de um velho que acendia. A estrada que eu ia tomar passava por lá.' }, // NOVO v22
-        { se: (st) => st.f.naoVisto && !(st.jogo && st.jogo.won && st.luz >= 70), t: 'Frígia não sabia que eu existia. Por mais um dia, isso ainda era verdade.' }, // NOVO v25
-        { se: (st) => st.f.naoVisto && st.jogo && st.jogo.won && st.luz >= 70, t: 'No caminho do Glaciar, os caçadores de Frígia não tinham me visto. Mas a luz da fenda subiu alto demais, e alguém, de algum lugar, deve ter visto aquela.' }, // NOVO v25
-        { se: (st) => st.f.deuComida, t: 'Pensei no garoto de Frígia segurando os pinguins contra o peito, e torci para que tivesse comido.' }, // NOVO v22
-        { se: (st) => st.escolhas.adeusNuuk === 'glaciar', t: 'Nuuk sabia que eu tinha ido. Era mais do que eu costumava deixar para trás.' }, // v35
-        { se: (st) => st.escolhas.adeusNuuk === 'treno', t: 'Sem o trenó, levei tudo nas costas. Pesava menos do que eu esperava.' }, // v35
-        { se: (st) => st.escolhas.adeusNuuk === 'nada', t: 'Não me despedi de Nuuk.' }, // v35
-        { se: (st) => st.f.promessaNuuk, t: 'Tinha prometido a Nuuk que voltaria algum dia. Eu descia pela estrada sem saber se faria o caminho oposto.' }, // v39 (N2)
-        { se: (st) => st.escolhas.diario === 'levar', t: 'O diário pesava no fundo da mochila mais do que o couro e o papel justificavam.' }, // NOVO
-        { se: (st) => st.escolhas.diario === 'deixar', t: 'Da estrada dava para ver a chaminé até certa curva. Depois dela, ficaram para trás a cabana, o diário e a Borda do Mundo.' }, // NOVO
+        { mem: 1, se: (st) => st.f.marcado, t: 'No antebraço, onde o bronze fechou, a pele ficou lisa e fria, sem veia nenhuma. A luz passava por ali e não acendia.' }, // NOVO
+        { mem: 4, se: (st) => st.luz >= 70, t: 'Levou mais tempo do que das outras vezes. A última linha só apagou quando a Borda já não aparecia atrás de mim.' }, // NOVO
+        { mem: 4, se: (st) => st.luz <= 30, t: 'Não levou tempo nenhum. Quase nada tinha acendido.' }, // NOVO
+        { mem: 5, se: (st) => st.luz > 30 && st.luz < 70, t: 'Levou o tempo de sempre.' }, // NOVO
+        { mem: 4, se: (st) => st.guardados && st.guardados.length === 0, t: 'Não sobrou nenhuma outra memória acesa além do Título. Achei que doeria mais.' }, // NOVO
+        { mem: 4, se: (st) => st.guardados && st.guardados.length > 0, t: 'Alguma coisa, além do Título, continuava acesa em mim.' }, // NOVO
+        { mem: 3, se: (st) => st.escolhas.joia === 'misterio', t: 'Passei a mão no bolso duas vezes antes do meio-dia, para ver se a pedra ainda estava lá.' }, // NOVO
+        { mem: 3, se: (st) => st.escolhas.joia === 'valer', t: 'Passei a mão no bolso duas vezes antes do meio-dia, para ver se a Pedra da Borda ainda estava lá.' }, // NOVO
+        { mem: 3, se: (st) => st.escolhas.joia === 'gelunah', t: 'Passei a mão no bolso duas vezes antes do meio-dia, para ver se o Olho de Gelunah ainda estava lá.' }, // NOVO
+        { mem: 3, se: (st) => st.escolhas.joia === 'cor', t: 'Passei a mão no bolso duas vezes antes do meio-dia, para ver se a pedra azul ainda estava lá. A cor me lembrava de alguma coisa que eu não alcançava.' }, // NOVO v22
+        { mem: 1, se: (st) => st.f.feridoBesta, t: 'O ombro direito, onde a seta de Frígia entrou, latejava no frio a cada passo.' }, // NOVO v22
+        { mem: 1, se: (st) => st.f.matouCacadores, t: 'O homem da besta continuava na neve, em algum lugar atrás de mim. Frígia não ia mandar buscá-lo antes da primavera.' }, // v24
+        { mem: 2, se: (st) => st.f.viramLuz, t: 'Em algum lugar ao sul, numa taverna de Frígia, talvez três caçadores já estivessem contando de um velho que acendia. A estrada que eu ia tomar passava por lá.' }, // NOVO v22
+        { mem: 4, se: (st) => st.f.naoVisto && !(st.jogo && st.jogo.won && st.luz >= 70), t: 'Frígia não sabia que eu existia. Por mais um dia, isso ainda era verdade.' }, // NOVO v25
+        { mem: 4, se: (st) => st.f.naoVisto && st.jogo && st.jogo.won && st.luz >= 70, t: 'No caminho do Glaciar, os caçadores de Frígia não tinham me visto. Mas a luz da fenda subiu alto demais, e alguém, de algum lugar, deve ter visto aquela.' }, // NOVO v25
+        { mem: 2, se: (st) => st.f.deuComida, t: 'Pensei no garoto de Frígia segurando os pinguins contra o peito, e torci para que tivesse comido.' }, // NOVO v22
+        { mem: 2, se: (st) => st.escolhas.adeusNuuk === 'glaciar', t: 'Nuuk sabia que eu tinha ido. Era mais do que eu costumava deixar para trás.' }, // v35
+        { mem: 2, se: (st) => st.escolhas.adeusNuuk === 'treno', t: 'Sem o trenó, levei tudo nas costas. Pesava menos do que eu esperava.' }, // v35
+        { mem: 2, se: (st) => st.escolhas.adeusNuuk === 'nada', t: 'Não me despedi de Nuuk.' }, // v35
+        { mem: 2, se: (st) => st.f.promessaNuuk, t: 'Tinha prometido a Nuuk que voltaria algum dia. Eu descia pela estrada sem saber se faria o caminho oposto.' }, // v39 (N2)
+        { mem: 3, se: (st) => st.escolhas.diario === 'levar', t: 'O diário pesava no fundo da mochila mais do que o couro e o papel justificavam.' }, // NOVO
+        { mem: 3, se: (st) => st.escolhas.diario === 'deixar', t: 'Da estrada dava para ver a chaminé até certa curva. Depois dela, ficaram para trás a cabana, o diário e a Borda do Mundo.' }, // NOVO
       ],
       fim: true },
   ],
