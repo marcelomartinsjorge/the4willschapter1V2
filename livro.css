@@ -869,3 +869,9 @@ body.escuro.luz-on .top { opacity: 1; } body.escuro.luz-on .top .tl, body.escuro
 @media (orientation: landscape) and (max-height: 520px) { body.escuro #olhos ~ #page #ptext { max-height: calc(100dvh - 130px); padding: 6px 10px; } body.escuro #page { bottom: 3vh !important; } }
 body.nos-dias .riscos { top: 12vh; }
 @media (orientation: landscape) and (max-height: 520px) { body.nos-dias .riscos { top: 3vh; } .ol-fala { bottom: 18vh; font-size: 20px; } }
+
+/* v50: olhar sem ser visto, com um clique */
+#mg.olhar .ol-pt { touch-action: manipulation; }
+#mg.olhar .ol-pt i { width: 26px; height: 26px; margin: -13px 0 0 -13px; border-width: 2px; }
+#mg.olhar .ex-instr { white-space: nowrap; }
+@media (max-width: 420px) { #mg.olhar .ex-instr { font-size: 11px; letter-spacing: .06em; padding: 7px 10px; } }

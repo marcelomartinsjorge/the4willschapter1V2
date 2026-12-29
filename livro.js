@@ -30,7 +30,7 @@ const UI = {
     persona: { quieto: 'O Aheryn que você fez: quieto.', medido: 'O Aheryn que você fez: medido. Pensou só o que podia pagar.', aceso: 'O Aheryn que você fez: aceso. Pensou tudo o que um Lúmae pensa e brilhou por isso.' }, regioes: ['nada', 'dedos', 'pulsos', 'pescoço', 'peito', 'rosto'], apagarA: 'Apagar',
     goL1: 'Não desviei.', goL2: 'A pedra de Gromm não errou. Aheryn morreu no Glaciar Oco.', goBtn: 'Voltar a Gromm', rsQ: { armadilha: 'A cova', gelunah: 'Gelunah', passo: 'Atrás de Nuuk', atencao: 'O que Aheryn percebeu', bronze: 'O bronze no chão', pedra: 'A pedra de Gromm', mente: 'Sozinho com o trenó', cacadores: 'Os caçadores', culpa: 'A culpa diante de Gromm', sujeira: 'A sujeira', ritual: 'A noite na cabana', hino: 'O hino', proibido: 'O proibido', dicaGromm: 'Antes de sair do aposento', adeusNuuk: 'Nuuk', titulo: 'O Título', promessa: 'A promessa a Nuuk' }, mesmoQue: 'escolheram igual',
     segure: 'segure', mg: { escuta: 'Ouvir pelo frio', goles: 'Um pensamento a menos', 'hino-do-gelo': 'O gelo obedece', cabana: 'Conferir a casa', despedida: 'O que levar', olhar: 'Olhar sem ser visto', frascos: 'Encher os frascos' },
-    ex: { abrir: 'Abrir', fechar: 'Fechar', voltar: '← Voltar', levar: 'Levar', deixar: 'Deixar', recolocar: 'Recolocar a tábua', falta: 'Escolha o que fazer com o diário antes de partir.', diarioCab: 'Lembranças do Velho Mundo', deslize: 'Deslize para ver a cabana inteira', deslizeOlhar: 'Deslize para ver o aposento' },
+    ex: { abrir: 'Abrir', fechar: 'Fechar', voltar: '← Voltar', levar: 'Levar', deixar: 'Deixar', recolocar: 'Recolocar a tábua', falta: 'Escolha o que fazer com o diário antes de partir.', diarioCab: 'Lembranças do Velho Mundo', deslize: 'Deslize para ver a cabana inteira', deslizeOlhar: 'Deslize para ver o aposento', olheClique: 'Clique em duas coisas para olhar', olheToque: 'Toque em duas coisas para olhar' },
     dica: { escuta: 'Segure para deixar a luz descer até os pés e ouvir o chão. Solte para abrir os olhos.', frascos: 'Segure para derramar o destilado e solte na marca. Passou da marca, derrama no chão.', olhar: 'Segure um ponto para olhar. Cabem dois olhares no tempo de uma respiração de Gromm. Cada olhar acende um pouco a luz.', cabana: 'Toque em cada coisa da cabana antes de sair.', despedida: 'Escolha o que vai na mochila.', goles: 'Cada gole apaga um pensamento. Você escolhe quais afogar e quando parar de beber. O que ficar aceso vira Luz.', jogo: (r) => `${['A luz quase não acendeu hoje.', 'A luz está nas pontas dos dedos.', 'A luz está nos pulsos.', 'A luz chegou ao pescoço.', 'A luz chegou ao peito.', 'A luz chegou ao rosto.'][r]} O que acendeu começa aceso no gelo, mas faz os Tacets chegarem mais rápido.` }, dicaSegure: 'segure para pensar', descartar: 'apagar', tutPensa: ['Segure: Aheryn pensa nisso, e a pele acende.', 'Apague: o pensamento some, e ele continua no escuro, escondido.', 'Nenhuma das duas é a certa.'], tutPassa: 'Se você não fizer nada, ele passa sozinho.', continuar: 'Continuar', esNao: 'Abrir os olhos', pular: 'toque para pular', pularPc: 'clique para pular', dicaApaga: 'toque para apagar',
     coverEye: 'As Quatro Vontades · Livro I · Capítulo I', coverLede: 'Cem anos escondido no fim do mundo. Aheryn: o último dos Lúmae.', coverGo: 'Entrar no mundo gelado', coverCont: 'Continuar de onde parei', coverRestart: 'Começar do início', coverHint: 'Use fones para uma experiência melhor. Leia com atenção, no seu tempo. Avance deslizando a tela ou com as teclas →, Espaço ou Enter.', coverHintToque: 'Use fones para uma experiência melhor. Leia com atenção, no seu tempo. Avance deslizando a tela.',
     luzTitle: 'A Luz do Aheryn: sobe quando ele sente, lembra e canta; desce quando ele se cala',
@@ -49,7 +49,7 @@ const UI = {
     persona: { quieto: 'The Aheryn you made: quiet.', medido: 'The Aheryn you made: measured. He thought only what he could pay for.', aceso: 'The Aheryn you made: lit. He thought everything a Lúmae thinks, and shone for it.' }, regioes: ['nothing', 'fingertips', 'wrists', 'neck', 'chest', 'face'], apagarA: 'Put it out',
     goL1: 'I didn\'t move.', goL2: 'Gromm\'s rock didn\'t miss. Aheryn died in the Hollow Glacier.', goBtn: 'Back to Gromm', rsQ: { armadilha: 'The pit', gelunah: 'Gelunah', passo: 'Behind Nuuk', atencao: 'What Aheryn noticed', bronze: 'The bronze on the floor', pedra: 'Gromm’s rock', mente: 'Alone with the sled', cacadores: 'The hunters', culpa: 'The blame before Gromm', sujeira: 'The trash', ritual: 'The night in the cabin', hino: 'The hymn', proibido: 'The forbidden', dicaGromm: 'Before leaving the chamber', adeusNuuk: 'Nuuk', titulo: 'The Title', promessa: 'The promise to Nuuk' }, mesmoQue: 'chose the same',
     segure: 'hold', mg: { escuta: 'Listen through the cold', goles: 'One thought less', 'hino-do-gelo': 'The ice obeys', cabana: 'Check the house', despedida: 'What to take', olhar: 'Look without being seen', frascos: 'Fill the flasks' },
-    ex: { abrir: 'Open', fechar: 'Close', voltar: '← Back', levar: 'Take it', deixar: 'Leave it', recolocar: 'Put the board back', falta: 'Decide what to do with the diary before leaving.', diarioCab: 'Memories of the Old World', deslize: 'Swipe to see the whole cabin', deslizeOlhar: 'Swipe to see the whole chamber' },
+    ex: { abrir: 'Open', fechar: 'Close', voltar: '← Back', levar: 'Take it', deixar: 'Leave it', recolocar: 'Put the board back', falta: 'Decide what to do with the diary before leaving.', diarioCab: 'Memories of the Old World', deslize: 'Swipe to see the whole cabin', deslizeOlhar: 'Swipe to see the whole chamber', olheClique: 'Click two things to look at', olheToque: 'Tap two things to look at' },
     dica: { escuta: 'Hold to let the light sink to your feet and hear the ground. Let go to open your eyes.', frascos: 'Hold to pour the spirit and let go at the line. Past the line, it spills on the floor.', olhar: 'Hold a spot to look. There is time for two looks in one of Gromm’s breaths. Each look lights you a little.', cabana: 'Touch each thing in the cabin before leaving.', despedida: 'Choose what goes in the pack.', goles: 'Each swallow drowns one thought. You choose which to drown and when to stop drinking. Whatever stays lit becomes Light.', jogo: (r) => `${['The light barely rose today.', 'The light is at the fingertips.', 'The light is at the wrists.', 'The light has reached the neck.', 'The light has reached the chest.', 'The light has reached the face.'][r]} What is lit starts lit in the ice, but it brings the Tacets faster.` }, dicaSegure: 'hold to think', descartar: 'put it out', tutPensa: ['Hold: Aheryn thinks it through, and his skin lights up.', 'Put it out: the thought is gone, and he stays dark and hidden.', 'Neither one is the right answer.'], tutPassa: 'Do nothing, and it passes on its own.', continuar: 'Continue', esNao: 'Open my eyes', pular: 'tap to skip', pularPc: 'click to skip', dicaApaga: 'tap to put it out',
     coverEye: 'The Four Wills · Book I · Chapter I', coverLede: 'A hundred years hidden at the end of the world. Aheryn: the last of the Lúmae.', coverGo: 'Enter the frozen world', coverCont: 'Continue where I left off', coverRestart: 'Start from the beginning', coverHint: 'Wear headphones for a better experience. Read closely, at your own pace. Move on by swiping, or with the →, Space or Enter keys.', coverHintToque: 'Wear headphones for a better experience. Read closely, at your own pace. Swipe to move on.',
     luzTitle: 'Aheryn’s Light: it rises when he feels, remembers and sings; it falls when he goes silent',
@@ -1273,9 +1273,9 @@ const MG = {
         <p class="ex-instr"></p><div class="ol-resp"><i></i></div>
         <div class="ex-texto"><div class="ex-corpo"></div><div class="ex-acoes"></div></div>`;
       const caixa = o.querySelector('.ex-caixa'), corpo = o.querySelector('.ex-corpo'), acoes = o.querySelector('.ex-acoes'), instr = o.querySelector('.ex-instr'), barra = o.querySelector('.ol-resp i'), rolo = o.querySelector('.ex-rolo');
-      const dur = (aceso(st) ? ex.janelaAceso : ex.janela) * 1000 * (IS_TOUCH ? 1.5 : 1); let vistos = 0, fim = false, t0 = 0; // v43: mais tempo no toque
+      const dur = (aceso(st) ? ex.janelaAceso : ex.janela) * 1000 * (IS_TOUCH ? 1.5 : 1); let vistos = 0, fim = false, t0 = 0, olhando = null; // v43: mais tempo no toque
       const mostra = (t) => { corpo.innerHTML = `<p>${esc(tr(t))}</p>`; corpo.classList.remove('novo'); void corpo.offsetWidth; corpo.classList.add('novo'); };
-      const conta = () => { instr.textContent = `${tr(ex.instrucao)} · ${vistos}/${ex.max}`; };
+      const conta = () => { instr.textContent = `${U('ex')[IS_TOUCH ? 'olheToque' : 'olheClique']} · ${vistos}/${ex.max}`; };
       const encerra = () => {
         if (fim) return; fim = true; o.classList.add('fim');
         caixa.querySelectorAll('.ex-pt').forEach((b) => { b.disabled = true; });
@@ -1288,29 +1288,31 @@ const MG = {
         if (fim || b.classList.contains('visto')) return;
         b.classList.remove('segura'); b.classList.add('visto'); vistos++;
         st.f[pt.flag] = true; (pt.flags || []).forEach((f) => { st.f[f] = true; }); registrar('olhar', pt.id); salvar();
-        mudaLuz(ex.luz); mostra(typeof pt.texto === 'function' ? pt.texto(st) : pt.texto); conta(); if (pt.voz) fala(typeof pt.voz === 'function' ? pt.voz(st) : pt.voz); if (pt.som) A.sfx(pt.som, .6);
+        mudaLuz(ex.luz); const lido = typeof pt.texto === 'function' ? pt.texto(st) : pt.texto; mostra(lido); conta(); if (t0) t0 = Math.min(performance.now(), t0 + 1200) + 2000 + tr(lido).length * 60; // v50: o relógio espera a leitura
+        if (pt.voz) fala(typeof pt.voz === 'function' ? pt.voz(st) : pt.voz); if (pt.som) A.sfx(pt.som, .6);
         if (vistos >= ex.max) timers.push(setTimeout(encerra, 900));
       };
       pts.forEach((pt) => {
         const b = document.createElement('button'); b.className = 'ex-pt ol-pt';
         Object.assign(b.style, { left: (pt.x - pt.w / 2) + '%', top: (pt.y - pt.h / 2) + '%', width: pt.w + '%', height: pt.h + '%' });
         b.setAttribute('aria-label', tr(pt.rotulo)); b.innerHTML = `<i></i><span>${esc(tr(pt.rotulo))}</span>`;
-        let raf = 0, h0 = 0;
-        const anda = () => { const k = Math.min(1, (performance.now() - h0) / 1200); b.style.setProperty('--k', k.toFixed(3)); if (k >= 1) return olha(pt, b); raf = requestAnimationFrame(anda); };
-        b.addEventListener('pointerdown', (ev) => { if (fim || b.classList.contains('visto')) return; ev.preventDefault(); h0 = performance.now(); b.classList.add('segura'); raf = requestAnimationFrame(anda); });
-        const solta = () => { cancelAnimationFrame(raf); b.classList.remove('segura'); if (!b.classList.contains('visto')) b.style.setProperty('--k', '0'); };
-        ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, solta));
+        // v50: um clique basta. O olhar se completa sozinho, sem precisar segurar
+        const comeca = () => {
+          if (fim || olhando || vistos >= ex.max || b.classList.contains('visto')) return; olhando = b; inicia(); b.classList.add('segura'); const h0 = performance.now();
+          const anda = () => { if (!o.classList.contains('olhar')) return; const k = Math.min(1, (performance.now() - h0) / 700); b.style.setProperty('--k', k.toFixed(3)); if (k >= 1) { olhando = null; return olha(pt, b); } requestAnimationFrame(anda); };
+          requestAnimationFrame(anda);
+        };
+        b.addEventListener('click', comeca);
         b.addEventListener('contextmenu', (ev) => ev.preventDefault());
-        b.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); olha(pt, b); } });
+        b.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); if (!ev.repeat) comeca(); } });
         caixa.appendChild(b);
       });
       conta(); mostra(paras(p.texto)[0] || '');
-      // a janela começa no primeiro respiro de Gromm. Na tela vertical a imagem rola: aí o respiro só começa no primeiro olhar (ou depois de um tempo parado)
       let comecou = false;
       const inicia = () => {
         if (comecou || fim) return; comecou = true;
         if (A.ctx) A.respira(); t0 = performance.now();
-        const tick = (now) => { if (fim || !o.classList.contains('olhar')) return; const q = Math.max(0, 1 - (now - t0) / dur); barra.style.transform = `scaleX(${q.toFixed(3)})`; if (q <= 0) return encerra(); requestAnimationFrame(tick); };
+        const tick = (now) => { if (fim || !o.classList.contains('olhar')) return; const q = Math.max(0, Math.min(1, 1 - (now - t0) / dur)); barra.style.transform = `scaleX(${q.toFixed(3)})`; if (q <= 0 && !olhando) return encerra(); requestAnimationFrame(tick); };
         requestAnimationFrame(tick);
       };
       requestAnimationFrame(() => {
@@ -1319,8 +1321,7 @@ const MG = {
         if (rola) {
           const d = document.createElement('p'); d.className = 'ex-deslize'; d.textContent = '‹  ' + U('ex').deslizeOlhar + '  ›'; o.appendChild(d);
           rolo.addEventListener('scroll', () => d.classList.add('some'), { once: true });
-          caixa.querySelectorAll('.ex-pt').forEach((b) => b.addEventListener('pointerdown', inicia, { once: true })); timers.push(setTimeout(inicia, 15000)); // v43: arrastar para ver não gasta o tempo
-        } else timers.push(setTimeout(inicia, 900));
+        } // v50: em qualquer tela, o tempo só começa no primeiro olhar
       });
     });
   },
