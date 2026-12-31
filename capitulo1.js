@@ -801,19 +801,19 @@ window.LIVRO = {
       minijogo: 'escuta',
       escuta: { instrucao: 'Segure para ouvir. Solte para abrir os olhos.', botao: 'Ouvir pelo frio', fechaBtn: 'Abrir os olhos', luz: { contou: 3, cedo: 1, nada: 0 },
         contou: 'Primeiro, longe, o passo dela, vasto e sem pressa. Depois, por baixo dele, o outro: três batidas secas, uma pausa, três de novo. Escutei até ter certeza.',
-        cedo: 'Ouvi o passo dela, longe, e alguma coisa mais seca por baixo. Abri os olhos antes de saber quantos.',
+        cedo: 'Ouvi o passo dela, longe, e alguma coisa mais seca por baixo. Abri os olhos antes de saber quantos. Ia ter de escutar de novo.',
         nada: 'Não me concentrei. O chão continuou falando sozinho, e eu só o ouvi quando já estava mais perto.' },
       depois: [
         { se: (st) => st.escolhas.escuta === 'contou', t: 'Primeiro, longe, o passo dela, vasto e sem pressa. Depois, por baixo dele, o outro: três batidas secas, uma pausa, três de novo. Escutei até ter certeza.' },
-        { se: (st) => st.escolhas.escuta === 'cedo', t: 'Ouvi o passo dela, longe, e alguma coisa mais seca por baixo. Abri os olhos antes de saber quantos.' },
+        { se: (st) => st.escolhas.escuta === 'cedo', t: 'Ouvi o passo dela, longe, e alguma coisa mais seca por baixo. Abri os olhos antes de saber quantos. Ia ter de escutar de novo.' },
         { se: (st) => st.escolhas.escuta === 'nada', t: 'Não me concentrei. O chão continuou falando sozinho, e eu só o ouvi quando já estava mais perto.' },
       ] },
 
     { id: 'p27', estado: 'alerta', conter: { mostra: 1 }, zona: 'tacets', fundo: { img: 'assets/images/tacets-neve.jpg', kb: 'in', dim: .4, foco: '60% 50%', clima: 'neve' }, passos: true,
       texto: [
         'Pousei a concha de água. Fiquei muito quieto, com a planta dos pés colada à terra. Tacets. Três.',
-        { se: (st) => !st.f.leu_tacets, t: 'E eu soube o que eram antes de subir ao alto e vê-los recortados contra a neve, porque o compasso daquilo estava gravado em mim mais fundo do que a língua morta, mais fundo que a canção. Eram obra da minha gente. Criamos os Tacets séculos atrás, construídos à base de bronze e magia para nos ajudar nos serviços braçais. Hoje eles vivem por conta própria porque nenhum Lúmae existe mais. Exceto um.' },
-        { se: (st) => st.f.leu_tacets, t: 'E eu soube o que eram antes de subir ao alto e vê-los recortados contra a neve, porque o compasso daquilo estava gravado em mim mais fundo do que a língua morta, mais fundo que a canção. Eram obra da minha gente. Hoje eles vivem por conta própria porque nenhum Lúmae existe mais. Exceto um.' }, // ALTERADO (quem leu o diário já sabe o resto)
+        { se: (st) => !st.f.leu_tacets, t: 'E soube o que eram os três antes de subir ao alto e vê-los recortados contra a neve, porque o compasso daquilo estava gravado em mim mais fundo do que a língua morta, mais fundo que a canção. Eram obra da minha gente. Criamos os Tacets séculos atrás, construídos à base de bronze e magia para nos ajudar nos serviços braçais. Hoje eles vivem por conta própria porque nenhum Lúmae existe mais. Exceto um.' },
+        { se: (st) => st.f.leu_tacets, t: 'E soube o que eram os três antes de subir ao alto e vê-los recortados contra a neve, porque o compasso daquilo estava gravado em mim mais fundo do que a língua morta, mais fundo que a canção. Eram obra da minha gente. Hoje eles vivem por conta própria porque nenhum Lúmae existe mais. Exceto um.' }, // ALTERADO (quem leu o diário já sabe o resto)
         { se: (st) => st.f.examinou_bronze && !st.f.leu_tacets, t: 'Bronze. Outra vez.' }, // NOVO
       ] },
 

@@ -402,7 +402,7 @@ function sensacao(p, dir) {
   else if (p.mente) timers.push(setTimeout(() => menteFim(p, st.escolhas.mente), 40));
   if (p.dias && !st.feitos['dias:' + p.id]) timers.push(setTimeout(() => dias(p), 30));
   if (p.conter && !st.feitos['ct2:' + p.id]) timers.push(setTimeout(() => conter(p), 30));
-  else if (p.conter) timers.push(setTimeout(() => { const l = linhaConter(); if (l) txt.children[0] && txt.children[0].insertAdjacentHTML('afterend', pHTML(tr(l))); }, 40));
+  else if (p.conter) timers.push(setTimeout(() => { const l = linhaConter(); if (l) txt.children[0] && txt.children[0].insertAdjacentHTML('afterend', pHTML(tr(l))); marcaEspera(); }, 40));
 }
 function sobePensa(th, k, cb) {
   const el = document.createElement('div'); el.className = 'pensa'; el.tabIndex = 0; el.setAttribute('role', 'button'); // v48: div, porque agora leva um botão dentro
@@ -606,7 +606,7 @@ function mostraTitulo(nivel) {
 function linhaConter() {
   const g = st.guardados || [], n = st.f.acesosCompasso || 0;
   if (!st.feitos['ct2:' + P[st.i].id]) return null;
-  if (!g.length) return 'Nada subiu. Tinha afogado tudo na noite anterior, e a cabeça estava vazia.';
+  if (!g.length) return 'Nenhum pensamento veio atrapalhar: tinha afogado todos na noite anterior. Isto a bebida não alcançava.';
   if (!n) return 'O que eu não tinha afogado na noite anterior escolheu aquela hora para voltar. Apaguei uma lembrança de cada vez, antes que chegasse aos pulsos.';
   return 'O que eu não tinha afogado na noite anterior escolheu aquela hora para voltar, e nem tudo apagou a tempo. Senti os pulsos quentes.';
 }
@@ -634,6 +634,7 @@ function conter(p) {
     st.f.acesosCompasso = acesos; st.feitos['ct2:' + p.id] = 1; registrar('compasso', String(acesos)); salvar();
     ps.slice(m).forEach((el, j) => { el.style.display = ''; el.classList.add('novo'); el.style.animationDelay = (j * .4) + 's'; });
     const l = linhaConter(); if (l && ps[0]) ps[0].insertAdjacentHTML('afterend', pHTML(tr(l), 'novo'));
+    marcaEspera();
     setNext(true);
   };
   timers.push(setTimeout(proximo, g.length ? 1800 : 2600));
@@ -870,17 +871,29 @@ function partes(p) {
     if (!falados.has(el.textContent)) { el.classList.add('muda'); return; }
     [...el.childNodes].forEach((no) => {
       if (no.nodeType !== 3) { no.dataset.k = k; no.classList.add('fr'); return; }
-      const f = document.createDocumentFragment(); (no.textContent.match(/[^.!?…]+[.!?…]*["”’)]*\s*|[.!?…]+\s*/g) || [no.textContent]).forEach((s) => { const sp = document.createElement('span'); if (!p.trecho || p.trecho.some((t) => t.includes(s.trim()))) sp.className = 'fr'; sp.dataset.k = k; sp.textContent = s; f.appendChild(sp); if (/[.!?…]["”’)]*\s*$/.test(s)) k++; });
+      const f = document.createDocumentFragment(); (no.textContent.match(/[^.!?…]+[.!?…]*["”’)]*\s*|[.!?…]+\s*/g) || [no.textContent]).forEach((s) => { const sp = document.createElement('span'); sp.className = !p.trecho || p.trecho.some((t) => t.includes(s.trim())) ? 'fr' : 'espera'; sp.dataset.k = k; sp.textContent = s; f.appendChild(sp); if (/[.!?…]["”’)]*\s*$/.test(s)) k++; });
       no.replaceWith(f);
     }); k++;
   });
+  marcaEspera();
+}
+// parágrafo sem dublagem: aceso se vem antes da fala; se vem depois, apagado até a voz passar
+function marcaEspera() {
+  if (!txt.querySelector('.fr')) return;
+  [...txt.children].forEach((el) => { if (el.tagName === 'P' && !el.querySelector('.fr')) el.classList.add('espera'); });
+  for (const el of txt.querySelectorAll('.fr, .espera')) { if (el.classList.contains('fr')) break; el.classList.add('dita'); }
 }
 let partesT = [];
+// v53: o texto acende em ordem de leitura. O que não é dublado e vem depois de uma parte dublada espera a voz passar por ela
 function acendePartes(dur) {
   partesT.forEach(clearTimeout); partesT = [];
   const fr = [...txt.querySelectorAll('.fr')]; if (!fr.length) return; const ks = [...new Set(fr.map((x) => x.dataset.k))], tam = ks.map((k) => fr.filter((x) => x.dataset.k === k).reduce((a, x) => a + x.textContent.length, 0) + 9);
-  const tot = tam.reduce((a, b) => a + b, 0); let t = 0; txt.classList.add('falando');
-  ks.forEach((k, i) => { partesT.push(setTimeout(() => fr.filter((x) => x.dataset.k === k).forEach((x) => x.classList.add('dita')), Math.max(0, t * dur * 1000 - 250))); t += tam[i] / tot; });
+  const tot = tam.reduce((a, b) => a + b, 0), fim = []; let t = 0; txt.classList.add('falando');
+  const em = (els, s) => partesT.push(setTimeout(() => els.forEach((x) => x.classList.add('dita')), Math.max(0, s * 1000 - 250)));
+  ks.forEach((k, i) => { em(fr.filter((x) => x.dataset.k === k), t * dur); t += tam[i] / tot; fim[i] = t * dur; });
+  marcaEspera(); // pega também o que entrou na tela depois
+  let ult = -1;
+  txt.querySelectorAll('.fr, .espera').forEach((el) => { if (el.classList.contains('fr')) ult = ks.indexOf(el.dataset.k); else if (ult >= 0) em([el], fim[ult] + .25); });
 }
 function apagaPartes() { partesT.forEach(clearTimeout); partesT = []; txt.classList.remove('falando'); }
 // os Tacets mandam na tela: três batidas e uma pausa; depois que o veem, quatro, mais rápidas
@@ -1495,7 +1508,7 @@ const MG = {
       const o = abreOverlay('jogo');
       const q = new URLSearchParams({ livro: '1',  luz: String(Math.round(st.luz)), bronze: st.f.examinou_bronze ? '1' : '0', tacets: st.f.leu_tacets ? '1' : '0', escuta: st.escolhas.escuta === 'contou' ? '1' : st.escolhas.escuta === 'nada' ? '-1' : '0', acesos: String(st.f.acesosCompasso || 0), besta: st.f.feridoBesta ? '1' : '0', hesitou: st.f.hesitou ? '1' : '0', lang: LANG }); if (/[?&]debug=1/.test(location.search)) q.set('debug', '1');
       const somAntes = A.on;
-      o.innerHTML = `<iframe src="jogo/index.html?${q}" allow="autoplay; fullscreen" title="${U('mg')['hino-do-gelo']}"></iframe>
+      o.innerHTML = `<iframe src="jogo/index.html?v=53&${q}" allow="autoplay; fullscreen" title="${U('mg')['hino-do-gelo']}"></iframe>
         <div class="gcard"><p class="g-eye">${U('momento')}</p><h2>${esc(U('gelo'))}</h2><span class="ct-orn">✦</span>
           <p class="g-luz">${esc(U('geloLuz')(regiao(st.luz)))}</p><p class="g-carrega"><i></i><i></i><i></i></p></div>`;
       const fr = o.querySelector('iframe'), card = o.querySelector('.gcard'), t0 = Date.now();
